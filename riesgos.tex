@@ -28,18 +28,23 @@
 \begin{document}
 \begin{titlepage}
   \begin{center}
-    \vspace*{2cm}
+    \vfill
 
     % Logo (ajusta el ancho según sea necesario)
-    \includegraphics[width=0.3\textwidth]{images/logo-ucu.png}\\[1cm]
+    \includegraphics[width=0.6\textwidth]{images/logo-ucu.png}\\[3cm]
 
     \textsc{\LARGE Universidad Católica del Uruguay}\\[0.2cm]
    % \textsc{\Large Facultad de Ciencias y Tecnología}\\[2cm]
-    \vspace{0,5cm}
+    \vspace{0,7cm}
     {\Huge \bfseries Sistema de Segmentación de Usuarios}\\[0.5cm]
-    {\Large Listado de Riesgos}\\[2cm]
+    {\Large Listado de Riesgos}\\[6cm]
     
-    \textbf{Autores:} Juan Lupi\\ Juan Perez \\ Rodrigo Jauregui\\Sofía Pareja \\ Tomás Silva\\ 
+    \textbf{Autores:} 
+    Juan Lupi\\ 
+    Juan Perez \\ 
+    Rodrigo Jauregui\\
+    Sofía Pareja \\ 
+    Tomás Silva\\ 
     
     \vspace{0,3cm}
     \textbf{Tutor:} Sebastián Feirres\\
@@ -84,7 +89,7 @@ se presente durante el ciclo de vida del proyecto, desde niveles que van de “I
   \begin{tabular}{>{\raggedright\arraybackslash}m{7cm}
                 >{\centering\arraybackslash}m{3cm}
                 >{\centering\arraybackslash}m{2cm}}
-    \toprule
+    \toprule\toprule
     %\rowcolor{gray!30}
     \textbf {Descripción} & \textbf {Impacto} & \textbf{Valor} \\
     \hline
@@ -112,7 +117,7 @@ se presente durante el ciclo de vida del proyecto, desde niveles que van de “I
                 >{\centering\arraybackslash}m{3.5cm}
                 >{\centering\arraybackslash}m{3cm}
                 >{\centering\arraybackslash}m{1.5cm}}
-    \toprule
+    \toprule\toprule
     %\rowcolor{gray!30}
     \textbf {Descripción} & \textbf {Probabilidad} & \textbf {Porcentaje} & \textbf{Valor} \\
     \midrule
@@ -197,48 +202,48 @@ En esta sección se presentan las tablas con los riesgos identificados, su proba
   \centering
   \renewcommand{\arraystretch}{1.6}
   \setlength{\tabcolsep}{10pt}
-  \rowcolors{3}{white}{white}
+  \rowcolors{3}{gray!10}{white}
 
-  \begin{tabular}{|>{\raggedright\arraybackslash}m{4.5cm}|
-                >{\centering\arraybackslash}m{3.5cm}|
-                >{\centering\arraybackslash}m{2cm}|
-                >{\centering\arraybackslash}m{3cm}|}
-  \hline
-  \rowcolor{gray!30}
-  \multicolumn{4}{|c|}{\textbf{Riesgos del Sistema}} \\
-  \hline
+  \begin{tabular}{>{\raggedright\arraybackslash}m{4.5cm}
+                >{\centering\arraybackslash}m{3.5cm}
+                >{\centering\arraybackslash}m{2cm}
+                >{\centering\arraybackslash}m{3cm}}
+  %\hline
+  %\rowcolor{gray!30}
+  %\multicolumn{4}{|c|}{\textbf{Riesgos del Sistema}} \\
+  \toprule\toprule
     \textbf{Riesgos} & \textbf{Prob. de Ocurrencia} & \textbf{Impacto} & \textbf{Formas de Mitigación} \\
-    \hline
+    \specialrule{0.1pt}{3pt}{3pt}
     Limitaciones de las tecnologías utilizadas 
     & \cellcolor{orange!80}\textbf{4} 
     & \cellcolor{orange!80}\textbf{3} 
     & FM1 \\
-    \hline
+    \specialrule{0.1pt}{3pt}{3pt}
     Posibles fallas por error humano durante la interacción con la aplicación 
     & \cellcolor{Green}\textbf{2} 
     & \cellcolor{Green}\textbf{2} 
     & FM2 \\
-    \hline
+    \specialrule{0.1pt}{3pt}{3pt}
     Dificultades de integración con tecnologías ya existentes en la organización 
     & \cellcolor{orange!80}\textbf{3} 
     & \cellcolor{orange!80}\textbf{4} 
     & FM3 \\
-    \hline
+    \specialrule{0.1pt}{3pt}{3pt}
     Riesgos relacionados con la manipulación de datos reales sin comprometer la privacidad 
     & \cellcolor{red!80}\textbf{4}
     & \cellcolor{red!80}\textbf{5} 
     & FM4 \\
-    \hline
+    \specialrule{0.1pt}{3pt}{3pt}
     Problemas de integración con servicios internos 
     & \cellcolor{orange!80}\textbf{3} 
     & \cellcolor{orange!80}\textbf{4} 
     & FM5 \\
-    \hline
+    \specialrule{0.1pt}{3pt}{3pt}
     Problemas con la generación automática de mensajes, como sugerencias inadecuadas con lo esperado 
     & \cellcolor{yellow!80}\textbf{3} 
     & \cellcolor{yellow!80}\textbf{2} 
     & FM6 \\
-    \hline
+    \specialrule{0.1pt}{3pt}{3pt}
     Gestión incorrecta de roles y permisos 
     & \cellcolor{yellow!80}\textbf{3} 
     & \cellcolor{yellow!80}\textbf{3} 
@@ -373,7 +378,7 @@ Se describen las estrategias propuestas para mitigar cada uno de los riesgos eva
   \item FM12: Feedback continuo.
   \item FM13: Realizar capacitaciones en etapas tempranas.
 \end{enumerate}
-%\newpage
+\newpage
 % --------------------------------------------------
 %                  REFERENCES
 % --------------------------------------------------
@@ -407,13 +412,14 @@ al nivel de severidad de los riesgos, clasificándolos en categorías como bajo,
 \multicolumn{2}{|c|}{} & \multicolumn{5}{c|}{\textbf{Impacto}} \\
 \hline
 \end{tabular}
+\caption{Matriz de Ocurrencia x Impacto}
 \end{table}
 
 % --------------------------------------------------
 %                  RISK CATEGORIES
 % --------------------------------------------------
 \begin{table}[h!]
-\centering
+˘\centering
 \renewcommand{\arraystretch}{1.5}
 \begin{tabular}{>{\centering\arraybackslash}m{3.5cm}c}
 \toprule
