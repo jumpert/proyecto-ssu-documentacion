@@ -1,0 +1,134 @@
+\documentclass[12pt]{article}
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{graphicx}
+
+\geometry{a4paper, margin=2.5cm}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.6\textwidth]{nombre-de-la-imagen.ext}
+    \caption{Texto del pie de imagen}
+    \label{fig:etiqueta}
+\end{figure}
+
+\title{Sistema de Segmentación de Usuarios\\\large Plan de Pruebas}
+\author{Rodrigo Jauregui, Juan Lupi, Sofía Pareja, Juan Pérez, Tomás Silva}
+\date{Mayo 2025}
+
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{Plan de Pruebas}
+\lhead{Sistema de Segmentación de Usuarios}
+\rfoot{\thepage}
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+\newpage
+
+\section{Historial de revisiones}
+
+\begin{longtable}{|c|m{6cm}|c|c|}
+\hline
+\textbf{Versión} & \textbf{Descripción} & \textbf{Fecha} & \textbf{Autor} \\
+\hline
+1.0 & Inicio de Documento & 14/04/2025 & Sofía Pareja \\
+\hline
+1.0 & Cambios en tipografía y carátula & 17/05/2025 & Juan Lupi \\
+\hline
+\end{longtable}
+
+\section{Introducción}
+
+En este documento se especifican los casos de prueba mínimos a realizarse en el sistema.
+
+\section{Parámetros de evaluación}
+
+Especificar los casos mínimos que el sistema debe superar para que el mismo sea aceptado.
+
+\section{Módulo \textless Nombre de Módulo\textgreater}
+
+\begin{longtable}{|c|m{4cm}|m{5cm}|m{5cm}|}
+\hline
+\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
+\hline
+1 & Nombre: \textless Nombre del caso de prueba\textgreater & Se indica la descripción del caso de prueba. Especificación de pasos a realizar. & Respuesta esperada del sistema \\
+\hline
+2 & Nombre: \textless Nombre del caso de prueba\textgreater & & \\
+\hline
+3 & Nombre: \textless Nombre del caso de prueba\textgreater & & \\
+\hline
+4 & Nombre: \textless Nombre del caso de prueba\textgreater & & \\
+\hline
+\end{longtable}
+
+\section*{Ejemplo de Casos de Prueba: Caso de uso - Login}
+
+\begin{longtable}{|c|m{4cm}|m{5cm}|m{5cm}|}
+\hline
+\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
+\hline
+1 & LOGIN con usuario existente en estado activo y contraseña correcta. &
+\begin{itemize}
+\item Usuario no logueado accede a una URL.
+\item Ingresa usuario y contraseña correcta.
+\item Presiona “Ingresar”.
+\end{itemize} &
+\begin{itemize}
+\item Se muestra pantalla de login.
+\item Se permite el acceso y se despliega pantalla principal con menús según permisos.
+\end{itemize} \\
+\hline
+2 & LOGIN con usuario existente en estado activo y contraseña incorrecta. &
+\begin{itemize}
+\item Usuario no logueado accede a una URL.
+\item Ingresa usuario y contraseña incorrecta.
+\item Presiona “Ingresar”.
+\end{itemize} &
+\begin{itemize}
+\item Se muestra pantalla de login.
+\item Se despliega mensaje de error por contraseña incorrecta.
+\end{itemize} \\
+\hline
+3 & LOGIN con usuario inactivo. &
+\begin{itemize}
+\item Usuario no logueado accede a una URL.
+\item Ingresa usuario inactivo y contraseña.
+\end{itemize} &
+\begin{itemize}
+\item Se muestra pantalla de login.
+\item Se despliega mensaje de error por usuario sin permisos.
+\end{itemize} \\
+\hline
+4 & LOGIN con usuario inexistente. &
+\begin{itemize}
+\item Usuario no logueado accede a una URL.
+\item Ingresa usuario inexistente y contraseña.
+\end{itemize} &
+\begin{itemize}
+\item Se muestra pantalla de login.
+\item Se despliega mensaje de error por usuario inexistente.
+\end{itemize} \\
+\hline
+5 & LOGIN sin completar campos obligatorios. &
+\begin{itemize}
+\item Usuario no logueado accede a una URL.
+\item Deja campos usuario o contraseña vacíos.
+\item Presiona “Ingresar”.
+\end{itemize} &
+\begin{itemize}
+\item Se muestra pantalla de login.
+\item Se despliega mensaje de error por campos obligatorios no completados.
+\end{itemize} \\
+\hline
+\end{longtable}
+
+\end{document}

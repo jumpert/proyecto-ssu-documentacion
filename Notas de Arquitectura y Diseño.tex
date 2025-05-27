@@ -1,0 +1,122 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{longtable}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+
+\geometry{a4paper, margin=2.5cm}
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{Notas de Arquitectura}
+\lhead{Sistema de Segmentación de Usuarios}
+\rfoot{\thepage}
+
+\title{Sistema de Segmentación de Usuarios\\\large Notas de Arquitectura y Diseño}
+\author{Rodrigo Jauregui, Juan Lupi, Sofía Pareja, Juan Pérez, Tomás Silva}
+\date{Mayo 2025}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+
+\section{Historial de revisiones}
+
+\begin{longtable}{|c|m{6cm}|c|c|}
+\hline
+\textbf{Versión} & \textbf{Descripción} & \textbf{Fecha} & \textbf{Autor} \\
+\hline
+1.0 & Revisión inicial partiendo desde documento de Anteproyecto & 17/04/2025 & Rodrigo Jauregui \\
+\hline
+1.1 & Aplicadas correcciones propuestas sobre redacción del documento & 03/05/2025 & Rodrigo Jauregui \\
+\hline
+1.1 & Cambios en tipografía y carátula & 17/05/2025 & Juan Lupi \\
+\hline
+\end{longtable}
+
+\section{Notas al Grupo de Proyecto}
+
+Esta sección es solo informativa para el grupo de proyecto. Por lo tanto, no debe entregarse al cliente.
+
+El objetivo de documentar la arquitectura y diseño del sistema es facilitar la comunicación dentro del grupo de trabajo para lograr que los integrantes tengan una visión uniforme del sistema, y de las decisiones que se toman con respecto a éste, para realizar correctamente la implementación y el despliegue.
+
+\section{Objetivo del Documento}
+
+Este documento describe la arquitectura global del sistema, enumerando y profundizando los patrones a utilizar, los componentes que lo integran y cómo se da su interacción, y planteando lineamientos para el despliegue.
+
+\section{Arquitectura}
+
+\subsection{Descripción General}
+
+La solución propuesta consiste en un sistema que segmenta grupos de personas, coordina comunicaciones a los segmentos creados, y opera múltiples canales de comunicación para contactar a los integrantes de los segmentos. Para esto se diseñaron 3 componentes principales agrupados en 2 subsistemas:
+
+\begin{itemize}
+  \item Subsistema Coordinador de Comunicaciones (S.C.C.)
+  \item Subsistema Operador de Canales (S.O.C.)
+\end{itemize}
+
+Visualizados en el diagrama de arquitectura general también se encuentran los siguientes servicios externos:
+
+\begin{enumerate}
+  \item APIs de Mensajería
+  \item Servicio de IA generativa
+  \item Servicio de Clientes
+  \item Servicio de Usuarios
+\end{enumerate}
+
+\subsection{Subsistema Coordinador de Comunicaciones}
+
+El S.C.C es la parte del sistema con la que interactúa el usuario, permitiendo la generación de segmentos y la coordinación de comunicaciones. Está compuesto por:
+
+\begin{itemize}
+  \item \textbf{Frontend:} interfaz de usuario
+  \item \textbf{Backend:} API REST con:
+    \begin{itemize}
+      \item Controladores
+      \item Servicios de acceso a datos de personas, usuarios y servicios de IA
+    \end{itemize}
+\end{itemize}
+
+\subsection{Subsistema Operador de Canales}
+
+El S.O.C. se encarga de operar los canales de comunicación provistos por el cliente mediante APIs internas. Está compuesto por:
+
+\begin{itemize}
+  \item Servicios que abstraen las interfaces de cada canal
+  \item Un componente principal que atiende eventos que disparan comunicaciones
+\end{itemize}
+
+\subsection{Aspecto o Tema 1: Vista de despliegue}
+
+Las tres partes de esta arquitectura están diseñadas para operar en un ambiente de contenedores y ofrecer escalabilidad horizontal.
+
+% \begin{figure}[h]
+% \centering
+% \includegraphics[width=0.8\textwidth]{diagrama-despliegue.png}
+% \caption{Diagrama UML de Despliegue}
+% \label{fig:despliegue}
+% \end{figure}
+
+\subsection{Aspecto o Tema N: Comunicación con el servidor externo LDAP}
+
+% Aquí puedes agregar más detalle si se requiere.
+
+\section{Diseño}
+
+\subsection{Aspecto o Tema 1: Registro de clientes en el sistema}
+
+Se describe mediante una máquina de estados (diagrama de estados).
+
+\subsection{Aspecto o Tema N: Generación de archivos de configuración}
+
+Usando el patrón visitador (diagramas de clases y de secuencia).
+
+\section{Bibliografía}
+
+[Listar las fuentes bibliográficas utilizadas: libros, artículos, páginas web, etc.]
+
+\end{document}
