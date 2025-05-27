@@ -1,0 +1,2300 @@
+\documentclass[12pt]{article} 
+
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{geometry} 
+\usepackage{changepage}
+\usepackage[spanish]{babel}
+\addto\captionsspanish{\renewcommand{\tablename}{Tabla}}   
+\usepackage{graphicx} 
+\geometry{a4paper, margin=2.5cm}
+% importar package para usar ejemplos
+\usepackage{amsthm}
+
+\begin{document} 
+\title{Sistema de Segmentación de Usuarios\\
+
+\large{Especificación de Casos de Uso}}
+
+% añadir imagen
+\begin{figure}
+    \centering
+    \includegraphics[width=1\textwidth]{./Logo-UCU.jpg}
+    
+    \label{fig:mi_imagen}
+\end{figure}
+
+\author{
+    \textbf{Rodrigo Jauregui} \\
+    \textbf{Juan Lupi} \\
+    \textbf{Sofía Pareja} \\
+    \textbf{Juan Pérez} \\
+    \textbf{Tomás Silva} \\
+}
+\date{\today} 
+
+\maketitle % Muestra el título, autor y fecha
+
+\newpage
+\tableofcontents % Muestra el índice
+\newpage
+
+\section{Historial de revisiones}
+\begin{table}[h]
+    \centering
+    \begin{tabular}{|c|c|c|c|}
+        \hline
+        \textbf{Versión} & \textbf{Descripción} & \textbf{Fecha} & \textbf{Autor} \\ \hline
+        1.0 & Desarrollo inicial del documento & 14/04/2025 & Juan Pérez \\ \hline
+        1.1 & Ajuste de los casos de uso & 07/05/2025 & Juan Pérez\\ \hline
+        1.2 & Cambios en tipografía y carátula & 17/05/2025 & Juan Lupi \\ \hline
+        
+    \end{tabular}
+    \caption[]{Historial de revisiones}
+    \label{tab:historial}
+\end{table}
+
+\section{Objetivo del documento}
+El objetivo de este documento es analizar y especificar los casos de uso del Sistema de Segmentación de Usuarios, con el fin de representar de manera clara, estructurada y comprensible la interacción entre los diferentes actores (como administradores, analistas y usuarios finales) y el sistema.
+
+A través de la definición de estos casos de uso, se busca identificar los procesos funcionales clave que forman parte del sistema, describiendo sus flujos de operación, condiciones previas, excepciones posibles y resultados esperados. Esta especificación permitirá guiar de forma precisa las etapas de diseño, desarrollo, prueba y validación de la solución propuesta, garantizando que el comportamiento del sistema responda a los requerimientos definidos por los usuarios y las necesidades de la organización.
+
+Asimismo, este documento facilitará la comunicación entre los distintos miembros del equipo de trabajo y los stakeholders involucrados, asegurando una base común de entendimiento funcional para el desarrollo e implementación del sistema.
+
+\section{Especificación de Casos de Uso}
+En esta sección se describen los Casos de Uso del sistema, estructurados según los \textbf{Business Use Cases (BUC)} definidos durante el análisis. Cada BUC aborda una necesidad o evento de negocio específico y se ha desglosado en módulos funcionales que concentran las funcionalidades asociadas.
+Se identificaron cinco módulos principales que representan las áreas clave de la solución: \textbf{Segmentación, Notificaciones, Automatización, Análisis y Reportes, y Seguridad y Roles.} Esta organización permite representar de manera clara y coherente las interacciones entre los actores y el sistema, y facilita el desarrollo, validación y mantenimiento de cada componente, tanto en forma individual como integrada al conjunto.
+
+\subsection{Módulo de Segmentación}
+El módulo de Segmentación constituye el núcleo del sistema, permitiendo a los administradores definir, gestionar y consultar grupos de usuarios según criterios específicos. Estos segmentos se construyen a partir de datos demográficos, socioeconómicos, geográficos y de comportamiento, facilitando la personalización de campañas, automatizaciones y análisis posteriores.
+
+Este módulo incluye funcionalidades para la creación, edición, eliminación y visualización de segmentos.
+
+\subsubsection{CU01.01. Crear Segmento de Usuarios}
+
+    \textbf{Descripción:} 
+    
+    El administrador crea un nuevo segmento de usuarios aplicando criterios como ubicación, edad, nivel socioeconómico o comportamiento.
+    
+    \textbf{Descripción de Actores} 
+    
+    Administrador
+
+    \textbf{Precondiciones:} 
+    \begin{enumerate}
+        \item El administrador debe tener permisos para acceder y gestionar los segmentos.
+    \end{enumerate}
+
+    \textbf{Flujo Básico:}
+    \begin{enumerate}
+        \item El administrador selecciona la opción “Crear nuevo segmento”.
+        \item El sistema muestra una interfaz para ingresar criterios de segmentación: 
+        \begin{enumerate}
+            \item Datos demográficos (sexo, edad, nacionalidad).
+            \item Estado socual y económico (eduación, ingresos, estado civil).
+            \item Ubicación geográfica (país, ciudad, región).
+            \item Factores de comportamiento (regularidad de compras, interés en un cierto grupo de productos, entre otros).
+        \end{enumerate}
+        \item El administrador define los criterios deseados.
+        \item El administrador guarda el segmento.
+        \item El sistema confirma la creación del segmento y lo muestra en la lista de segmentos disponibles.
+        \item Fin del caso de uso.
+    \end{enumerate}
+
+    \textbf{Flujo Alternativo:}     
+    \begin{adjustwidth}{0.6cm}{0cm}
+        3.A. El administrador introduce criterios inválidos, entonces:
+        \begin{adjustwidth}{0.6cm}{0cm}
+        3.A.1 El sistema muestra un mensaje de error indicando los criterios a corregir.\\
+        3.A.2 Volver al paso 3 del flujo básico.
+        \end{adjustwidth}
+        4.A. Ocurre un error al guardar el segmento:
+
+        \begin{adjustwidth}{0.6cm}{0cm}
+        4.A.1 El sistema notifica que no fue posible guardar el segmento por error en los datos ingresados.\\
+        4.A.2 Volver al paso 3 del flujo básico.
+        \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Postcondiciones:} 
+    
+    El segmento queda registrado y disponible para campañas y acciones automatizadas.
+
+
+    \subsubsection{CU01.02. Editar Segmento de Usuarios}
+
+    \textbf{Descripción:} 
+    
+    El administrador modifica un segmento previamente creado, actualizando sus criterios o datos asociados.
+       
+    \textbf{Descripción de Actores:} 
+    
+    Administrador
+
+    \textbf{Precondiciones:} 
+    \begin{enumerate}
+        \item El administrador debe tener permisos para acceder y gestionar los segmentos.
+    \end{enumerate}
+
+    \textbf{Flujo Básico:}
+    \begin{enumerate}
+        \item El administrador selecciona un segmento de la lista.
+        \item El sistema muestra los detalles del segmento.
+        \item El administrador modifica los criterios de segmentación.
+        \item El administrador guarda los cambios.
+        \item El sistema confirma que los cambios fueron guardados correctamente.
+        \item Fin del caso de uso.
+    \end{enumerate}
+
+    \textbf{Flujo Alternativo:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    3.A. El administrador introduce criterios inválidos:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    3.A.1 El sistema muestra un mensaje de error.\\
+    3.A.2 Volver al paso 3 del flujo básico.
+    \end{adjustwidth}
+
+    4.A. El administrador presiona “Cancelar edición”:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    4.A.1 El sistema descarta los cambios realizados.\\
+    4.A.2 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Postcondiciones:} 
+    
+    El segmento queda actualizado en el sistema con los nuevos criterios.
+
+    \subsubsection{CU01.03. Eliminar Segmento de Usuarios}
+
+    \textbf{Descripción:} 
+    
+    El administrador elimina un segmento de usuarios que ya no sea relevante.
+    
+    \textbf{Descripción de Actores:} 
+    
+    Administrador
+
+    \textbf{Precondiciones:} 
+    \begin{enumerate}
+        \item Debe existir al menos un segmento registrado.
+    \end{enumerate}
+
+    \textbf{Flujo Básico:}
+    \begin{enumerate}
+        \item El administrador selecciona un segmento de la lista.
+        \item El sistema muestra la información del segmento.
+        \item El administrador presiona la opción “Eliminar”.
+        \item El sistema solicita confirmación.
+        \item El administrador confirma la eliminación.
+        \item El sistema elimina el segmento y muestra un mensaje de éxito.
+        \item Fin del caso de uso.
+    \end{enumerate}
+
+    \textbf{Flujo Alternativo:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    5.A. El administrador cancela la eliminación:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    5.A.1 El sistema aborta la operación y no realiza cambios.\\
+    5.A.2 Fin del caso de uso.
+    \end{adjustwidth}
+
+    6.A. El segmento está vinculado a una campaña activa:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    6.A.1 El sistema bloquea la eliminación y muestra un mensaje.\\
+    6.A.2 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Postcondiciones:} 
+    
+    El segmento es eliminado del sistema y no podrá ser utilizado.
+
+    \subsubsection{CU01.04. Visualizar Segmentos de Usuarios}
+
+    \textbf{Descripción:} 
+    
+    El administrador accede a la lista de segmentos ya creados para su revisión, consulta o futura edición o eliminación.
+    
+    \textbf{Descripción de Actores:} 
+    
+    Administrador
+
+    \textbf{Precondiciones:} 
+    \begin{enumerate}
+        \item Existen segmentos de usuarios creados previamente en el sistema.
+    \end{enumerate}
+
+    \textbf{Flujo Básico:}
+    \begin{enumerate}
+        \item El administrador selecciona la opción “Ver segmentos creados”.
+        \item El sistema carga y muestra la lista de segmentos registrados.
+        \item El administrador puede filtrar o buscar segmentos por nombre, fecha o criterio.
+        \item El administrador selecciona un segmento para visualizar sus detalles.
+        \item El sistema muestra la información completa del segmento.
+        \item Fin del caso de uso.
+    \end{enumerate}
+
+    \textbf{Flujo Alternativo:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    2.A. No existen segmentos registrados:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    2.A.1 El sistema muestra un mensaje indicando que no hay segmentos disponibles.\\
+    2.A.2 Fin del caso de uso.
+    \end{adjustwidth}
+
+    3.A. El filtro o búsqueda no arroja resultados:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    3.A.1 El sistema muestra el mensaje “No se encontraron segmentos con esos parámetros”.\\
+    3.A.2 Volver al paso 3 del flujo básico.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Postcondiciones:} 
+    
+    El administrador puede visualizar la información de los segmentos existentes para tomar decisiones o realizar acciones posteriores.
+
+    \subsubsection{CU01.05. Sincronizar Segmentos con Fuente Externa}
+
+    \textbf{Descripción:} 
+    
+    Permite sincronizar los datos de segmentación desde una base de datos o API externa.
+    
+    \textbf{Descripción de Actores:} 
+    
+    Administrador
+
+    \textbf{Precondiciones:} 
+    \begin{enumerate}
+        \item Debe existir al menos una fuente externa configurada y accesible.
+    \end{enumerate}
+
+    \textbf{Flujo Básico:}
+    \begin{enumerate}
+        \item El administrador selecciona la opción “Sincronizar con fuente externa”.
+        \item El sistema muestra las fuentes disponibles.
+        \item El administrador selecciona la fuente y el tipo de datos.
+        \item El sistema inicia la sincronización y actualiza los segmentos asociados.
+        \item Fin del caso de uso.
+    \end{enumerate}
+
+    \textbf{Flujo Alternativo:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    1.A. El administrador desea filtrar solo ciertos datos o campos antes de sincronizar:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    1.A.1 El sistema permite aplicar filtros antes de comenzar la sincronización.\\
+    1.A.2 Volver al paso 2 del flujo básico.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Flujo de Excepción:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    2.E. La fuente externa no responde:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    2.E.1 El sistema informa del error y sugiere reintentar más tarde.\\
+    2.E.2 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Postcondiciones:} 
+    
+    Los segmentos quedan actualizados con la información sincronizada.
+
+    \subsubsection{CU01.06. Duplicar Segmento Existente}
+
+    \textbf{Descripción:} 
+    
+    Permite al administrador duplicar un segmento ya creado como base para uno nuevo.
+    
+    \textbf{Descripción de Actores:} 
+    
+    Administrador
+
+    \textbf{Precondiciones:}
+    \begin{enumerate}
+        \item Debe existir al menos un segmento creado.
+    \end{enumerate}
+
+    \textbf{Flujo Básico:}
+    \begin{enumerate}
+        \item El administrador accede al listado de segmentos.
+        \item Selecciona un segmento existente.
+        \item Presiona “Duplicar”.
+        \item El sistema crea una copia editable del segmento.
+        \item El administrador puede modificar el nombre o criterios antes de guardar.
+        \item Fin del caso de uso.
+    \end{enumerate}
+
+    \textbf{Flujo Alternativo:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    2.A. El administrador quiere incluir solo parte de los criterios:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    2.A.1 El sistema permite seleccionar qué elementos copiar antes de duplicar.\\
+    2.A.2 Volver al paso 3 del flujo básico.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Flujo de Excepción:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    5.E. Ocurre un error al guardar la copia:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    5.E.1 El sistema muestra un mensaje y permite reintentar.\\
+    5.E.2 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Postcondiciones:} 
+    
+    Se genera un nuevo segmento basado en otro previamente definido.
+
+    \subsubsection{CU01.07. Activar/Inactivar Segmento}
+
+    \textbf{Descripción:} 
+    
+    El administrador puede activar o inactivar segmentos para controlar su disponibilidad.
+    
+    \textbf{Descripción de Actores:} 
+    
+    Administrador
+
+    \textbf{Precondiciones:}
+    \begin{enumerate}
+        \item Debe existir al menos un segmento creado.
+    \end{enumerate}
+
+    \textbf{Flujo Básico:}
+    \begin{enumerate}
+        \item El administrador accede al listado de segmentos.
+        \item Selecciona un segmento.
+        \item Presiona la opción “Activar” o “Inactivar”.
+        \item El sistema actualiza el estado del segmento.
+        \item Fin del caso de uso.
+    \end{enumerate}
+
+    \textbf{Flujo Alternativo:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    1.A. Programar la inactivación:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    1.A.1 El sistema permite definir una fecha y hora para el cambio de estado.\\
+    1.A.2 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Flujo de Excepción:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    5.E. El segmento está siendo utilizado por una automatización en curso:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    5.E.1 El sistema advierte que está siendo utilizado.\\
+    5.E.2 El sistema solicita confirmación para reintentar después de quitar la automatización.\\
+    5.E.3 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Postcondiciones:} 
+    
+    El segmento queda en estado activo o inactivo según corresponda.
+
+    \subsubsection{CU01.08. Asignar Etiquetas o Categorías a Segmentos}
+
+    \textbf{Descripción:} 
+    
+    Permite asignar etiquetas o categorías a segmentos para facilitar su organización.
+
+    \textbf{Descripción de Actores:} 
+    
+    Administrador
+
+    \textbf{Precondiciones:}
+    \begin{enumerate}
+        \item El sistema debe tener categorías o etiquetas disponibles.
+    \end{enumerate}
+
+    \textbf{Flujo Básico:}
+    \begin{enumerate}
+        \item El administrador accede al listado de segmentos.
+        \item Selecciona un segmento.
+        \item Presiona “Asignar etiquetas”.
+        \item Elige una o más etiquetas del catálogo.
+        \item El sistema guarda la clasificación.
+        \item Fin del caso de uso.
+    \end{enumerate}
+
+    \textbf{Flujo Alternativo:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    4.A. La etiqueta deseada no existe:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    4.A.1 El sistema permite crearla en ese momento.\\
+    4.A.2 Volver al paso 5 del flujo básico.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Flujo de Excepción:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    4.E. Error de conexión con el catálogo:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    4.E.1 El sistema muestra un mensaje e impide guardar.\\
+    4.E.2 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Postcondiciones:} 
+    
+    El segmento queda clasificado y es más fácil de buscar o filtrar.
+
+    \subsubsection{CU01.09. Fusionar Segmentos}
+
+    \textbf{Descripción:} 
+    
+    Permite combinar dos o más segmentos en uno nuevo.
+    
+    \textbf{Descripción de Actores:} 
+    
+    Administrador
+
+    \textbf{Precondiciones:}
+    \begin{enumerate}
+        \item Deben existir al menos dos segmentos registrados.
+    \end{enumerate}
+
+    \textbf{Flujo Básico:}
+    \begin{enumerate}
+        \item El administrador accede al listado de segmentos.
+        \item Selecciona los segmentos a fusionar.
+        \item Presiona “Fusionar segmentos”.
+        \item Define el nombre y configuración del nuevo segmento.
+        \item El sistema genera el segmento combinado y lo guarda.
+        \item Fin del caso de uso.
+    \end{enumerate}
+
+    \textbf{Flujo Alternativo:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    2.A. Conservar los segmentos originales:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    2.A.1 El sistema permite marcar la opción “No eliminar originales”.\\
+    2.A.2 Volver al paso 3 del flujo básico.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Flujo de Excepción:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    4.E. Criterios incompatibles:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    4.E.1 El sistema alerta y permite ajustar los parámetros antes de continuar.\\
+    4.E.2 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Postcondiciones:} 
+    
+    Se crea un nuevo segmento que reúne la información de los seleccionados.
+
+\subsection{Módulo de Notificaciones}
+El módulo de Notificaciones permite gestionar la creación, programación, edición y seguimiento de mensajes dirigidos a segmentos específicos de usuarios. Incluye funcionalidades para la gestión de plantillas, el monitoreo de métricas de envío, la validación de canales y la reprogramación de mensajes fallidos. Su objetivo es asegurar una comunicación efectiva, automatizada y trazable con los usuarios del sistema.
+
+    \subsubsection{CU02.01. Crear y Programar Notificación}
+
+    \textbf{Descripción:} 
+    
+    El administrador crea una nueva notificación o correo electrónico, define el canal y programa su envío a un segmento de usuarios.
+    
+    \textbf{Descripción de Actores:} 
+    
+    Administrador
+
+    \textbf{Precondiciones:}
+    \begin{enumerate}
+        \item Debe existir al menos un segmento definido en el sistema.
+    \end{enumerate}
+
+    \textbf{Flujo Básico:}
+    \begin{enumerate}
+        \item El administrador selecciona la opción “Nueva notificación”.
+        \item El sistema solicita que seleccione un segmento de usuarios.
+        \item El administrador elige un segmento previamente creado.
+        \item El administrador redacta el mensaje o selecciona una plantilla.
+        \item El administrador define el canal de envío (correo electrónico, WhatsApp, push, etc.).
+        \item El administrador establece fecha y hora de envío.
+        \item El sistema guarda la configuración y programa el envío.
+        \item Fin del caso de uso.
+    \end{enumerate}
+
+    \textbf{Flujos Alternativos:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    4.A. El administrador desea enviar un mensaje de prueba:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    4.A.1 El sistema permite seleccionar un usuario interno para recibir el mensaje de prueba.\\
+    4.A.2 El mensaje se envía y se notifica al administrador.\\
+    4.A.3 Volver al paso 5 del flujo básico.
+    \end{adjustwidth}
+
+    6.A. El administrador decide cambiar la programación:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    6.A.1 El sistema permite editar la fecha y hora antes del envío.\\
+    6.A.2 Volver al paso 6 del flujo básico.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Flujos de Excepción:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    7.E. El sistema no puede interactuar con la API de mensajería:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    7.E.1 El sistema muestra un mensaje de error y permite reintentar o guardar como borrador.\\
+    7.E.2 Fin del caso de uso.
+    \end{adjustwidth}
+
+    8.E. Un usuario del segmento ha optado por no recibir notificaciones:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    8.E.1 El sistema omite el envío a ese usuario y lo informa en el reporte de métricas.\\
+    8.E.2 Continuar con el envío al resto del segmento.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Postcondiciones:} 
+    
+    La notificación queda programada para su envío, y el sistema registra métricas de apertura, entrega y fallos.
+
+    \subsubsection{CU02.02. Visualizar Métricas de Notificación}
+
+    \textbf{Descripción:} 
+    
+    El administrador accede a los resultados de una campaña de notificación, incluyendo métricas de entrega, apertura y fallos.
+    
+    \textbf{Descripción de Actores:}
+    
+    Administrador
+
+    \textbf{Precondiciones:}
+    \begin{enumerate}
+        \item La notificación debe haberse enviado.
+    \end{enumerate}
+
+    \textbf{Flujo Básico:}
+    \begin{enumerate}
+        \item El administrador selecciona la opción “Historial de notificaciones”.
+        \item El sistema muestra una lista de notificaciones enviadas.
+        \item El administrador selecciona una notificación específica.
+        \item El sistema muestra las métricas asociadas: entregas exitosas, fallos, aperturas, rebotes, etc.
+        \item El administrador puede exportar o guardar el reporte.
+        \item Fin del caso de uso.
+    \end{enumerate}
+
+    \textbf{Flujos Alternativos:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    5.A. El administrador desea comparar métricas de múltiples notificaciones:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    5.A.1 El sistema permite seleccionar varias notificaciones y genera un reporte comparativo.\\
+    5.A.2 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Flujos de Excepción:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    6.E. Las métricas no se encuentran disponibles por error del sistema:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    6.E.1 Se informa al administrador y se sugiere reintentar más tarde.\\
+    6.E.2 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Postcondiciones:} 
+    
+    El administrador obtiene un resumen visual y detallado del impacto de las notificaciones enviadas.
+
+    \subsubsection{CU02.03. Editar Notificación Programada}
+
+    \textbf{Descripción:} 
+    
+    El administrador modifica los datos de una notificación que aún no ha sido enviada.
+    
+    \textbf{Descripción de Actores:} 
+    
+    Administrador
+
+    \textbf{Precondiciones:}
+    \begin{enumerate}
+        \item La notificación debe estar programada pero aún no enviada.
+    \end{enumerate}
+
+    \textbf{Flujo Básico:}
+    \begin{enumerate}
+        \item El administrador selecciona una notificación programada.
+        \item El sistema permite editar los campos: mensaje, plantilla, canal, segmento o programación.
+        \item El administrador guarda los cambios.
+        \item El sistema actualiza la programación.
+        \item Fin del caso de uso.
+    \end{enumerate}
+
+    \textbf{Flujo Alternativo:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    2.A. El administrador edita la notificación y cambia el segmento de usuarios:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    2.A.1 El sistema solicita confirmación ya que puede afectar el alcance de la campaña.\\
+    2.A.2 El administrador confirma.\\
+    2.A.3 Volver al paso 3 del flujo básico.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Flujos de Excepción:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    3.E1. El administrador intenta editar una notificación ya enviada:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    3.E1.1 El sistema bloquea la edición e informa al usuario.\\
+    3.E1.2 Fin del caso de uso.
+    \end{adjustwidth}
+
+    3.E2. Se pierde conexión con la base de datos durante la edición:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    3.E2.1 El sistema guarda los cambios parcialmente como borrador.\\
+    3.E2.2 El administrador debe retomarlos luego.\\
+    3.E2.3 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Postcondiciones:} 
+    
+    La notificación se actualiza con los nuevos datos antes de su envío.
+
+    \subsubsection{CU02.04. Cancelar Notificación Programada}
+
+    \textbf{Descripción:} 
+    
+    Permite al administrador cancelar una notificación antes de su envío, evitando que sea procesada por el sistema.
+    
+    \textbf{Descripción de Actores:} 
+    
+    Administrador
+
+    \textbf{Precondiciones:}
+    \begin{enumerate}
+        \item La notificación debe estar programada.
+    \end{enumerate}
+
+    \textbf{Flujo Básico:}
+    \begin{enumerate}
+        \item El administrador selecciona una notificación programada.
+        \item Presiona la opción “Cancelar envío”.
+        \item El sistema solicita confirmación.
+        \item El administrador confirma la acción.
+        \item El sistema cancela la notificación.
+        \item Fin del caso de uso.
+    \end{enumerate}
+
+    \textbf{Flujo Alternativo:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    2.A. El administrador intenta cancelar una notificación que está por enviarse en los próximos segundos:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    2.A.1 El sistema muestra una advertencia de riesgo de envío parcial.\\
+    2.A.2 El administrador decide continuar o esperar unos minutos.\\
+    2.A.3 Volver al paso 2 o continuar con la cancelación.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Flujos de Excepción:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    4.E. La notificación ya comenzó a enviarse cuando se intenta cancelar:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    4.E.1 El sistema no permite la cancelación y notifica que el envío está en curso.\\
+    4.E.2 Fin del caso de uso.
+    \end{adjustwidth}
+
+    5.E. Se pierde conexión con la base de datos durante la edición:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    5.E.1 El sistema guarda los cambios parcialmente como borrador.\\
+    5.E.2 El administrador debe retomarlo luego.\\
+    5.E.3 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Postcondiciones:} 
+    
+    La notificación queda marcada como cancelada y no será enviada.
+
+    \subsubsection{CU02.05. Crear Plantillas de Mensaje}
+
+    \textbf{Descripción:} 
+    
+    El administrador crea plantillas de mensajes para reutilizar en notificaciones comunes, como creación de nuevos clientes, recordatorios de servicios, entre otros.
+    
+    \textbf{Descripción de Actores:} 
+    
+    Administrador
+    
+    \textbf{Precondiciones:}
+    \begin{enumerate}
+        \item El administrador debe tener permisos de gestión de plantillas.
+    \end{enumerate}
+    
+    \textbf{Flujo Básico:}
+    \begin{enumerate}
+        \item El administrador accede al módulo de gestión de plantillas.
+        \item Selecciona la opción "Crear nueva plantilla".
+        \item El sistema solicita los datos de la plantilla: título, asunto, contenido del mensaje.
+        \item El administrador ingresa la información solicitada.
+        \item El administrador guarda la plantilla.
+        \item El sistema confirma la creación y almacena la nueva plantilla.
+        \item Fin del caso de uso.
+    \end{enumerate}
+    
+    \textbf{Flujos Alternativos:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    4.A. El administrador desea guardar la plantilla como borrador:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    4.A.1 El sistema guarda la plantilla en estado 'borrador'.\\
+    4.A.2 El administrador puede editarla más adelante.\\
+    4.A.3 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+    
+    \textbf{Flujos de Excepción:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    3.E. El título o el contenido están vacíos:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    3.E.1 El sistema muestra un mensaje de error solicitando completar los campos obligatorios.\\
+    3.E.2 Volver al paso 3.
+    \end{adjustwidth}
+    
+    5.E. Ocurre un error en el sistema al guardar:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    5.E.1 El sistema muestra un mensaje de error general.\\
+    5.E.2 El administrador puede intentar guardar nuevamente o cancelar.\\
+    5.E.3 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+    
+    \textbf{Postcondiciones:} 
+    
+    Las plantillas quedan actualizadas y disponibles para futuras campañas.
+    
+    \subsubsection{CU02.06. Modificar Plantillas de Mensaje}
+    
+    \textbf{Descripción:} 
+    
+    El administrador modifica una plantilla de mensaje ya existente para actualizar su contenido o adaptarla a nuevas necesidades de comunicación.
+    
+
+    \textbf{Descripción de Actores:} 
+    
+    Administrador
+    
+    \textbf{Precondiciones:}
+    \begin{enumerate}
+        \item El administrador debe tener permisos de gestión de plantillas.
+        \item Debe existir al menos una plantilla creada previamente.
+    \end{enumerate}
+    
+    \textbf{Flujo Básico:}
+    \begin{enumerate}
+        \item El administrador accede al módulo de gestión de plantillas.
+        \item Selecciona una plantilla existente de la lista.
+        \item El sistema muestra los campos actuales de la plantilla (título, asunto, contenido).
+        \item El administrador edita los campos deseados.
+        \item El administrador guarda los cambios.
+        \item El sistema actualiza y confirma la modificación de la plantilla.
+        \item Fin del caso de uso.
+    \end{enumerate}
+    
+    \textbf{Flujos Alternativos:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    4.A. El administrador desea cancelar la modificación después del paso 4:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    4.A.1 El sistema descarta los cambios.\\
+    4.A.2 Se mantiene la versión anterior de la plantilla.\\
+    4.A.3 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+    
+    \textbf{Flujos de Excepción:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    4.E. Se intenta guardar con campos obligatorios vacíos:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    4.E.1 El sistema muestra un mensaje de error indicando los campos faltantes.\\
+    4.E.2 Volver al paso 4.
+    \end{adjustwidth}
+    
+    5.E. Ocurre un error en el sistema al guardar los cambios:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    5.E.1 El sistema informa del error.\\
+    5.E.2 El administrador puede intentar guardar nuevamente o cancelar la edición.\\
+    5.E.3 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+    
+    \textbf{Postcondiciones:} 
+    
+    La plantilla queda actualizada con la nueva información proporcionada por el administrador y disponible para su uso inmediato.
+    
+    \subsubsection{CU02.07. Eliminar Plantillas de Mensaje}
+
+    \textbf{Descripción:} 
+    
+    El administrador elimina una plantilla de mensaje que ya no sea necesaria o vigente.
+    
+
+    \textbf{Descripción de Actores:} 
+    
+    Administrador
+
+    \textbf{Precondiciones:}
+    \begin{enumerate}
+        \item El administrador debe tener permisos de gestión de plantillas.
+        \item Debe existir al menos una plantilla registrada en el sistema.
+    \end{enumerate}
+
+    \textbf{Flujo Básico:}
+    \begin{enumerate}
+        \item El administrador accede al módulo de gestión de plantillas.
+        \item Selecciona una plantilla de la lista.
+        \item Presiona la opción "Eliminar".
+        \item El sistema solicita confirmación.
+        \item El administrador confirma la eliminación.
+        \item El sistema elimina la plantilla seleccionada y notifica la operación exitosa.
+        \item Fin del caso de uso.
+    \end{enumerate}
+
+    \textbf{Flujos Alternativos:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    4.A. El administrador decide cancelar la eliminación después del paso 4:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    4.A.1 El sistema aborta la operación y mantiene la plantilla intacta.\\
+    4.A.2 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Flujos de Excepción:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    6.E. La plantilla está en uso en una notificación programada:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    6.E.1 El sistema bloquea la eliminación y muestra un mensaje indicando la dependencia.\\
+    6.E.2 El administrador debe desvincular la plantilla antes de eliminarla.\\
+    6.E.3 Fin del caso de uso.
+    \end{adjustwidth}
+
+    7.E. Ocurre un error del sistema durante la eliminación:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    7.E.1 El sistema informa del error y sugiere reintentar.\\
+    7.E.2 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Postcondiciones:} 
+    
+    La plantilla seleccionada es eliminada del sistema y ya no está disponible para ser usada en futuras notificaciones.
+
+    \subsubsection{CU02.08. Probar Canal de Envío}
+
+    \textbf{Descripción:} 
+    
+    El administrador enviará un mensaje de prueba a un contacto de validación para verificar que el canal está funcionando correctamente.
+
+    \textbf{Descripción de Actores:} 
+    
+    Administrador
+
+    \textbf{Precondiciones:}
+    \begin{enumerate}
+        \item El sistema debe tener al menos un canal de envío habilitado.
+    \end{enumerate}
+
+    \textbf{Flujo Básico:}
+    \begin{enumerate}
+        \item El administrador selecciona un canal y una plantilla.
+        \item Indica el contacto de prueba (correo o número).
+        \item Presiona “Enviar prueba”.
+        \item El sistema realiza el envío y muestra el resultado.
+        \item Fin del caso de uso.
+    \end{enumerate}
+
+    \textbf{Flujos Alternativos:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    1.A. El administrador desea probar múltiples canales a la vez (por ejemplo, correo y WhatsApp):
+    \begin{adjustwidth}{0.6cm}{0cm}
+    1.A.1 El sistema permite seleccionar varios canales y un contacto de prueba común.\\
+    1.A.2 Se realiza el envío por cada canal y se muestran los resultados por separado.\\
+    1.A.3 Fin del flujo alternativo.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Flujos de Excepción:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    1.E. El canal seleccionado no está configurado o presenta errores de integración:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    1.E.1 El sistema informa que el canal está inhabilitado temporalmente y sugiere contactar al soporte técnico.\\
+    1.E.2 El administrador puede seleccionar otro canal o cancelar la prueba.\\
+    1.E.3 Volver al paso 1 del flujo básico o finalizar.
+    \end{adjustwidth}
+
+    2.E. El contacto de prueba ingresado no es válido:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    2.E.1 El sistema muestra un mensaje de error de validación.\\
+    2.E.2 El administrador corrige el dato. Volver al paso 2 del flujo básico.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Postcondiciones:} 
+    
+    El canal es validado y puede ser usado con confianza en futuras campañas.
+
+    \subsubsection{CU02.09. Reenviar Notificación Fallida}
+
+    \textbf{Descripción:} 
+    
+    Permite reenviar manualmente una notificación que no fue entregada exitosamente debido a un error técnico o rechazo por parte del canal.
+
+
+    \textbf{Descripción de Actores:} 
+    
+    Administrador
+
+    \textbf{Precondiciones:}
+    \begin{enumerate}
+        \item La notificación debe haber generado errores de envío.
+    \end{enumerate}
+
+    \textbf{Flujo Básico:}
+    \begin{enumerate}
+        \item El administrador selecciona una notificación con fallos registrados.
+        \item El sistema permite visualizar detalles del error.
+        \item El administrador selecciona la opción “Reintentar envío”.
+        \item El sistema reintenta el envío a los usuarios afectados.
+        \item Fin del caso de uso.
+    \end{enumerate}
+
+    \textbf{Flujos Alternativos:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    4.A. El administrador decide reenviar solo a un subconjunto de usuarios fallidos (por canal, por error, etc.):
+    \begin{adjustwidth}{0.6cm}{0cm}
+    4.A.1 El sistema permite aplicar un filtro previo al reenvío.\\
+    4.A.2 El administrador lo configura.\\
+    4.A.3 Volver al paso 3 del flujo básico.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Flujos de Excepción:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    2.E. El canal seleccionado no está configurado o presenta errores de integración:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    2.E.1 El sistema omite el reenvío y actualiza las métricas.\\
+    2.E.2 Fin del caso de uso.
+    \end{adjustwidth}
+
+    3.E. Ocurre un nuevo error al reenviar:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    3.E.1 El sistema registra el intento fallido y sugiere revisión técnica.\\
+    3.E.2 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Postcondiciones:} 
+    
+    Los mensajes fallidos se reenvían cuando es técnicamente posible.
+
+\subsection{Módulo de automatización}
+El módulo de Automatización permite definir, gestionar y supervisar reglas que desencadenan acciones automáticas ante eventos específicos del sistema, como la creación de cuentas, vencimientos de servicios o difusión de anuncios. Su objetivo es mejorar la eficiencia operativa mediante la ejecución programada y sin intervención manual de acciones predefinidas.
+
+Las funcionalidades incluyen la creación, activación, desactivación, eliminación y monitoreo de reglas de automatización, así como la personalización de condiciones, destinatarios y canales de envío. Este módulo contribuye a una experiencia más ágil, proactiva y escalable dentro del ecosistema del sistema.
+
+    \subsubsection{CU03.01. Crear Regla de Automatización}
+
+    \textbf{Descripción:} 
+    
+    El administrador configura reglas que desencadenan acciones automáticas cuando ocurre un evento definido en el sistema.
+    
+    \textbf{Descripción de Actores:}
+    
+    Administrador
+
+    \textbf{Precondiciones:}
+    \begin{enumerate}
+        \item El evento sobre el cual se aplicará la regla debe estar definido previamente.
+    \end{enumerate}
+
+    \textbf{Flujo Básico:}
+    \begin{enumerate}
+        \item El administrador selecciona la opción “Nueva regla”.
+        \item El sistema solicita los parámetros de configuración: evento, acción a ejecutar y destinatario.
+        \item El administrador completa los datos y confirma la configuración.
+        \item El sistema guarda la regla y la activa automáticamente.
+        \item Cuando el evento ocurre, el sistema ejecuta la acción vinculada.
+        \item Fin del caso de uso.
+    \end{enumerate}
+
+    \textbf{Flujo Alternativo:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    3.A. El administrador desea dejar la regla creada pero no activarla:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    3.A.1 Puede desmarcar la opción “Activar automáticamente”.\\
+    3.A.2 La regla queda registrada pero en estado inactivo.\\
+    3.A.3 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Flujo de Excepción:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    2.E. El evento no está registrado en el sistema:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    2.E.1 El sistema impide crear la regla y muestra un mensaje de error.\\
+    2.E.2 Fin del caso de uso.
+    \end{adjustwidth}
+
+    4.E. Ocurre un fallo al guardar la regla:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    4.E.1 El sistema informa el error y solicita reintentar más tarde.\\
+    4.E.2 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Postcondiciones:} 
+    
+    La regla queda activa y lista para ejecutarse cuando ocurra el evento definido.
+
+    \subsubsection{CU03.02. Desactivar Regla Automatizada}
+
+    \textbf{Descripción:} 
+    
+    El administrador desactiva temporalmente una regla sin necesidad de eliminarla.
+    
+
+    \textbf{Descripción de Actores:}
+    
+    Administrador
+
+    \textbf{Precondiciones:}
+    \begin{enumerate}
+        \item Debe existir al menos una regla activa.
+    \end{enumerate}
+
+    \textbf{Flujo Básico:}
+    \begin{enumerate}
+        \item El administrador selecciona una regla de automatización.
+        \item Presiona la opción “Desactivar”.
+        \item El sistema cambia el estado de la regla a “Inactiva”.
+        \item La regla no se ejecutará mientras esté desactivada.
+        \item Fin del caso de uso.
+    \end{enumerate}
+
+    \textbf{Flujo Alternativo:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    3.A. El administrador decide reactivar la regla más adelante:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    3.A.1 El sistema permite seleccionar la regla inactiva y activarla nuevamente.\\
+    3.A.2 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Flujo de Excepción:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    4.E. Ocurre un error del sistema al cambiar el estado de la regla:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    4.E.1 El sistema informa el fallo y no realiza cambios.\\
+    4.E.2 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Postcondiciones:} 
+    
+    La regla permanece registrada pero no ejecuta acciones mientras esté inactiva.
+
+    \subsubsection{CU03.03. Cancelar Acción Automatizada Programada}
+
+    \textbf{Descripción:} 
+    
+    El administrador cancelará manualmente una acción automática antes de que se ejecute, por solicitud de un usuario o por revisión del proceso.
+    
+
+    \textbf{Descripción de Actores:}
+    
+    Administrador
+
+    \textbf{Precondiciones:}
+    \begin{enumerate}
+        \item La acción debe estar programada pero aún no ejecutada.
+    \end{enumerate}
+
+    \textbf{Flujo Básico:}
+    \begin{enumerate}
+        \item El administrador consulta el historial de acciones programadas.
+        \item Selecciona la acción que desea cancelar.
+        \item Presiona la opción “Cancelar acción”.
+        \item El sistema marca la acción como cancelada y evita su ejecución.
+        \item Fin del caso de uso.
+    \end{enumerate}
+
+    \textbf{Flujo Alternativo:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    4.A. La acción ya se encuentra en ejecución:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    4.A.1 El sistema indica que no puede cancelarse.\\
+    4.A.2 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Flujos de Excepción:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    2.E. La solicitud de cancelación proviene de un usuario:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    2.E.1 El sistema registra la solicitud y la deriva para validación del administrador.\\
+    2.E.2 Una vez validada, se ejecuta el flujo básico.
+    \end{adjustwidth}
+
+    4.E. El sistema no encuentra la acción:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    4.E.1 Muestra un mensaje de estado y no realiza cambios.\\
+    4.E.2 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Postcondiciones:} 
+    
+    La acción queda registrada como cancelada y no se ejecuta.
+
+    \subsubsection{CU03.04. Automatizar Mensaje por Creación de Cuenta}
+
+    \textbf{Descripción:} 
+    
+    Se automatiza el envío de un mensaje de bienvenida u orientación al cliente cuando se registra una nueva cuenta en el sistema.\
+    
+
+    \textbf{Descripción de Actores:} 
+    
+    Administrador
+
+    \textbf{Precondiciones:}
+    \begin{enumerate}
+        \item El evento “creación de cuenta” debe estar registrado como evento disparador.
+    \end{enumerate}
+
+    \textbf{Flujo Básico:}
+    \begin{enumerate}
+        \item Selecciona el evento “creación de cuenta” como disparador.
+        \item Configura la acción “enviar mensaje de bienvenida” al nuevo cliente.
+        \item Define canal y contenido del mensaje (ej.: correo electrónico o WhatsApp).
+        \item Guarda la regla y la activa.
+        \item Cuando un cliente se registra, el sistema envía automáticamente el mensaje.
+        \item Fin del caso de uso.
+    \end{enumerate}
+
+    \textbf{Flujo de Excepción:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    3.E. El nuevo cliente no proporciona un canal válido:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    3.E.1 El sistema registra el fallo y lo muestra en las métricas.\\
+    3.E.2 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Postcondiciones:} 
+    
+    El cliente recibe una comunicación automática al registrarse.
+
+    \subsubsection{CU03.05. Automatizar Aviso de Expiración de Servicio}
+
+    \textbf{Descripción:}
+    
+    Permite automatizar el envío de un recordatorio cuando un servicio contratado por un usuario está próximo a vencer.
+    
+    \textbf{Descripción de Actores:} 
+    
+    Administrador
+
+    \textbf{Precondiciones:}
+    \begin{enumerate}
+        \item El sistema debe gestionar fechas de expiración asociadas a cada servicio por cliente.
+    \end{enumerate}
+
+    \textbf{Flujo Básico:}
+    \begin{enumerate}
+        \item Selecciona el evento “vencimiento de servicio” como disparador.
+        \item Configura un umbral de aviso (ej.: 5 días antes de la expiración).
+        \item Define el mensaje, canal y segmento aplicable.
+        \item Guarda y activa la automatización.
+        \item Cuando se cumple el umbral, el sistema envía automáticamente el aviso al usuario.
+        \item Fin del caso de uso.
+    \end{enumerate}
+
+    \textbf{Flujo Alternativo:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    3.A. El administrador quiere notificar también al área de soporte o ventas:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    3.A.1 Puede definir múltiples destinatarios.\\
+    3.A.2 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Flujo de Excepción:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    5.E. El sistema no puede recuperar la fecha de expiración:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    5.E.1 La regla no se ejecuta y se muestra en el log de errores.\\
+    5.E.2 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Postcondiciones:} 
+    
+    El cliente recibe un aviso automático sobre la expiración del servicio.
+
+    \subsubsection{CU03.06. Configurar Evento de Difusión de Información}
+
+    \textbf{Descripción:} 
+    
+    Automatizar la difusión de mensajes informativos o anuncios a un segmento de usuarios ante un evento relevante (por ejemplo: cambios en horarios, sorteos, etc.).
+    
+    \textbf{Descripción de Actores:} 
+    
+    Administrador
+
+    \textbf{Precondiciones:}
+    \begin{enumerate}
+        \item El segmento debe estar definido y el evento debe estar registrado.
+    \end{enumerate}
+
+    \textbf{Flujo Básico:}
+    \begin{enumerate}
+        \item Selecciona un evento de tipo “anuncio” o “información general”.
+        \item Asocia un mensaje con contenido dinámico (ej.: fecha del evento, lugar).
+        \item Selecciona un segmento de destinatarios.
+        \item Define el canal y la programación del envío.
+        \item Activa la automatización.
+        \item Fin del caso de uso.
+    \end{enumerate}
+
+    \textbf{Flujo Alternativo:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    4.A. El anuncio se repite cada cierto tiempo:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    4.A.1 El administrador puede marcarlo como evento recurrente.\\
+    4.A.2 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Flujo de Excepción:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    5.E. El sistema detecta un conflicto con otra campaña automatizada:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    5.E.1 Se muestra una advertencia al administrador para revisar el cronograma.\\
+    5.E.2 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Postcondiciones:} 
+    
+    El mensaje se enviará automáticamente cuando ocurra el evento planificado.
+
+    \subsubsection{CU03.07. Visualizar Historial de Automatizaciones Ejecutadas}
+
+    \textbf{Descripción:} 
+    
+    El administrador revisará las acciones automatizadas que han sido ejecutadas, sus resultados y estadísticas.
+
+    \textbf{Descripción de Actores:} 
+    
+    Administrador
+
+    \textbf{Precondiciones:}
+    \begin{enumerate}
+        \item Deben existir reglas de automatización activas y eventos ocurridos.
+    \end{enumerate}
+
+    \textbf{Flujo Básico:}
+    \begin{enumerate}
+        \item Selecciona la opción “Historial de automatizaciones”.
+        \item El sistema muestra una lista de ejecuciones recientes con fecha, evento y acción realizada.
+        \item El administrador puede filtrar por regla, fecha, estado o destinatario.
+        \item Puede visualizar detalles o exportar los datos.
+        \item Fin del caso de uso.
+    \end{enumerate}
+
+    \textbf{Flujo Alternativo:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    3.A. El administrador desea ver únicamente fallos:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    3.A.1 Aplica un filtro de “acciones fallidas”.\\
+    3.A.2 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Flujo de Excepción:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    2.E. No hay registros aún en el sistema:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    2.E.1 El sistema muestra un mensaje indicando que no hay historial disponible.\\
+    2.E.2 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Postcondiciones:} 
+    
+    El administrador accede a métricas y registros de automatizaciones previas.
+
+    \subsubsection{CU03.08. Eliminar Regla de Automatización}
+
+    \textbf{Descripción:} 
+    
+    El administrador elimina una regla de automatización que ya no es necesaria o que ha quedado obsoleta.
+    
+    \textbf{Descripción de Actores:}
+    
+    Administrador
+
+    \textbf{Precondiciones:}
+    \begin{enumerate}
+        \item El administrador debe tener permisos para gestionar reglas de automatización.
+        \item Debe existir al menos una regla registrada en el sistema.
+    \end{enumerate}
+
+    \textbf{Flujo Básico:}
+    \begin{enumerate}
+        \item El administrador accede al módulo de automatización.
+        \item Visualiza el listado de reglas configuradas.
+        \item Selecciona la regla que desea eliminar.
+        \item Presiona la opción "Eliminar".
+        \item El sistema solicita confirmación.
+        \item El administrador confirma la eliminación.
+        \item El sistema elimina la regla y muestra mensaje de éxito.
+        \item Fin del caso de uso.
+    \end{enumerate}
+
+    \textbf{Flujo Alternativo:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    5.A. El administrador decide cancelar la eliminación en el paso 5:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    5.A.1 El sistema cancela la operación.\\
+    5.A.2 La regla permanece activa o inactiva según su estado actual.\\
+    5.A.3 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Flujos de Excepción:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    5.E. La regla está actualmente en ejecución:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    5.E.1 El sistema bloquea la eliminación y muestra un mensaje indicando que debe desprogramarse primero.\\
+    5.E.2 Fin del caso de uso.
+    \end{adjustwidth}
+
+    7.E. Error técnico al intentar eliminar:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    7.E.1 El sistema muestra un mensaje de error y permite reintentar o cancelar.\\
+    7.E.2 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Postcondiciones:} 
+    
+    La regla seleccionada se elimina del sistema y no podrá ejecutarse ni recuperarse salvo respaldo externo.
+
+\subsection{Módulo de análisis y reportes}
+El módulo de Análisis y Reportes proporciona a los usuarios herramientas avanzadas para explorar, comparar y evaluar datos relacionados con la segmentación de usuarios y la efectividad de las campañas. Está orientado a facilitar la toma de decisiones estratégicas mediante reportes visuales, personalizados y automatizables.
+
+Incluye funcionalidades para generar reportes detallados, configurar reportes recurrentes, aplicar filtros dinámicos, exportar visualizaciones, identificar inconsistencias y acceder al historial completo de reportes generados. Este módulo permite al analista o administrador contar con una visión integral y actualizada del comportamiento de los usuarios y el rendimiento de las campañas.
+
+    \subsubsection{CU04.01. Generar Reporte de Segmentación}
+
+    \textbf{Descripción:} 
+    
+    El analista o administrador genera un reporte detallado sobre los usuarios segmentados según diversos criterios definidos.
+    
+    \textbf{Descripción de Actores:} 
+    
+    Analista de datos, Administrador
+
+    \textbf{Precondiciones:}
+    \begin{enumerate}
+        \item Los datos de segmentación deben estar cargados y actualizados.
+    \end{enumerate}
+
+    \textbf{Flujo Básico:}
+    \begin{enumerate}
+        \item Selecciona la opción “Reporte de segmentación”.
+        \item Define los criterios a analizar (edad, ubicación, comportamiento, etc.).
+        \item El sistema procesa los datos y genera visualizaciones (tablas, gráficos, mapas).
+        \item El analista explora los resultados.
+        \item Exporta el reporte en el formato deseado (PDF, Excel, etc.).
+        \item Fin del caso de uso.
+    \end{enumerate}
+
+    \textbf{Flujo Alternativo:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    2.A. El analista quiere aplicar múltiples filtros cruzados:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    2.A.1 El sistema permite combinar criterios y muestra resultados en tiempo real.\\
+    2.A.2 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Flujos de Excepción:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    3.E. Falla en la base de datos durante la carga:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    3.E.1 El sistema muestra un mensaje y permite reintentar.\\
+    3.E.2 Fin del caso de uso.
+    \end{adjustwidth}
+
+    4.E. Los datos presentan inconsistencias (vacíos, duplicados):
+    \begin{adjustwidth}{0.6cm}{0cm}
+    4.E.1 El sistema alerta al usuario y permite continuar bajo advertencia o abortar.\\
+    4.E.2 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Postcondiciones:} 
+    
+    El reporte queda disponible para consulta y puede ser exportado.
+
+    \subsubsection{CU04.02. Evaluar Efectividad de Campañas}
+
+    \textbf{Descripción:}
+    
+    Permite medir el impacto de una campaña aplicada a un segmento específico.
+    
+    \textbf{Descripción de Actores:}
+    
+    Analista de datos, Administrador
+
+    \textbf{Precondiciones:}
+    \begin{enumerate}
+        \item Deben existir campañas enviadas y métricas asociadas disponibles.
+    \end{enumerate}
+
+    \textbf{Flujo Básico:}
+    \begin{enumerate}
+        \item Selecciona la opción “Reporte de campaña”.
+        \item Filtra por campaña o segmento.
+        \item El sistema muestra métricas de desempeño (apertura, clics, conversiones).
+        \item El usuario analiza los resultados y puede exportar el reporte.
+        \item Fin del caso de uso.
+    \end{enumerate}
+
+    \textbf{Flujo Alternativo:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    3.A. El analista compara varias campañas a la vez:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    3.A.1 El sistema permite visualización comparativa.\\
+    3.A.2 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Flujo de Excepción:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    3.E. La campaña aún no tiene suficientes datos:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    3.E.1 El sistema informa que el reporte es preliminar.\\
+    3.E.2 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Postcondiciones:} 
+    
+    El reporte queda disponible con datos de desempeño de la campaña.
+
+    \subsubsection{CU04.03. Configurar Reportes Recurrentes}
+
+    \textbf{Descripción:} 
+    
+    Permite al analista automatizar la generación periódica de reportes con parámetros definidos.
+    
+    \textbf{Descripción de Actores:} 
+    
+    Analista de datos, Administrador
+
+    \textbf{Precondiciones:}
+    \begin{enumerate}
+        \item Se debe haber generado al menos un reporte previamente.
+    \end{enumerate}
+
+    \textbf{Flujo Básico:}
+    \begin{enumerate}
+        \item Selecciona un reporte previamente generado.
+        \item Indica la frecuencia deseada (diaria, semanal, mensual).
+        \item Define canal de entrega (correo, almacenamiento interno, etc.).
+        \item El sistema programa la automatización.
+        \item El reporte se genera y entrega automáticamente según el cronograma.
+        \item Fin del caso de uso.
+    \end{enumerate}
+
+    \textbf{Flujo Alternativo:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    2.A. Se desea modificar la programación:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    2.A.1 El usuario edita los parámetros de frecuencia o destinatario.\\
+    2.A.2 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Flujo de Excepción:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    4.E. Falla en la generación automática:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    4.E.1 El sistema guarda el intento fallido y notifica al responsable.\\
+    4.E.2 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Postcondiciones:} 
+    
+    El reporte se programa y se generará de forma periódica de manera automática.
+
+    \subsubsection{CU04.04. Exportar Reporte Personalizado}
+
+    \textbf{Descripción:} 
+    
+    Permite al usuario exportar únicamente secciones o visualizaciones específicas de un reporte.
+    
+    \textbf{Descripción de Actores:} 
+    
+    Analista de datos, Administrador
+
+    \textbf{Precondiciones:}
+    \begin{enumerate}
+        \item Un reporte debe haber sido previamente generado y visualizado.
+    \end{enumerate}
+
+    \textbf{Flujo Básico:}
+    \begin{enumerate}
+        \item Selecciona la opción “Exportar personalizado”.
+        \item Marca las secciones deseadas (gráficos, tablas, métricas específicas).
+        \item Define el formato de exportación.
+        \item El sistema genera el archivo y permite su descarga.
+        \item Fin del caso de uso.
+    \end{enumerate}
+
+    \textbf{Flujo de Excepción:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    4.E. Ocurre un error en la exportación:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    4.E.1 El sistema muestra un mensaje de error y sugiere intentar nuevamente.\\
+    4.E.2 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Postcondiciones:} 
+    
+    El archivo exportado contiene únicamente los elementos seleccionados.
+
+    \subsubsection{CU04.05. Visualizar Historial de Reportes Generados}
+
+    \textbf{Descripción:} 
+    
+    Permite acceder a los reportes generados anteriormente, para su revisión o reutilización.
+    
+    \textbf{Descripción de Actores:} 
+    
+    Analista de datos, Administrador
+
+    \textbf{Precondiciones:}
+    \begin{enumerate}
+        \item El sistema debe almacenar registros de reportes anteriores.
+    \end{enumerate}
+
+    \textbf{Flujo Básico:}
+    \begin{enumerate}
+        \item Selecciona la opción “Historial de reportes”.
+        \item El sistema muestra la lista ordenada por fecha o categoría.
+        \item El usuario selecciona un reporte para visualizarlo o exportarlo nuevamente.
+        \item Fin del caso de uso.
+    \end{enumerate}
+
+    \textbf{Flujo Alternativo:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    3.A. El usuario desea duplicar un reporte para usarlo como plantilla:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    3.A.1 El sistema permite “Guardar como nuevo”.\\
+    3.A.2 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Flujo de Excepción:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    1.E. El historial no contiene reportes:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    1.E.1 El sistema indica que no hay reportes previos disponibles.\\
+    1.E.2 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Postcondiciones:} 
+    
+    El reporte se programa y se generará de forma periódica de manera automática.
+
+    \subsubsection{CU04.06. Filtrar y Comparar Datos en Reportes}
+
+    \textbf{Descripción:} 
+    
+    El analista de datos o administrador aplica filtros dinámicos sobre reportes para comparar métricas específicas entre diferentes segmentos o campañas.
+
+    \textbf{Descripción de Actores:} 
+    
+    Analista de datos, Administrador
+
+    \textbf{Precondiciones:}
+    \begin{enumerate}
+        \item Debe existir al menos un reporte generado y disponible en el sistema.
+    \end{enumerate}
+
+    \textbf{Flujo Básico:}
+    \begin{enumerate}
+        \item El usuario accede al módulo de reportes.
+        \item Selecciona un reporte generado.
+        \item El sistema ofrece opciones de filtrado (por segmento, campaña, rango de fechas, métricas específicas).
+        \item El usuario aplica uno o más filtros.
+        \item El sistema actualiza la visualización según los filtros aplicados.
+        \item El usuario puede seleccionar dos o más grupos de datos para comparar.
+        \item El sistema genera una visualización comparativa de los datos seleccionados.
+        \item Fin del caso de uso.
+    \end{enumerate}
+
+    \textbf{Flujo Alternativo:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    5.A. El usuario desea restablecer los filtros aplicados:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    5.A.1 El usuario edita los parámetros de frecuencia o destinatario.\\
+    5.A.2 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Flujos de Excepción:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    2.E. No existen datos suficientes para aplicar filtros o realizar comparaciones:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    2.E.1 El sistema muestra un mensaje indicando la falta de datos.\\
+    2.E.2 Permite seleccionar otro reporte o modificar los filtros.\\
+    2.E.3 Fin del caso de uso.
+    \end{adjustwidth}
+
+    5.E. Error de carga durante la aplicación de filtros:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    5.E.1 El sistema notifica el error y permite reintentar.\\
+    5.E.2 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Postcondiciones:} 
+    
+    El usuario visualiza y compara datos específicos de manera filtrada, optimizando el análisis estratégico.
+
+    \subsubsection{CU04.07. Gestionar Reportes con Inconsistencias}
+
+    \textbf{Descripción:} 
+    
+    Este caso de uso describe cómo el analista o administrador identifica reportes afectados por inconsistencias de datos y solicita su regeneración o corrección.
+    
+    \textbf{Descripción de Actores:} 
+    
+    Administrador
+
+    \textbf{Precondiciones:}
+    \begin{enumerate}
+        \item Deben existir reportes generados.
+        \item El sistema debe contar con validaciones de consistencia de datos.
+    \end{enumerate}
+
+    \textbf{Flujo Básico:}
+    \begin{enumerate}
+        \item El usuario accede al módulo de reportes.
+        \item Visualiza un listado de reportes generados.
+        \item El sistema detecta e indica reportes con posibles inconsistencias (datos incompletos, duplicados, errores de carga).
+        \item El usuario selecciona un reporte afectado.
+        \item Solicita su regeneración automática o manual.
+        \item El sistema reintenta generar el reporte, informando el resultado.
+        \item Fin del caso de uso.
+    \end{enumerate}
+
+    \textbf{Flujo Alternativo:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    3.A. El usuario prefiere corregir los datos fuente manualmente antes de regenerar:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    3.A.1 El sistema ofrece opciones para actualizar datos fuente.\\
+    3.A.2 Luego permite reintentar la generación del reporte.\\
+    3.A.3 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Flujos de Excepción:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    5.E. Persisten las inconsistencias tras la regeneración:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    5.E.1 El sistema informa del error persistente.\\
+    5.E.2 Se recomienda escalar a soporte técnico o revisar integridad de los datos base.\\
+    5.E.3 Fin del caso de uso.
+    \end{adjustwidth}
+
+    6.E. Falla la regeneración automática por error de base de datos:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    6.E.1 El sistema registra el error y permite reintento manual posterior.\\
+    6.E.2 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Postcondiciones:} 
+    El reporte es corregido y disponible nuevamente para análisis, o bien, se registra la necesidad de una intervención mayor en los datos.
+
+\subsection{Módulo de Seguridad y Roles}
+El módulo de Seguridad y Roles tiene como objetivo garantizar el acceso controlado y seguro a las funcionalidades del sistema, protegiendo tanto la información sensible como los procesos operativos. Está orientado a establecer una estructura clara de permisos y responsabilidades, alineada con los perfiles de los distintos tipos de usuarios del sistema.
+
+Incluye funcionalidades para la gestión de autenticación, definición y asignación de roles, configuración de permisos granulares, auditoría de accesos, y trazabilidad de acciones. Este módulo asegura que cada usuario interactúe con el sistema de acuerdo con su nivel de autorización, fortaleciendo la integridad, confidencialidad y cumplimiento normativo de la solución.
+
+    \subsubsection{CU05.01. Crear Rol de Sistema}
+
+    \textbf{Descripción:} 
+
+    El administrador de seguridad crea un nuevo rol en el sistema, asignándole permisos específicos.
+    
+    \textbf{Descripción de Actores:} 
+
+    Administrador
+
+    \textbf{Precondiciones:}
+    \begin{enumerate}
+        \item El administrador debe tener permisos de gestión de roles.
+        \item El sistema debe estar operativo para registrar nuevos roles.
+    \end{enumerate}
+
+    \textbf{Flujo Básico:}
+    \begin{enumerate}
+        \item El administrador accede al módulo de gestión de roles.
+        \item Selecciona la opción "Crear nuevo rol".
+        \item El sistema solicita la información del rol (nombre, descripción y permisos asociados).
+        \item El administrador ingresa los datos requeridos.
+        \item El administrador guarda el nuevo rol.
+        \item El sistema confirma la creación y almacena el rol en la base de datos.
+        \item Fin del caso de uso.
+    \end{enumerate}
+
+    \textbf{Flujo Alternativo:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    3.A. El administrador desea guardar el rol como borrador:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    3.A.1 El sistema permite almacenar el rol en estado "borrador" para completar más tarde.\\
+    3.A.2 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Flujos de Excepción:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    3.E. El nombre del rol ya existe:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    3.E.1 El sistema muestra un mensaje de error indicando que debe ingresar un nombre único.\\
+    3.E.2 Fin del caso de uso.
+    \end{adjustwidth}
+
+    5.E. Ocurre un error del sistema al guardar:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    5.E.1 El sistema informa del error.\\
+    5.E.2 Permite reintentar o cancelar la creación.\\
+    5.E.3 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Postcondiciones:} 
+    
+    El nuevo rol queda registrado y disponible para ser asignado a los usuarios.
+
+    \subsubsection{CU05.02. Editar Rol de Sistema}
+
+    \textbf{Descripción:}
+    
+    El administrador de seguridad edita un rol existente para modificar su nombre o sus permisos asociados.
+    
+    \textbf{Descripción de Actores:} 
+    
+    Administrador
+
+    \textbf{Precondiciones:}
+    \begin{enumerate}
+        \item El administrador debe tener permisos de gestión de roles.
+        \item Debe existir al menos un rol registrado en el sistema.
+    \end{enumerate}
+
+    \textbf{Flujo Básico:}
+    \begin{enumerate}
+        \item El administrador accede al módulo de gestión de roles.
+        \item Visualiza la lista de roles existentes.
+        \item Selecciona el rol que desea modificar.
+        \item El sistema muestra los datos actuales del rol (nombre, descripción, permisos).
+        \item El administrador realiza los cambios necesarios.
+        \item Guarda las modificaciones.
+        \item El sistema actualiza el rol con los nuevos datos.
+        \item Fin del caso de uso.
+    \end{enumerate}
+
+    \textbf{Flujo Alternativo:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    5.A. El administrador decide cancelar la edición luego del paso 5:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    5.A.1 El sistema descarta los cambios realizados.\\
+    5.A.2 Mantiene el rol con la información original.\\
+    5.A.3 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Flujos de Excepción:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    4.E. El nuevo nombre del rol ya está en uso:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    4.E.1 El sistema muestra un mensaje de error indicando que debe seleccionar un nombre único.\\
+    4.E.2 Volver al paso 4.
+    \end{adjustwidth}
+
+    6.E. Ocurre un error del sistema al guardar las modificaciones:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    6.E.1 El sistema informa del error.\\
+    6.E.2 Permite reintentar o cancelar la operación.\\
+    6.E.3 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Postcondiciones:} 
+    
+    El rol se actualiza y queda disponible con el nuevo nombre y/o los nuevos permisos establecidos.
+
+    \subsubsection{CU05.03. Eliminar Rol de Sistema}
+
+    \textbf{Descripción:}
+    
+    El administrador de seguridad elimina un rol existente del sistema cuando ya no es necesario o está en desuso.
+    
+    \textbf{Descripción de Actores:} 
+    
+    Administrador
+
+    \textbf{Precondiciones:}
+    \begin{enumerate}
+        \item El administrador debe tener permisos de gestión de roles.
+        \item El rol a eliminar no debe estar asignado a ningún usuario activo.
+    \end{enumerate}
+
+    \textbf{Flujo Básico:}
+    \begin{enumerate}
+        \item El administrador accede al módulo de gestión de roles.
+        \item Visualiza el listado de roles existentes.
+        \item Selecciona el rol que desea eliminar.
+        \item Presiona la opción "Eliminar".
+        \item El sistema solicita confirmación.
+        \item El administrador confirma la eliminación.
+        \item El sistema elimina el rol del sistema.
+        \item Fin del caso de uso.
+    \end{enumerate}
+
+    \textbf{Flujo Alternativo:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    5.A. El administrador decide cancelar la eliminación después del paso 5:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    5.A.1 El sistema cancela la operación y mantiene el rol intacto.\\
+    5.A.2 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Flujos de Excepción:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    3.E. El rol está asignado a usuarios activos:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    3.E.1 El sistema bloquea la eliminación y muestra un mensaje de advertencia.\\
+    3.E.2 El administrador debe reasignar o eliminar los roles de los usuarios antes de poder eliminarlo.\\
+    3.E.3 Fin del caso de uso.
+    \end{adjustwidth}
+
+    7.E. Error del sistema al intentar eliminar:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    7.E.1 El sistema informa del error y permite reintentar o cancelar la operación.\\
+    7.E.2 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Postcondiciones:} 
+    
+    El rol seleccionado se elimina del sistema y ya no está disponible para asignaciones futuras.
+
+    \subsubsection{CU05.04. Asignar Rol a Usuario}
+
+    \textbf{Descripción:}
+    
+    El administrador asigna uno o más roles a un usuario del sistema, según su perfil o equipo de trabajo.
+    
+    \textbf{Descripción de Actores:} 
+    
+    Administrador
+
+    \textbf{Precondiciones:}
+    \begin{enumerate}
+        \item El usuario debe estar registrado en el sistema.
+    \end{enumerate}
+
+    \textbf{Flujo Básico:}
+    \begin{enumerate}
+        \item El administrador selecciona un usuario del listado.
+        \item Visualiza los roles disponibles.
+        \item Asigna uno o más roles al usuario (por ejemplo: Analista, Marketing, Soporte).
+        \item Guarda los cambios.
+        \item El sistema actualiza los permisos del usuario.
+        \item Fin del caso de uso.
+    \end{enumerate}
+
+    \textbf{Flujo Alternativo:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    3.A. El usuario ya tiene un rol asignado y se desea modificar:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    3.A.1 El administrador puede reemplazar o agregar permisos adicionales.\\
+    3.A.2 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Flujo de Excepción:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    3.E. El usuario no está registrado o ha sido eliminado:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    3.E.1 El sistema muestra un error y no permite continuar.\\
+    3.E.2 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Postcondiciones:}
+    
+    El usuario accede únicamente a las funcionalidades permitidas por su nuevo rol.
+
+    \subsubsection{CU05.05. Modificar Permisos de Usuario por Solicitud}
+
+    \textbf{Descripción:} 
+    
+    El administrador modifica los permisos de un usuario tras una solicitud interna (por cambio de equipo o función).
+    
+    \textbf{Descripción de Actores:} 
+    
+    Administrador, Usuario del sistema
+
+    \textbf{Precondiciones:}
+    \begin{enumerate}
+        \item El usuario debe tener un rol asignado previamente.
+    \end{enumerate}
+
+    \textbf{Flujo Básico:}
+    \begin{enumerate}
+        \item Accede al módulo de permisos.
+        \item Localiza al usuario solicitante.
+        \item Modifica el rol asignado o personaliza los permisos.
+        \item Guarda los cambios.
+        \item El sistema actualiza los accesos del usuario en tiempo real.
+        \item Fin del caso de uso.
+    \end{enumerate}
+
+    \textbf{Flujo Alternativo:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    3.A. Se solicita agregar un nuevo rol sin quitar el anterior:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    3.A.1 El administrador selecciona la opción de “rol adicional”.\\
+    3.A.2 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Flujo de Excepción:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    2.E. La solicitud proviene de un usuario sin autorización para cambiar de equipo:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    2.E.1 El sistema bloquea la acción y notifica al administrador.\\
+    2.E.2 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Postcondiciones:}
+    
+    El usuario podrá acceder a las funcionalidades de acuerdo al nuevo rol asignado.
+
+    \subsubsection{CU05.06. Revocar Acceso de Usuario}
+
+    \textbf{Descripción:} 
+    
+    El administrador puede quitar permisos a un usuario o deshabilitar su cuenta cuando ya no debe acceder al sistema.
+    
+    \textbf{Descripción de Actores:} 
+    
+    Administrador
+
+    \textbf{Precondiciones:}
+    \begin{enumerate}
+        \item El usuario debe tener permisos asignados previamente.
+    \end{enumerate}
+
+    \textbf{Flujo Básico:}
+    \begin{enumerate}
+        \item Selecciona un usuario activo.
+        \item Presiona la opción “Revocar acceso”.
+        \item El sistema elimina temporal o permanentemente los permisos.
+        \item El acceso del usuario queda bloqueado.
+        \item Fin del caso de uso.
+    \end{enumerate}
+
+    \textbf{Flujo de Excepción:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    3.E. El usuario tiene procesos activos en ejecución:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    3.E.1 El sistema advierte al administrador antes de completar la revocación.\\
+    3.E.2 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Postcondiciones:} 
+    
+    El usuario no podrá acceder al sistema hasta nueva autorización.
+
+    \subsubsection{CU05.07. Detectar Acceso No Autorizado}
+
+    \textbf{Descripción:}
+    
+    Se activa cuando un usuario intenta ingresar a una sección del sistema para la cual no tiene permisos.
+    
+    \textbf{Descripción de Actores:} 
+    
+    Administrador, Usuario del sistema
+
+    \textbf{Precondiciones:}
+    \begin{enumerate}
+        \item El usuario debe haber iniciado sesión en el sistema.
+    \end{enumerate}
+
+    \textbf{Flujo Básico:}
+    \begin{enumerate}
+        \item El sistema verifica los permisos del usuario.
+        \item Detecta que no posee autorización para esa sección.
+        \item Bloquea el acceso y muestra un mensaje de advertencia.
+        \item Registra el intento fallido en el log de seguridad.
+        \item El administrador puede revisar el log para análisis posterior.
+        \item Fin del caso de uso.
+    \end{enumerate}
+
+    \textbf{Flujo de Excepción:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    3.E. Hay múltiples intentos de acceso no autorizado:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    3.E.1 El sistema bloquea temporalmente al usuario y notifica al administrador.\\
+    3.E.2 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Postcondiciones:} 
+    
+    Se registra el evento para seguimiento de seguridad.
+
+    \subsubsection{CU05.08. Consultar Permisos Asignados a un Usuario}
+
+    \textbf{Descripción:} 
+    
+    Permite al administrador visualizar el conjunto actual de roles y permisos que tiene un usuario específico.
+    
+    \textbf{Descripción de Actores:} 
+    
+    Administrador
+
+    \textbf{Precondiciones:}
+    \begin{enumerate}
+        \item El usuario debe estar registrado en el sistema.
+    \end{enumerate}
+
+    \textbf{Flujo Básico:}
+    \begin{enumerate}
+        \item Busca y selecciona al usuario.
+        \item El sistema muestra una lista detallada de sus roles y permisos actuales.
+        \item El administrador puede exportar o imprimir esta información si es necesario.
+        \item Fin del caso de uso.
+    \end{enumerate}
+
+    \textbf{Postcondiciones:} 
+    
+    Se obtiene una visión clara de los accesos asignados a un usuario determinado.
+
+    \subsubsection{CU05.09. Automatizar Eliminación de Roles por Inactividad}
+
+    \textbf{Descripción:} 
+    
+    El sistema elimina automáticamente los roles asignados a usuarios que han estado inactivos durante un período superior a un límite definido (por ejemplo, 30 días).
+
+    \textbf{Descripción de Actores:} 
+    
+    Administrador
+
+    \textbf{Precondiciones:}
+    \begin{enumerate}
+        \item El sistema debe registrar la última fecha de acceso de los usuarios.
+        \item La funcionalidad de auditoría de accesos debe estar activa.
+    \end{enumerate}
+
+    \textbf{Flujo Básico:}
+    \begin{enumerate}
+        \item El sistema ejecuta un proceso programado de revisión de usuarios activos.
+        \item Identifica usuarios que no han iniciado sesión en más de X días (configurable).
+        \item El sistema elimina automáticamente todos los roles asignados a esos usuarios.
+        \item Se registra en el historial de auditoría la acción de eliminación.
+        \item Se notifica al administrador de seguridad sobre las eliminaciones realizadas.
+        \item Fin del caso de uso.
+    \end{enumerate}
+
+    \textbf{Flujo Alternativo:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    3.A. Se desea únicamente desactivar temporalmente los accesos:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    3.A.1 El sistema ofrece la opción de cambiar estado a "inactivo" en lugar de eliminar roles.\\
+    3.A.2 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Flujo de Excepción:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    2.E. Error en la verificación de inactividad:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    2.E.1 El sistema informa el error en los logs y omite la eliminación hasta resolver la falla.\\
+    2.E.2 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Postcondiciones:} 
+    
+    Los usuarios inactivos pierden sus roles y no pueden acceder al sistema, garantizando la seguridad y el control de accesos.
+
+    \subsubsection{CU05.10. Auditar Accesos}
+
+    \textbf{Descripción:} 
+    
+    El sistema registra y permite consultar todos los intentos de acceso, tanto exitosos como fallidos, para fines de auditoría de seguridad.
+    
+    \textbf{Descripción de Actores:} 
+    
+    Administrador
+
+    \textbf{Precondiciones:}
+    \begin{enumerate}
+        \item El sistema debe tener habilitado el registro de eventos de acceso.
+        \item Deben existir intentos de acceso realizados por usuarios.
+    \end{enumerate}
+
+    \textbf{Flujo Básico:}
+    \begin{enumerate}
+        \item El sistema registra automáticamente cada intento de acceso (login) realizado.
+        \item Identifica si el intento es exitoso o fallido.
+        \item Guarda información relevante: usuario, fecha y hora, dirección IP, resultado del intento.
+        \item El administrador accede al módulo de auditoría.
+        \item Filtra o consulta los registros de accesos según usuario, resultado, o período de tiempo.
+        \item El sistema muestra el historial detallado de accesos.
+        \item Fin del caso de uso.
+    \end{enumerate}
+
+    \textbf{Flujo Alternativo:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    6.A. El administrador desea exportar los registros:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    6.A.1 El sistema permite exportar los registros en formatos como CSV o PDF.\\
+    6.A.2 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Flujos de Excepción:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    5.E. No existen registros disponibles:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    5.E.1 El sistema muestra un mensaje indicando que no se han registrado accesos en el período consultado.\\
+    5.E.2 Fin del caso de uso.
+    \end{adjustwidth}
+
+    6.E. Error de carga de registros:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    6.E.1 El sistema informa del error y sugiere reintentar.\\
+    6.E.2 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Postcondiciones:} 
+    
+    El administrador puede analizar los intentos de acceso, detectar comportamientos sospechosos y tomar medidas correctivas.
+
+    \subsubsection{CU05.11. Auditar Cambios de Permisos}
+
+    \textbf{Descripción:}
+    
+    Este caso de uso describe cómo el sistema registra y permite consultar todas las modificaciones realizadas sobre los permisos y roles asignados a los usuarios.
+    
+    \textbf{Descripción de Actores:} 
+    
+    Administrador
+
+    \textbf{Precondiciones:}
+    \begin{enumerate}
+        \item El sistema debe tener habilitado el registro de cambios de roles y permisos.
+        \item Deben haberse realizado acciones de creación, edición, asignación o eliminación de roles.
+    \end{enumerate}
+
+    \textbf{Flujo Básico:}
+    \begin{enumerate}
+        \item Cada vez que un administrador realiza una acción sobre roles o permisos, el sistema registra automáticamente la acción.
+        \item Guarda información como: usuario afectado, acción realizada, usuario responsable, fecha, hora, detalles del cambio.
+        \item El administrador accede al módulo de auditoría.
+        \item Filtra o consulta los registros de cambios de permisos.
+        \item El sistema muestra el historial detallado de cambios.
+        \item Fin del caso de uso.
+    \end{enumerate}
+
+    \textbf{Flujo Alternativo:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    5.A. El administrador desea exportar los registros:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    5.A.1 El sistema permite exportar los registros en formatos como CSV o PDF.\\
+    5.A.2 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Flujos de Excepción:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    5.E1. No existen registros de cambios en el período consultado:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    5.E1.1 El sistema muestra un mensaje indicando que no hay acciones registradas.\\
+    5.E1.2 Fin del caso de uso.
+    \end{adjustwidth}
+
+    5.E2. Error de carga de registros:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    5.E2.1 El sistema informa del error y permite reintentar.\\
+    5.E2.2 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Postcondiciones:} 
+    
+    El administrador puede analizar los cambios realizados y verificar trazabilidad y cumplimiento.
+
+    \subsubsection{CU05.12. Clonar Permisos entre Usuarios}
+
+    \textbf{Descripción:} 
+    
+    Se permite copiar la configuración de roles y permisos de un usuario a otro, útil para integrantes del mismo equipo.
+    
+    \textbf{Descripción de Actores:} 
+    Administrador
+
+    \textbf{Precondiciones:}
+    \begin{enumerate}
+        \item Ambos usuarios deben estar registrados.
+    \end{enumerate}
+
+    \textbf{Flujo Básico:}
+    \begin{enumerate}
+        \item Inicia cuando el administrador accede al módulo de permisos.
+        \item Selecciona al usuario “origen”.
+        \item Selecciona al usuario “destino”.
+        \item Presiona la opción “Clonar permisos”.
+        \item El sistema solicita confirmación.
+        \item Se copian los permisos y roles del usuario origen al destino.
+        \item Fin del caso de uso.
+    \end{enumerate}
+
+    \textbf{Flujo Alternativo:}
+    \begin{adjustwidth}{0.6cm}{0cm}
+    4.A. El usuario destino ya tiene roles asignados:
+    \begin{adjustwidth}{0.6cm}{0cm}
+    4.A.1 El sistema ofrece la opción de sobrescribir, fusionar o cancelar.\\
+    4.A.2 Fin del caso de uso.
+    \end{adjustwidth}
+    \end{adjustwidth}
+
+    \textbf{Postcondiciones:} 
+    
+    El usuario podrá acceder a las funcionalidades de acuerdo al nuevo rol asignado.
+
+
+\end{document} % Fin del contenido
+
