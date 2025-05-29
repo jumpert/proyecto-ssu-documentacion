@@ -21,6 +21,10 @@
 \usepackage{enumitem}
 \usepackage{array}
 \usepackage{ragged2e}     % Para alineación con \raggedright
+\usepackage[dvipsnames]{xcolor}
+\hypersetup{colorlinks=true, allcolors=blue}
+\setcounter{secnumdepth}{3}   % number sections down to subsubsection
+\setcounter{tocdepth}{3}      % show same depth in TOC
 
 % --------------------------------------------------
 %                 TITLE-PAGE DATA
@@ -212,27 +216,28 @@
       \centering
       \renewcommand{\arraystretch}{1.6}
       \setlength{\tabcolsep}{10pt}
-      \begin{tabular}{ll}
-        \toprule
-        \rowcolor{gray!10}
-        \textbf{El problema} & La segmentación manual de usuarios para el envío \\ \rowcolor{gray!10} & de mensajes y campañas personalizadas provoca \\ \rowcolor{gray!10} & ineficiencias y limita la capacidad de respuesta \\ \rowcolor{gray!10} & del negocio.\\
-    \midrule
-    \textbf{Afecta a} & Gerente de Marketing (principal interesado)\\
-                      \rowcolor{white}
-                      & Gerente de TI\\
-                      \rowcolor{white}
-                      & Analista de BI\\
-                      \rowcolor{white}
-                      & Arquitecto de Sistemas\\
-    \midrule
-        \rowcolor{gray!10}
-        \textbf{Cuyo impacto es} & Actualmente realizan la tarea a mano, \\ \rowcolor{gray!10} & formulando consultas personalizadas para cada \\ \rowcolor{gray!10} & evento del negocio. \\
-        \midrule
-        \textbf{Una solución exitosa sería} & Automatizar la posibilidad de segmentar usuarios en forma estática (notificaciones programadas, de carácter general) y dinámica (específica dirigida a cierto grupo de clientes). Así como también el apoyo a la formulación de contenidos. \\
+      
+      \rowcolors{2}{gray!10}{white} % Filas alternadas
+      \begin{tabular}{>{\raggedright\arraybackslash}m{7cm}
+                    >{\centering\arraybackslash}m{3cm}
+                    >{\centering\arraybackslash}m{2cm}}
+        \toprule\toprule
+        %\rowcolor{gray!30}
+        \textbf {Descripción} & \textbf {Impacto} & \textbf{Valor} \\
+        \hline
+        Modulos o procesos principales, críticos      &  Crítico      & 5 \\
+      %en mi opinion va un hline aca
+        Módulos o procesos principales, pero no tan críticos& Importante      & 4 \\
+        
+        Módulos o procesos secundarios, importantes      & Neutral      & 3 \\
+        
+        Módulos o procesos secundarios, poco usados & Leve & 2\\
+
+        Funcionalidades o procesos terciarios, que no afectan&Nulo&1\\
         \bottomrule
       \end{tabular}
-      \caption{Declaración del Problema}
-      \label{tab:problema}
+      \caption{ Impacto }
+      \label{tab:impacto}
     \end{table}
 
     \newpage
