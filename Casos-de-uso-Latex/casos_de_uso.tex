@@ -1,43 +1,76 @@
-\documentclass[12pt]{article} 
+\documentclass[12pt,a4paper]{article}
 
-\usepackage[utf8]{inputenc}
-\usepackage[spanish]{babel}
-\usepackage{geometry} 
+% --------------------------------------------------
+%            PACKAGES YOU'LL ACTUALLY USE
+% --------------------------------------------------
+\usepackage[utf8]{inputenc}   % allow ñ, á, ü…
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}          % better Latin Modern fonts
+\usepackage{geometry}         % sane margins
+\geometry{margin=2.5cm}
+\usepackage{graphicx}         % \includegraphics
+\usepackage{caption}          % nicer figure/table captions
+\usepackage{booktabs}         % professional-looking tables
+\usepackage{hyperref}         % clickable TOC / refs
+\usepackage[table,xcdraw]{xcolor}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{multirow}
+\usepackage{colortbl} % colored tables
+\usepackage{setspace}    % Para interlineado
+\usepackage{titling}     % Para personalizar título
+\hypersetup{colorlinks=true, allcolors=black}
+\setcounter{secnumdepth}{3}   % number sections down to subsubsection
+\setcounter{tocdepth}{3}      % show same depth in TOC
+
 \usepackage{changepage}
+\usepackage{float}
+\usepackage{array}
 \usepackage[spanish]{babel}
 \addto\captionsspanish{\renewcommand{\tablename}{Tabla}}   
-\usepackage{graphicx} 
-\geometry{a4paper, margin=2.5cm}
+% \usepackage{graphicx} 
+% \geometry{a4paper, margin=2.5cm}
 % importar package para usar ejemplos
 \usepackage{amsthm}
 
-\begin{document} 
-\title{Sistema de Segmentación de Usuarios\\
+% --------------------------------------------------
+%                 TITLE-PAGE DATA
+% --------------------------------------------------
+\begin{document}
+\begin{titlepage}
+  \begin{center}
+    \vfill
 
-\large{Especificación de Casos de Uso}}
+    % Logo (ajusta el ancho según sea necesario)
+    \includegraphics[width=0.6\textwidth]{../images/logo-ucu.png}\\[3cm]
 
-% añadir imagen
-\begin{figure}
-    \centering
-    \includegraphics[width=1\textwidth]{./Logo-UCU.jpg}
+    \textsc{\LARGE Universidad Católica del Uruguay}\\[0.2cm]
+   % \textsc{\Large Facultad de Ciencias y Tecnología}\\[2cm]
+    \vspace{0,7cm}
+    {\Huge \bfseries Sistema de Segmentación de Usuarios}\\[0.5cm]
+    {\Large Documento de Casos de Uso}\\[4cm]
     
-    \label{fig:mi_imagen}
-\end{figure}
+    \textbf{Autores:} 
+    Juan Lupi\\ 
+    Juan Perez \\ 
+    Rodrigo Jauregui\\
+    Sofía Pareja \\ 
+    Tomás Silva\\ 
+    
+    \vspace{0,3cm}
+    \textbf{Tutor:} Sebastián Feirres\\
+    \vspace{0,3cm}
+    \textbf{Carrera:} Ingeniería en Informática\\[2cm]
 
-\author{
-    \textbf{Rodrigo Jauregui} \\
-    \textbf{Juan Lupi} \\
-    \textbf{Sofía Pareja} \\
-    \textbf{Juan Pérez} \\
-    \textbf{Tomás Silva} \\
-}
-\date{\today} 
+    \vfill
 
-\maketitle % Muestra el título, autor y fecha
-
-\newpage
-\tableofcontents % Muestra el índice
-\newpage
+    Montevideo, \today
+  \end{center}
+\end{titlepage}
+% --------------------------------
+%              AUTOMATIC TABLE OF CONTENTS
+% --------------------------------------------------
+\tableofcontents
+\newpage      % start first real page on a fresh sheet
 
 \section{Historial de revisiones}
 \begin{table}[h]
