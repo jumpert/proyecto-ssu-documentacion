@@ -1,0 +1,247 @@
+\documentclass[12pt,a4paper]{article}
+
+% --------------------------------------------------
+%            PACKAGES YOU'LL ACTUALLY USE
+% --------------------------------------------------
+\usepackage[utf8]{inputenc}   % allow ñ, á, ü…
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}          % better Latin Modern fonts
+\usepackage{geometry}         % sane margins
+\geometry{margin=2.5cm}
+\usepackage{graphicx}         % \includegraphics
+\usepackage{caption}          % nicer figure/table captions
+\usepackage{booktabs}         % professional-looking tables
+\usepackage{hyperref}         % clickable TOC / refs
+\usepackage[table,xcdraw]{xcolor}
+\usepackage{multirow}
+\usepackage{colortbl} % colored tables
+\usepackage{setspace}    % Para interlineado
+\usepackage{titling}     % Para personalizar título
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{ragged2e}     % Para alineación con \raggedright
+
+% --------------------------------------------------
+%                 TITLE-PAGE DATA
+% --------------------------------------------------
+\begin{document}
+\begin{titlepage}
+  \begin{center}
+    \vfill
+
+    % Logo (ajusta el ancho según sea necesario)
+    \includegraphics[width=0.6\textwidth]{images/logo-ucu.png}\\[3cm]
+
+    \textsc{\LARGE Universidad Católica del Uruguay}\\[0.2cm]
+   % \textsc{\Large Facultad de Ciencias y Tecnología}\\[2cm]
+    \vspace{0,7cm}
+    {\Huge \bfseries Sistema de Segmentación de Usuarios}\\[0.5cm]
+    {\Large Visión}\\[6cm]
+    
+    \textbf{Autores:} 
+    Juan Lupi\\ 
+    Juan Perez \\ 
+    Rodrigo Jauregui\\
+    Sofía Pareja \\ 
+    Tomás Silva\\ 
+    
+    \vspace{0,3cm}
+    \textbf{Tutor:} Sebastián Feirres\\
+    \vspace{0,3cm}
+    \textbf{Carrera:} Ingeniería en Informática\\[2cm]
+
+    \vfill
+
+    Montevideo, \today
+  \end{center}
+\end{titlepage}--------------------------------
+%              AUTOMATIC TABLE OF CONTENTS
+% --------------------------------------------------
+\tableofcontents
+\newpage      % start first real page on a fresh sheet
+% --------------------------------------------------
+%                    SECTIONS
+% --------------------------------------------------
+
+% --------------------------------------------------
+%                    Historial de revisiones
+% --------------------------------------------------
+
+\section{Historial de revisiones}
+\begin{table}[htbp]
+   \centering
+   \renewcommand{\arraystretch}{1.6}
+   \setlength{\tabcolsep}{10pt}
+   \rowcolors{2}{gray!10}{white} % Filas alternadas
+   \begin{tabular}{>{\raggedright\arraybackslash}c
+                >{\centering\arraybackslash}c
+                >{\centering\arraybackslash}c
+                >{\centering\arraybackslash}c}
+    \toprule
+    %\rowcolor{gray!30}
+    \textbf {Versión} & \textbf {Descripción} & \textbf {Fecha} & \textbf{Autor} \\
+    \midrule
+    1.0 & Desarrollo inicial del documento & 15/04/2025 & Juan Lupi \\
+    1.0 & Posicionamiento del Proyecto & 15/04/2025 & Tomás Silva \\
+    1.1 & Correcciones & 03/05/2025 & Juan Lupi \\
+    1.1 & Cambios en tipografía y carátula & 17/05/2025 & Juan Lupi \\
+    1.1 & Continuación del documento & 27/05/2025 & Juan Lupi \\
+    \bottomrule
+  \end{tabular}
+  \caption{ Historial de revisiones }
+  \label{tab:historial}
+\end{table}
+
+% --------------------------------------------------
+%                    Introducción
+% --------------------------------------------------
+
+\section{ Introducción }
+  El propósito de este documento es reunir, analizar y definir las necesidades de alto nivel del usuario y las funcionalidades del Sistema de Segmentación de Usuarios. Se enfoca en las capacidades requeridas por los usuarios objetivo y en por qué existen esas necesidades. Los detalles de cómo el sistema satisfará esas necesidades se describen en el documento de casos de uso y en las especificaciones de requerimientos suplementarios.
+
+  \subsection{ Definiciones, Acrónimos y Abreviaciones }
+    Esta sección tiene como objetivo clarificar los términos técnicos y de negocio que se utilizarán a lo largo del documento. Incluir estas definiciones permite establecer un lenguaje común entre todas las partes involucradas en el proyecto, facilitando la comprensión y evitando ambigüedades durante el análisis, diseño, desarrollo e implementación del sistema.
+
+    \subsubsection{ \textit{Definiciones técnicas} }
+
+      \begin{itemize}
+        \item \textbf{RF - Requerimiento Funcional / Requisito Funcional:}  
+        Describe una funcionalidad específica que el sistema debe cumplir para satisfacer una necesidad del usuario o del negocio.
+        
+        \item \textbf{RNF - Requerimiento No Funcional / Requisito No Funcional:}  
+        Define criterios de calidad o restricciones del sistema, como rendimiento, seguridad, usabilidad o disponibilidad.
+        
+        \item \textbf{CU - Caso de Uso:}  
+        Representa una interacción típica entre un usuario y el sistema para lograr un objetivo particular.
+        
+        \item \textbf{BUC - Business User Case / Caso de Uso de Negocio:}  
+        Describe procesos o actividades que reflejan necesidades o acciones del negocio, independientemente de las soluciones tecnológicas.
+        
+        \item \textbf{PUC - Product User Case / Caso de Uso de Producto:}  
+        Define cómo un producto o sistema debe comportarse para apoyar un BUC o una necesidad específica de usuario.
+        
+        \item \textbf{BE - Business Event / Evento de Negocio:}  
+        Es un hecho o situación que ocurre en el entorno del negocio y que dispara una acción o proceso dentro del sistema.
+      \end{itemize}
+
+    \subsubsection{ \textit{Definiciones de negocio} }
+
+      \begin{itemize}
+        \item \textbf{SSU - Sistema de Segmentación de Usuarios}  
+                
+        \item \textbf{CRM - Customer Relationship Management / Gestión de Relaciones con el Cliente: }  
+        Conjunto de estrategias, prácticas y tecnologías utilizadas para gestionar y analizar las interacciones con los clientes a lo largo de su ciclo de vida, con el objetivo de mejorar las relaciones comerciales y optimizar la fidelización y el crecimiento de ventas.
+        
+        \item \textbf{Segmento: }  
+        Es un conjunto definido de entidades, en este contexto: usuarios, que comparten una o varias características comunes, las cuales se definen por criterios establecidos.
+        
+      \end{itemize}
+
+  \subsection{ Referencias }
+    Esta sección enumera los documentos y materiales utilizados como base para la elaboración del presente proyecto. Las referencias aquí citadas contienen información relevante sobre el contexto, los requerimientos, la planificación, el diseño y las decisiones técnicas adoptadas. Constituyen fuentes de consulta clave para el desarrollo y seguimiento del sistema.
+
+    \begin{itemize}
+      \item {Documento de Anteproyecto SSU - La Banca}  
+      
+      \item {Carta Presentación Proyecto}
+      
+      \item {Documento Justificación de Herramientas SSU}   
+    
+      \item {Especificación de Casos de Uso}
+    
+      \item {Especificación de Requerimientos Funcionales y No Funcionales}
+    
+      \item {Lista de Riesgos}
+      
+      \item {Plan de Proyecto}
+      
+      \item {Plan de Pruebas}
+      
+      \item {Notas de Arquitectura y Diseño}
+    
+    \end{itemize}
+
+% --------------------------------------------------
+%           Posicionamiento del Proyecto
+% --------------------------------------------------
+
+\section{Posicionamiento del Proyecto}
+  Esta sección presenta una visión general del proyecto, explicando el contexto en el que surge, su relevancia estratégica para el cliente y el valor que busca aportar a través del desarrollo del producto.
+  \\[0.5em]
+  El Sistema de Segmentación de Usuarios (SSU) surge para optimizar y coordinar eficientemente diversos canales de comunicación. Este sistema permite segmentar usuarios mediante un coordinador que captura eventos de comunicación, adquiere los segmentos correspondientes, y envía comunicaciones a través de los canales adecuados. Facilitará la automatización del envío de notificaciones, correos electrónicos personalizados y otros servicios implementados por el cliente.
+    
+  \subsection{ Oportunidad de negocios }
+    En esta subsección se describe la oportunidad comercial que el cliente busca aprovechar mediante el proyecto. Se analiza cómo este desarrollo contribuirá a mejorar procesos, reducir costos o generar nuevas oportunidades de valor.
+    \\[0.5em]
+    Actualmente, el cliente cuenta con un departamento de inteligencia de negocios para segmentar las cuentas de sus usuarios y opera múltiples canales de comunicación de manera manual. Automatizar el envío de comunicaciones a segmentos específicos de usuarios agilizará el proceso y reducirá costos laborales. La oportunidad de negocio radica en desarrollar un sistema que permita segmentar usuarios según criterios definidos por el cliente y enviar notificaciones a través de varios canales de comunicación seleccionados.
+
+  \subsection{ Declaración del problema }
+    Aquí se expone de manera concisa el problema principal que el proyecto pretende abordar. Se contextualiza la necesidad sin detallar aún las soluciones técnicas.
+    \\[0.5em]
+    Actualmente, el cliente gestiona de forma manual el envío de comunicaciones y campañas publicitarias a sus usuarios, utilizando procesos poco eficientes y no automatizados. Esta metodología implica la ejecución manual de tareas repetitivas como la segmentación de usuarios y el envío de mensajes, lo que genera demoras, dependencia de recursos humanos y una limitada capacidad de respuesta ante eventos del negocio.
+ 
+    \begin{table}[htbp]
+      \centering
+      \renewcommand{\arraystretch}{1.6}
+      \setlength{\tabcolsep}{10pt}
+      \begin{tabular}{ll}
+        \toprule
+        \rowcolor{gray!10}
+        \textbf{El problema} & La segmentación manual de usuarios para el envío \\ \rowcolor{gray!10} & de mensajes y campañas personalizadas provoca \\ \rowcolor{gray!10} & ineficiencias y limita la capacidad de respuesta \\ \rowcolor{gray!10} & del negocio.\\
+    \midrule
+    \textbf{Afecta a} & Gerente de Marketing (principal interesado)\\
+                      \rowcolor{white}
+                      & Gerente de TI\\
+                      \rowcolor{white}
+                      & Analista de BI\\
+                      \rowcolor{white}
+                      & Arquitecto de Sistemas\\
+    \midrule
+        \rowcolor{gray!10}
+        \textbf{Cuyo impacto es} & Actualmente realizan la tarea a mano, \\ \rowcolor{gray!10} & formulando consultas personalizadas para cada \\ \rowcolor{gray!10} & evento del negocio. \\
+        \midrule
+        \textbf{Una solución exitosa sería} & Automatizar la posibilidad de segmentar usuarios \\ & en forma estática (notificaciones programadas, de \\ & carácter general) y dinámica (específica dirigida a \\ & cierto grupo de clientes). Así como también el \\ & apoyo a la formulación de contenidos. \\
+        \bottomrule
+      \end{tabular}
+      \caption{Declaración del Problema}
+      \label{tab:problema}
+    \end{table}
+
+    \newpage
+   
+  \subsection{ Declaración de posicionamiento del Producto }
+    Esta parte ofrece un resumen general del producto a desarrollar, resaltando sus objetivos clave y su propuesta de valor, sin entrar todavía en aspectos técnicos o funcionales específicos.
+    \\[0.5em]
+    El sistema a desarrollar es una solución personalizada para \textit{La Banca Juegos Oficiales}, orientada a automatizar y optimizar la comunicación entre la empresa y sus usuarios. Se trata de un sistema de segmentación de usuarios que funciona como un CRM enfocado en campañas de comunicación.
+    \\[0.5em]
+    Este producto permite coordinar distintos canales de comunicación, segmentar a los usuarios según criterios estáticos o dinámicos definidos por el operador, y enviar mensajes personalizados de forma eficiente. Esto es representado en la siguiente tabla:
+
+    \begin{table}[htbp]
+      \centering
+      \renewcommand{\arraystretch}{1.6}
+      \setlength{\tabcolsep}{10pt}
+      \begin{tabular}{ll}
+        \toprule
+        \rowcolor{gray!10}
+        \textbf{Para} & La Banca Juegos Oficiales \\
+        \midrule
+        \rowcolor{white}
+        \textbf{Que} & Un sistema automatizado de segmentación de usuarios \\
+        \midrule
+        \rowcolor{gray!10}
+        \textbf{El} & Sistema de Segmentación de Usuario \\
+        \midrule
+        \textbf{Que} & Permite segmentar usuarios de forma estática o dinámica,\\ & coordinar canales de comunicación y enviar mensajes \\ & personalizados según criterios definidos \\
+        \midrule
+        \rowcolor{gray!10}
+        \textbf{A diferencia de } & Los procesos manuales actualmente utilizados para \\ \rowcolor{gray!10} & segmentar usuarios y enviar comunicaciones \\
+        \midrule
+        \textbf{Nuestro Producto } & Automatiza la segmentación de manera simple e intuitiva, \\ & permitiendo al Departamento de Marketing ejecutar \\ & campañas y notificaciones personalizadas con agilidad y \\ & eficiencia \\
+        \bottomrule
+      \end{tabular}
+      \caption{Posicionamiento del Producto}
+      \label{tab:posicionamiento}
+    \end{table}
+  
+\end{document}
