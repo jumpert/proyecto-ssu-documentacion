@@ -38,6 +38,8 @@
 \fancyfoot[L]{Sistema de Segmentación de Usuarios, 2025}
 \fancyfoot[C]{}
 \fancyfoot[R]{Página \thepage}
+%\fancyhf{}
+\rhead{Requerimientos Funcionales y No Funcionales}
 \renewcommand{\headrulewidth}{0pt}
 
 % \setlength{\parindent}{0pt} % quitar sangrías
@@ -93,6 +95,7 @@
         >{\centering\arraybackslash}c
         >{\centering\arraybackslash}c}
     \toprule
+    \rowcolor{gray!30}
     \textbf{Versión} & \textbf{Descripción} & \textbf{Fecha} & \textbf{Autor} \\
     \midrule
     1.0 & Desarrollo inicial del documento & 27/04/2025 & Juan Pérez \\
@@ -137,6 +140,7 @@ Este módulo se encarga de la segmentación de usuarios en base a diferentes cri
 \rowcolors{2}{gray!10}{white}
 \begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{12cm}}
 \toprule
+\rowcolor{gray!30}
 \textbf{Requerimiento} & Crear un segmento de usuarios \\
 \midrule
 \textbf{Descripción} & Permite crear un nuevo segmento a partir de criterios definidos por el administrador. \\
@@ -170,6 +174,7 @@ Este módulo se encarga de la segmentación de usuarios en base a diferentes cri
     >{\raggedright\arraybackslash}m{4cm}
     >{\raggedright\arraybackslash}m{12cm}}
 \toprule
+\rowcolor{gray!30}
 \textbf{Requerimiento} & Editar un segmento de usuarios \\
 \midrule
 \textbf{Descripción} & Permite modificar los criterios de segmentación de un segmento existente. \\
@@ -202,6 +207,7 @@ Este módulo se encarga de la segmentación de usuarios en base a diferentes cri
     >{\raggedright\arraybackslash}m{4cm}
     >{\raggedright\arraybackslash}m{12cm}}
 \toprule
+\rowcolor{gray!30}
 \textbf{Requerimiento} & Eliminar un segmento de usuarios \\
 \midrule
 \textbf{Descripción} & Permite al administrador eliminar un segmento del sistema. \\
@@ -237,6 +243,7 @@ Este módulo se encarga de la segmentación de usuarios en base a diferentes cri
     >{\raggedright\arraybackslash}m{4cm}
     >{\raggedright\arraybackslash}m{12cm}}
 \toprule
+\rowcolor{gray!30}
 \textbf{Requerimiento} & Visualizar los segmentos de usuarios existentes \\
 \midrule
 \textbf{Descripción} & Permite consultar la lista de segmentos creados, filtrarlos y acceder a sus detalles. \\
@@ -270,6 +277,7 @@ Este módulo se encarga de la segmentación de usuarios en base a diferentes cri
     >{\raggedright\arraybackslash}m{4cm}
     >{\raggedright\arraybackslash}m{12cm}}
 \toprule
+\rowcolor{gray!30}
 \textbf{Requerimiento} & Sincronizar segmentos con fuente externa \\
 \midrule
 \textbf{Descripción} & Permite sincronizar segmentos con datos provenientes de una fuente externa como una API o base de datos del equipo de BI. \\
@@ -300,6 +308,7 @@ Este módulo se encarga de la segmentación de usuarios en base a diferentes cri
 \rowcolors{2}{gray!10}{white}
 \begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{12cm}}
 \toprule
+\rowcolor{gray!30}
 \textbf{Requerimiento} & Visualizar los segmentos de usuarios existentes \\
 \midrule
 \textbf{Descripción} & Permite duplicar un segmento ya existente para utilizarlo como base para uno nuevo. \\
@@ -330,6 +339,7 @@ Este módulo se encarga de la segmentación de usuarios en base a diferentes cri
 \rowcolors{2}{gray!10}{white}
 \begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{12cm}}
 \toprule
+\rowcolor{gray!30}
 \textbf{Requerimiento} & Activar o inactivar segmento \\
 \midrule
 \textbf{Descripción} & Permite cambiar el estado de un segmento entre activo e inactivo sin eliminarlo. \\
@@ -359,6 +369,7 @@ Este módulo se encarga de la segmentación de usuarios en base a diferentes cri
 \rowcolors{2}{gray!10}{white}
 \begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{12cm}}
 \toprule
+\rowcolor{gray!30}
 \textbf{Requerimiento} & Asignar etiquetas o categorías a segmentos \\
 \midrule
 \textbf{Descripción} & Permite asignar una o más etiquetas a un segmento para facilitar su organización, búsqueda y clasificación. \\
@@ -389,6 +400,7 @@ Este módulo se encarga de la segmentación de usuarios en base a diferentes cri
 \rowcolors{2}{gray!10}{white}
 \begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{12cm}}
 \toprule
+\rowcolor{gray!30}
 \textbf{Requerimiento} & Fusionar segmentos \\
 \midrule
 \textbf{Descripción} & Permite combinar dos o más segmentos en uno nuevo, unificando sus criterios o usuarios asociados. \\
@@ -419,6 +431,7 @@ Este módulo se encarga de la segmentación de usuarios en base a diferentes cri
 \rowcolors{2}{gray!10}{white}
 \begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{12cm}}
 \toprule
+\rowcolor{gray!30}
 \textbf{Requerimiento} & Validación de criterios de segmentación \\
 \midrule
 \textbf{Descripción} & El sistema debe validar automáticamente que los criterios ingresados sean válidos y compatibles entre sí. \\
@@ -437,6 +450,7 @@ Este módulo se encarga de la segmentación de usuarios en base a diferentes cri
 \rowcolors{2}{gray!10}{white}
 \begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{12cm}}
 \toprule
+\rowcolor{gray!30}
 \textbf{Requerimiento} & Tiempo de respuesta al consultar segmentos \\
 \midrule
 \textbf{Descripción} & La lista de segmentos debe cargarse en menos de 5 segundos para el usuario. \\
@@ -455,6 +469,7 @@ Este módulo se encarga de la segmentación de usuarios en base a diferentes cri
 \rowcolors{2}{gray!10}{white}
 \begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{12cm}}
 \toprule
+\rowcolor{gray!30}
 \textbf{Requerimiento} & Soporte de múltiples criterios simultáneos \\
 \midrule
 \textbf{Descripción} & El sistema debe permitir al menos 10 criterios combinados por segmento sin pérdida de rendimiento. \\
@@ -479,6 +494,7 @@ Este módulo se encarga de gestionar el envío de notificaciones y correos elect
 \rowcolors{2}{gray!10}{white}
 \begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
 \toprule
+\rowcolor{gray!30}
 \textbf{Requerimiento} & Crear y programar una notificación \\
 \midrule
 \textbf{Descripción} & Permite enviar notificaciones a segmentos definidos, programando su canal y horario. \\
@@ -509,6 +525,7 @@ Este módulo se encarga de gestionar el envío de notificaciones y correos elect
 \rowcolors{2}{gray!10}{white}
 \begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
 \toprule
+\rowcolor{gray!30}
 \textbf{Requerimiento} & Visualizar métricas de notificación \\
 \midrule
 \textbf{Descripción} & Permite consultar estadísticas detalladas de una campaña enviada. \\
@@ -538,6 +555,7 @@ Este módulo se encarga de gestionar el envío de notificaciones y correos elect
 \rowcolors{2}{gray!10}{white}
 \begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
 \toprule
+\rowcolor{gray!30}
 \textbf{Requerimiento} & Editar una notificación que se encuentra programada \\
 \midrule
 \textbf{Descripción} & Permite modificar una notificación antes de su envío. \\
@@ -569,6 +587,7 @@ Este módulo se encarga de gestionar el envío de notificaciones y correos elect
 \rowcolors{2}{gray!10}{white}
 \begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
 \toprule
+\rowcolor{gray!30}
 \textbf{Requerimiento} & Cancelar una notificación programada \\
 \midrule
 \textbf{Descripción} & Permite cancelar una notificación antes de que sea enviada. \\
@@ -606,6 +625,7 @@ Este módulo se encarga de gestionar el envío de notificaciones y correos elect
 \rowcolors{2}{gray!10}{white}
 \begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
 \toprule
+\rowcolor{gray!30}
 \textbf{Requerimiento} & Crear plantillas de mensajes para casos cotidianos \\
 \midrule
 \textbf{Descripción} & Permite crear plantillas de mensajes reutilizables. \\
@@ -637,6 +657,7 @@ Este módulo se encarga de gestionar el envío de notificaciones y correos elect
 \rowcolors{2}{gray!10}{white}
 \begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
 \toprule
+\rowcolor{gray!30}
 \textbf{Requerimiento} & Modificar plantillas de mensajes para casos cotidianos \\
 \midrule
 \textbf{Descripción} & Permite editar plantillas de mensajes reutilizables. \\
@@ -673,6 +694,7 @@ Este módulo se encarga de gestionar el envío de notificaciones y correos elect
 \rowcolors{2}{gray!10}{white}
 \begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
 \toprule
+\rowcolor{gray!30}
 \textbf{Requerimiento} & Eliminar una plantilla \\
 \midrule
 \textbf{Descripción} & Permite eliminar una plantilla existente. \\
@@ -706,6 +728,7 @@ Este módulo se encarga de gestionar el envío de notificaciones y correos elect
 \rowcolors{2}{gray!10}{white}
 \begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
 \toprule
+\rowcolor{gray!30}
 \textbf{Requerimiento} & Probar canal de envío \\
 \midrule
 \textbf{Descripción} & Permite enviar una prueba a un contacto para validar el canal seleccionado. \\
@@ -740,6 +763,7 @@ Este módulo se encarga de gestionar el envío de notificaciones y correos elect
 \rowcolors{2}{gray!10}{white}
 \begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
 \toprule
+\rowcolor{gray!30}
 \textbf{Requerimiento} & Reenviar una notificación fallida \\
 \midrule
 \textbf{Descripción} & Permite reenviar mensajes que no fueron entregados por error técnico. \\
@@ -770,6 +794,7 @@ Este módulo se encarga de gestionar el envío de notificaciones y correos elect
 \rowcolors{2}{gray!10}{white}
 \begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
 \toprule
+\rowcolor{gray!30}
 \textbf{Requerimiento} & Verificar la integridad en la entrega de mensajes \\
 \midrule
 \textbf{Descripción} & El sistema debe garantizar que cada mensaje programado sea entregado o marcado como fallido con una razón detallada. \\
@@ -788,6 +813,7 @@ Este módulo se encarga de gestionar el envío de notificaciones y correos elect
 \rowcolors{2}{gray!10}{white}
 \begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
 \toprule
+\rowcolor{gray!30}
 \textbf{Requerimiento} & Tolerancia a fallos en servicios de mensajería \\
 \midrule
 \textbf{Descripción} & El sistema debe poder reintentar el envío automáticamente o registrar el error sin afectar el resto de los envíos. \\
@@ -806,6 +832,7 @@ Este módulo se encarga de gestionar el envío de notificaciones y correos elect
 \rowcolors{2}{gray!10}{white}
 \begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
 \toprule
+\rowcolor{gray!30}
 \textbf{Requerimiento} & Compatibilidad multicanal \\
 \midrule
 \textbf{Descripción} & El sistema debe ser compatible con múltiples canales de notificación como Email, WhatsApp, Meta y Push. \\
@@ -829,6 +856,7 @@ Este módulo permite la automatización de procesos y acciones basadas en evento
 \rowcolors{2}{gray!10}{white}
 \begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
 \toprule
+\rowcolor{gray!30}
 \textbf{Requerimiento} & Crear regla de automatización \\
 \midrule
 \textbf{Descripción} & Permite definir una regla para ejecutar una acción cuando ocurre un evento. \\
@@ -858,6 +886,7 @@ Este módulo permite la automatización de procesos y acciones basadas en evento
 \rowcolors{2}{gray!10}{white}
 \begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
 \toprule
+\rowcolor{gray!30}
 \textbf{Requerimiento} & Desactivar una regla de automatización \\
 \midrule
 \textbf{Descripción} & Permite desactivar temporalmente una regla activa sin eliminarla. \\
@@ -888,6 +917,7 @@ Este módulo permite la automatización de procesos y acciones basadas en evento
 \rowcolors{2}{gray!10}{white}
 \begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
 \toprule
+\rowcolor{gray!30}
 \textbf{Requerimiento} & Cancelar una acción automatizada que esté programada \\
 \midrule
 \textbf{Descripción} & Permite cancelar una acción programada antes de que se ejecute. \\
@@ -923,6 +953,7 @@ Este módulo permite la automatización de procesos y acciones basadas en evento
 \rowcolors{2}{gray!10}{white}
 \begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
 \toprule
+\rowcolor{gray!30}
 \textbf{Requerimiento} & Automatizar un mensaje por creación de cuenta nueva \\
 \midrule
 \textbf{Descripción} & Envía automáticamente un mensaje de bienvenida al crear una nueva cuenta. \\
@@ -952,6 +983,7 @@ Este módulo permite la automatización de procesos y acciones basadas en evento
 \rowcolors{2}{gray!10}{white}
 \begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
 \toprule
+\rowcolor{gray!30}
 \textbf{Requerimiento} & Automatizar el envío de aviso de expiración de servicio \\
 \midrule
 \textbf{Descripción} & Envía de forma automática un recordatorio de expiración de servicio a los usuarios afectados. \\
@@ -1013,6 +1045,7 @@ Este módulo permite la automatización de procesos y acciones basadas en evento
 \rowcolors{2}{gray!10}{white}
 \begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
 \toprule
+\rowcolor{gray!30}
 \textbf{Requerimiento} & Visualizar historial de automatizaciones ejecutadas \\
 \midrule
 \textbf{Descripción} & Permite consultar el historial de ejecuciones de reglas automatizadas, incluyendo resultados y estadísticas de desempeño. \\
@@ -1043,6 +1076,7 @@ Este módulo permite la automatización de procesos y acciones basadas en evento
 \rowcolors{2}{gray!10}{white}
 \begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
 \toprule
+\rowcolor{gray!30}
 \textbf{Requerimiento} & Eliminar una regla de automatización \\
 \midrule
 \textbf{Descripción} & Permite eliminar una regla que ya no forme parte del negocio. \\
@@ -1077,6 +1111,7 @@ Este módulo permite la automatización de procesos y acciones basadas en evento
 \rowcolors{2}{gray!10}{white}
 \begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
 \toprule
+\rowcolor{gray!30}
 \textbf{Requerimiento} & Tiempo de respuesta de ejecución de acciones \\
 \midrule
 \textbf{Descripción} & El sistema debe ejecutar acciones automatizadas en un máximo de 2 segundos luego de detectado el evento. \\
@@ -1095,6 +1130,7 @@ Este módulo permite la automatización de procesos y acciones basadas en evento
 \rowcolors{2}{gray!10}{white}
 \begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
 \toprule
+\rowcolor{gray!30}
 \textbf{Requerimiento} & Tolerancia a fallos en eventos de automatización \\
 \midrule
 \textbf{Descripción} & Si un evento falla debido a un error externo, el sistema debe registrar el error y permitir reintentos manuales o automáticos. \\
@@ -1113,6 +1149,7 @@ Este módulo permite la automatización de procesos y acciones basadas en evento
 \rowcolors{2}{gray!10}{white}
 \begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
 \toprule
+\rowcolor{gray!30}
 \textbf{Requerimiento} & Disponibilidad de reglas de automatización \\
 \midrule
 \textbf{Descripción} & El sistema debe mantener todas las reglas configuradas disponibles incluso después de reinicios o actualizaciones. \\
@@ -1136,6 +1173,7 @@ Este módulo permite generar reportes y análisis de las campañas, segmentos y 
 \rowcolors{2}{gray!10}{white}
 \begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
 \toprule
+\rowcolor{gray!30}
 \textbf{Requerimiento} & Generar reportes de segmentación \\
 \midrule
 \textbf{Descripción} & Permite generar reportes detallados de los segmentos de usuarios y sus métricas. \\
@@ -1168,6 +1206,7 @@ Este módulo permite generar reportes y análisis de las campañas, segmentos y 
 \rowcolors{2}{gray!10}{white}
 \begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
 \toprule
+\rowcolor{gray!30}
 \textbf{Requerimiento} & Evaluar efectividad de campañas \\
 \midrule
 \textbf{Descripción} & Permite medir el impacto y desempeño de las campañas enviadas a segmentos específicos, utilizando métricas relevantes. \\
@@ -1202,6 +1241,7 @@ Este módulo permite generar reportes y análisis de las campañas, segmentos y 
 \rowcolors{2}{gray!10}{white}
 \begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
 \toprule
+\rowcolor{gray!30}
 \textbf{Requerimiento} & Configurar reportes recurrentes \\
 \midrule
 \textbf{Descripción} & Permite automatizar la generación y entrega periódica de reportes. \\
@@ -1231,6 +1271,7 @@ Este módulo permite generar reportes y análisis de las campañas, segmentos y 
 \rowcolors{2}{gray!10}{white}
 \begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
 \toprule
+\rowcolor{gray!30}
 \textbf{Requerimiento} & Exportar un reporte generado \\
 \midrule
 \textbf{Descripción} & Permite exportar los reportes generados en distintos formatos como PDF, Excel o txt. \\
@@ -1260,6 +1301,7 @@ Este módulo permite generar reportes y análisis de las campañas, segmentos y 
 \rowcolors{2}{gray!10}{white}
 \begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
 \toprule
+\rowcolor{gray!30}
 \textbf{Requerimiento} & Visualizar historial de los reportes generados \\
 \midrule
 \textbf{Descripción} & Permite acceder y consultar reportes generados anteriormente. \\
@@ -1290,6 +1332,7 @@ Este módulo permite generar reportes y análisis de las campañas, segmentos y 
 \rowcolors{2}{gray!10}{white}
 \begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
 \toprule
+\rowcolor{gray!30}
 \textbf{Requerimiento} & Filtrar y comparar datos entre reportes \\
 \midrule
 \textbf{Descripción} & Permite aplicar filtros dinámicos sobre los reportes para comparar métricas específicas entre segmentos o campañas. \\
@@ -1319,6 +1362,7 @@ Este módulo permite generar reportes y análisis de las campañas, segmentos y 
 \rowcolors{2}{gray!10}{white}
 \begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
 \toprule
+\rowcolor{gray!30}
 \textbf{Requerimiento} & Generar reportes con inconsistencias \\
 \midrule
 \textbf{Descripción} & Permite identificar reportes afectados por inconsistencias y solicitar su regeneración o corrección. \\
@@ -1366,6 +1410,7 @@ Este módulo permite generar reportes y análisis de las campañas, segmentos y 
 \rowcolors{2}{gray!10}{white}
 \begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
 \toprule
+\rowcolor{gray!30}
 \textbf{Requerimiento} & Persistencia de reportes históricos \\
 \midrule
 \textbf{Descripción} & El sistema debe almacenar los reportes generados por un período mínimo de 12 meses para su consulta histórica. \\
@@ -1389,6 +1434,7 @@ Este módulo permite gestionar la seguridad del sistema, incluyendo la creación
 \rowcolors{2}{gray!10}{white}
 \begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
 \toprule
+\rowcolor{gray!30}
 \textbf{Requerimiento} & Crear rol de sistema \\
 \midrule
 \textbf{Descripción} & Permite definir un nuevo rol asignando permisos específicos. \\
@@ -1418,6 +1464,7 @@ Este módulo permite gestionar la seguridad del sistema, incluyendo la creación
 \rowcolors{2}{gray!10}{white}
 \begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
 \toprule
+\rowcolor{gray!30}
 \textbf{Requerimiento} & Editar rol de sistema \\
 \midrule
 \textbf{Descripción} & Permite modificar nombre y permisos de un rol existente. \\
@@ -1447,6 +1494,7 @@ Este módulo permite gestionar la seguridad del sistema, incluyendo la creación
 \rowcolors{2}{gray!10}{white}
 \begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
 \toprule
+\rowcolor{gray!30}
 \textbf{Requerimiento} & Eliminar rol de sistema \\
 \midrule
 \textbf{Descripción} & Permite eliminar un rol que ya no sea necesario. \\
@@ -1476,6 +1524,7 @@ Este módulo permite gestionar la seguridad del sistema, incluyendo la creación
 \rowcolors{2}{gray!10}{white}
 \begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
 \toprule
+\rowcolor{gray!30}
 \textbf{Requerimiento} & Asignar rol a usuario \\
 \midrule
 \textbf{Descripción} & Permite asignar uno o varios roles previamente creados a un usuario registrado. \\
@@ -1505,6 +1554,7 @@ Este módulo permite gestionar la seguridad del sistema, incluyendo la creación
 \rowcolors{2}{gray!10}{white}
 \begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
 \toprule
+\rowcolor{gray!30}
 \textbf{Requerimiento} & Modificar permisos de usuario por solicitud \\
 \midrule
 \textbf{Descripción} & Permite ajustar los permisos de un usuario tras una solicitud formal de modificación. \\
@@ -1535,6 +1585,7 @@ Este módulo permite gestionar la seguridad del sistema, incluyendo la creación
 \rowcolors{2}{gray!10}{white}
 \begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
 \toprule
+\rowcolor{gray!30}
 \textbf{Requerimiento} & Eliminar rol asignado a usuario \\
 \midrule
 \textbf{Descripción} & Permite quitar uno o más roles de un usuario cuando cambian sus funciones o responsabilidades. \\
@@ -1565,6 +1616,8 @@ Este módulo permite gestionar la seguridad del sistema, incluyendo la creación
 \rowcolors{2}{gray!10}{white}
 \begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
 \toprule
+\rowcolor{gray!30}
+\rowcolor{gray!30}
 \textbf{Requerimiento} & Detectar accesos no autorizados \\
 \midrule
 \textbf{Descripción} & El sistema debe detectar e impedir accesos no autorizados a módulos restringidos. \\
@@ -1593,6 +1646,7 @@ Este módulo permite gestionar la seguridad del sistema, incluyendo la creación
 \rowcolors{2}{gray!10}{white}
 \begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
 \toprule
+\rowcolor{gray!30}
 \textbf{Requerimiento} & Consultar permisos asignados a un usuario \\
 \midrule
 \textbf{Descripción} & Permite al administrador visualizar los roles y permisos vigentes que tiene un usuario registrado en el sistema. \\
@@ -1622,6 +1676,7 @@ Este módulo permite gestionar la seguridad del sistema, incluyendo la creación
 \rowcolors{2}{gray!10}{white}
 \begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
 \toprule
+\rowcolor{gray!30}
 \textbf{Requerimiento} & Automatizar eliminación de roles por inactividad \\
 \midrule
 \textbf{Descripción} & Permite eliminar automáticamente los roles de usuarios que llevan más de X días sin ingresar al sistema. \\
@@ -1652,6 +1707,7 @@ Este módulo permite gestionar la seguridad del sistema, incluyendo la creación
 \rowcolors{2}{gray!10}{white}
 \begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
 \toprule
+\rowcolor{gray!30}
 \textbf{Requerimiento} & Auditar accesos \\
 \midrule
 \textbf{Descripción} & Permite registrar y consultar todos los intentos exitosos o fallidos de acceso al sistema. \\
@@ -1680,6 +1736,7 @@ Este módulo permite gestionar la seguridad del sistema, incluyendo la creación
 \rowcolors{2}{gray!10}{white}
 \begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
 \toprule
+\rowcolor{gray!30}
 \textbf{Requerimiento} & Auditar cambios de permisos \\
 \midrule
 \textbf{Descripción} & Permite registrar y consultar todas las modificaciones realizadas sobre los permisos y roles de los usuarios. \\
@@ -1708,6 +1765,7 @@ Este módulo permite gestionar la seguridad del sistema, incluyendo la creación
 \rowcolors{2}{gray!10}{white}
 \begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
 \toprule
+\rowcolor{gray!30}
 \textbf{Requerimiento} & Clonar roles de usuarios \\
 \midrule
 \textbf{Descripción} & Permite copiar los roles asignados de un usuario a otro para agilizar configuraciones similares. \\
@@ -1737,6 +1795,7 @@ Este módulo permite gestionar la seguridad del sistema, incluyendo la creación
 \rowcolors{2}{gray!10}{white}
 \begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
 \toprule
+\rowcolor{gray!30}
 \textbf{Requerimiento} & Disponibilidad de auditoría de seguridad \\
 \midrule
 \textbf{Descripción} & El sistema debe mantener un registro de accesos y cambios de permisos disponible para consulta por un mínimo de 12 meses. \\
@@ -1759,6 +1818,7 @@ Este módulo permite gestionar la seguridad del sistema, incluyendo la creación
 \rowcolors{2}{gray!10}{white}
 \begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
 \toprule
+\rowcolor{gray!30}
 \textbf{Requerimiento} & Integridad de asignación de roles \\
 \midrule
 \textbf{Descripción} & Cada asignación, modificación o eliminación de roles debe ser atómica y garantizar la consistencia del sistema en caso de error. \\
@@ -1784,6 +1844,7 @@ Este módulo permite gestionar la seguridad del sistema, incluyendo la creación
 \rowcolors{2}{gray!10}{white}
 \begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
 \toprule
+\rowcolor{gray!30}
 \textbf{Requerimiento} & Tiempo de respuesta en operaciones de permisos \\
 \midrule
 \textbf{Descripción} & Las operaciones de asignación o modificación de permisos deben ejecutarse en menos de 2 segundos. \\
@@ -1807,6 +1868,7 @@ Este módulo permite gestionar la seguridad del sistema, incluyendo la creación
 \rowcolors{2}{gray!10}{white}
 \begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
 \toprule
+\rowcolor{gray!30}
 \textbf{Requerimiento} & Notificación de accesos no autorizados \\
 \midrule
 \textbf{Descripción} & Cada intento fallido de acceso debe ser registrado y, opcionalmente, generar una alerta inmediata al administrador si supera un umbral de intentos fallidos. \\

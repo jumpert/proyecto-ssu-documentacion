@@ -35,10 +35,13 @@
 \usepackage{amsthm}
 \usepackage{fancyhdr} 
 \pagestyle{fancy}
-\fancyhf{}
-\rhead{Plan de pruebas}
-\lhead{Sistema de Segmentación de Usuarios}
-\rfoot{\thepage}
+\fancyhead{ } % sin encabezado
+\fancyfoot[L]{Sistema de Segmentación de Usuarios, 2025}
+\fancyfoot[C]{}
+\fancyfoot[R]{Página \thepage}
+%\fancyhf{}
+\rhead{Plan de Pruebas}
+\renewcommand{\headrulewidth}{0pt}
 
 % --------------------------------------------------
 %                 TITLE-PAGE DATA
@@ -132,7 +135,9 @@ Ahora veremos los casos identificados para este módulo.
 				>{\centering\arraybackslash}m{4cm}
 				>{\centering\arraybackslash}m{5.5cm}
 				>{\centering\arraybackslash}m{4cm}}
+			
 			\toprule
+			\rowcolor{gray!30}
 			\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
 			\midrule
 			\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Creación exitosa de segmento con criterios completos} \\
@@ -168,6 +173,7 @@ Ahora veremos los casos identificados para este módulo.
 			>{\centering\arraybackslash}m{5.5cm}
 			>{\centering\arraybackslash}m{4cm}}
 		\toprule
+		\rowcolor{gray!30}
 		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
 		\midrule
 		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Edición exitosa de segmento existente} \\
@@ -217,6 +223,7 @@ Ahora veremos los casos identificados para este módulo.
 			>{\centering\arraybackslash}m{5.5cm}
 			>{\centering\arraybackslash}m{4cm}}
 		\toprule
+		\rowcolor{gray!30}
 		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
 		\midrule
 		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:} Eliminación de segmento} \\
@@ -257,6 +264,7 @@ Ahora veremos los casos identificados para este módulo.
 			>{\centering\arraybackslash}m{5.5cm}
 			>{\centering\arraybackslash}m{4cm}}
 		\toprule
+		\rowcolor{gray!30}
 		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
 		\midrule
 		\multirow{6}{*}{8} & \multicolumn{3}{l}{\textbf{Nombre:}  Visualizar Segmentos} \\
@@ -296,6 +304,7 @@ Ahora veremos los casos identificados para este módulo.
 			>{\centering\arraybackslash}m{5.5cm}
 			>{\centering\arraybackslash}m{4cm}}
 		\toprule
+		\rowcolor{gray!30}
 		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
 		\midrule
 		\multirow{6}{*}{10} & \multicolumn{3}{l}{\textbf{Nombre:}  Duplicar segmento existente} \\
@@ -324,6 +333,7 @@ Ahora veremos los casos identificados para este módulo.
 			>{\centering\arraybackslash}m{5.5cm}
 			>{\centering\arraybackslash}m{4cm}}
 		\toprule
+		\rowcolor{gray!30}
 		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
 		\midrule
 		\multirow{6}{*}{11} & \multicolumn{3}{l}{\textbf{Nombre:}  Desactivar segmento existente que se encuentre activo} \\
@@ -360,6 +370,7 @@ A continuación, se detallan los casos de prueba correspondientes.
 			>{\centering\arraybackslash}m{5.5cm}
 			>{\centering\arraybackslash}m{4cm}}
 		\toprule
+		\rowcolor{gray!30}
 		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
 		\midrule
 		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Programación básica de notificación} \\
@@ -406,6 +417,7 @@ A continuación, se detallan los casos de prueba correspondientes.
 			>{\centering\arraybackslash}m{5.5cm}
 			>{\centering\arraybackslash}m{4cm}}
 		\toprule
+		\rowcolor{gray!30}
 		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
 		\midrule
 		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Visualización simple de métricas de notificación enviada} \\
@@ -442,6 +454,7 @@ A continuación, se detallan los casos de prueba correspondientes.
 			>{\centering\arraybackslash}m{5.5cm}
 			>{\centering\arraybackslash}m{4cm}}
 		\toprule
+		\rowcolor{gray!30}
 		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
 		\midrule
 		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Editar título de una notificación programada} \\
@@ -493,6 +506,7 @@ A continuación, se detallan los casos de prueba correspondientes.
 			>{\centering\arraybackslash}m{5.5cm}
 			>{\centering\arraybackslash}m{4cm}}
 		\toprule
+		\rowcolor{gray!30}
 		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
 		\midrule
 		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Cancelar una notificación programada} \\
@@ -521,6 +535,7 @@ A continuación, se detallan los casos de prueba correspondientes.
 			>{\centering\arraybackslash}m{5.5cm}
 			>{\centering\arraybackslash}m{4cm}}
 		\toprule
+		\rowcolor{gray!30}
 		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
 		\midrule
 		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Crear plantilla de mensaje básica} \\
@@ -572,6 +587,7 @@ A continuación, se detallan los casos de prueba correspondientes.
 			>{\centering\arraybackslash}m{5.5cm}
 			>{\centering\arraybackslash}m{4cm}}
 		\toprule
+		\rowcolor{gray!30}
 		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
 		\midrule
 		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Modificar título de una plantilla existente} \\
@@ -622,6 +638,7 @@ A continuación, se detallan los casos de prueba correspondientes.
 			>{\centering\arraybackslash}m{5.5cm}
 			>{\centering\arraybackslash}m{4cm}}
 		\toprule
+		\rowcolor{gray!30}
 		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
 		\midrule
 		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Eliminar plantilla de mensaje} \\
@@ -670,6 +687,7 @@ A continuación, se detallan los casos de prueba correspondientes.
 			>{\centering\arraybackslash}m{5.5cm}
 			>{\centering\arraybackslash}m{4cm}}
 		\toprule
+		\rowcolor{gray!30}
 		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
 		\midrule
 		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Probar canal de envío con plantilla válida} \\
@@ -723,6 +741,7 @@ A continuación, se detallan los casos de prueba correspondientes.
 			>{\centering\arraybackslash}m{5.5cm}
 			>{\centering\arraybackslash}m{4cm}}
 		\toprule
+		\rowcolor{gray!30}
 		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
 		\midrule
 		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Reenviar notificación fallida} \\
@@ -778,6 +797,7 @@ Veamos ahora los casos de prueba diseñados para este módulo.
 			>{\centering\arraybackslash}m{5.5cm}
 			>{\centering\arraybackslash}m{4cm}}
 		\toprule
+		\rowcolor{gray!30}
 		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
 		\midrule
 		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Creación correcta de regla activa} \\
@@ -828,6 +848,7 @@ Veamos ahora los casos de prueba diseñados para este módulo.
 			>{\centering\arraybackslash}m{5.5cm}
 			>{\centering\arraybackslash}m{4cm}}
 		\toprule
+		\rowcolor{gray!30}
 		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
 		\midrule
 		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Desactivar regla temporalmente} \\
@@ -864,6 +885,7 @@ Veamos ahora los casos de prueba diseñados para este módulo.
 			>{\centering\arraybackslash}m{5.5cm}
 			>{\centering\arraybackslash}m{4cm}}
 		\toprule
+		\rowcolor{gray!30}
 		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
 		\midrule
 		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Cancelación de acción} \\
@@ -902,6 +924,7 @@ Veamos ahora los casos de prueba diseñados para este módulo.
 			>{\centering\arraybackslash}m{5.5cm}
 			>{\centering\arraybackslash}m{4cm}}
 		\toprule
+		\rowcolor{gray!30}
 		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
 		\midrule
 		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Creación exitosa de mensaje de bienvenida} \\
@@ -931,6 +954,7 @@ Veamos ahora los casos de prueba diseñados para este módulo.
 			>{\centering\arraybackslash}m{5.5cm}
 			>{\centering\arraybackslash}m{4cm}}
 		\toprule
+		\rowcolor{gray!30}
 		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
 		\midrule
 		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Configuración de recordatorio por vencimiento} \\
@@ -959,6 +983,7 @@ Veamos ahora los casos de prueba diseñados para este módulo.
 			>{\centering\arraybackslash}m{5.5cm}
 			>{\centering\arraybackslash}m{4cm}}
 		\toprule
+		\rowcolor{gray!30}
 		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
 		\midrule
 		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Configuración de evento de difusión informativa} \\
@@ -995,6 +1020,7 @@ Seguidamente, se presentan los casos de prueba asociados.
 			>{\centering\arraybackslash}m{5.5cm}
 			>{\centering\arraybackslash}m{4cm}}
 		\toprule
+		\rowcolor{gray!30}
 		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
 		\midrule
 		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Generar reporte básico de segmentación} \\
@@ -1035,6 +1061,7 @@ Seguidamente, se presentan los casos de prueba asociados.
 			>{\centering\arraybackslash}m{5.5cm}
 			>{\centering\arraybackslash}m{4cm}}
 		\toprule
+		\rowcolor{gray!30}
 		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
 		\midrule
 		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Evaluar efectividad de una campaña individual} \\
@@ -1074,6 +1101,7 @@ Seguidamente, se presentan los casos de prueba asociados.
 			>{\centering\arraybackslash}m{5.5cm}
 			>{\centering\arraybackslash}m{4cm}}
 		\toprule
+		\rowcolor{gray!30}
 		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
 		\midrule
 		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Programar reporte recurrente semanal} \\
@@ -1113,6 +1141,7 @@ Seguidamente, se presentan los casos de prueba asociados.
 			>{\centering\arraybackslash}m{5.5cm}
 			>{\centering\arraybackslash}m{4cm}}
 		\toprule
+		\rowcolor{gray!30}
 		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
 		\midrule
 		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Exportar solo gráficos de un reporte} \\
@@ -1151,6 +1180,7 @@ Seguidamente, se presentan los casos de prueba asociados.
 			>{\centering\arraybackslash}m{5.5cm}
 			>{\centering\arraybackslash}m{4cm}}
 		\toprule
+		\rowcolor{gray!30}
 		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
 		\midrule
 		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Consultar historial y exportar reporte anterior} \\
@@ -1189,6 +1219,7 @@ Seguidamente, se presentan los casos de prueba asociados.
 			>{\centering\arraybackslash}m{5.5cm}
 			>{\centering\arraybackslash}m{4cm}}
 		\toprule
+		\rowcolor{gray!30}
 		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
 		\midrule
 		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Consultar historial y exportar reporte anterior} \\
@@ -1227,6 +1258,7 @@ Seguidamente, se presentan los casos de prueba asociados.
 			>{\centering\arraybackslash}m{5.5cm}
 			>{\centering\arraybackslash}m{4cm}}
 		\toprule
+		\rowcolor{gray!30}
 		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
 		\midrule
 		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Detectar y corregir reporte con inconsistencias} \\
@@ -1273,6 +1305,7 @@ A continuación, se describen los casos de prueba identificados para garantizar 
 			>{\centering\arraybackslash}m{5.5cm}
 			>{\centering\arraybackslash}m{4cm}}
 		\toprule
+		\rowcolor{gray!30}
 		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
 		\midrule
 		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Creación de rol con permisos válidos} \\
@@ -1312,6 +1345,7 @@ A continuación, se describen los casos de prueba identificados para garantizar 
 			>{\centering\arraybackslash}m{5.5cm}
 			>{\centering\arraybackslash}m{4cm}}
 		\toprule
+		\rowcolor{gray!30}
 		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
 		\midrule
 		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Actualización de permisos de rol} \\
@@ -1350,6 +1384,7 @@ A continuación, se describen los casos de prueba identificados para garantizar 
 			>{\centering\arraybackslash}m{5.5cm}
 			>{\centering\arraybackslash}m{4cm}}
 		\toprule
+		\rowcolor{gray!30}
 		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
 		\midrule
 		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Eliminación de un rol sin usuarios asignados} \\
@@ -1389,6 +1424,7 @@ A continuación, se describen los casos de prueba identificados para garantizar 
 			>{\centering\arraybackslash}m{5.5cm}
 			>{\centering\arraybackslash}m{4cm}}
 		\toprule
+		\rowcolor{gray!30}
 		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
 		\midrule
 		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Asignación de varios roles a usuario} \\
@@ -1417,6 +1453,7 @@ A continuación, se describen los casos de prueba identificados para garantizar 
 			>{\centering\arraybackslash}m{5.5cm}
 			>{\centering\arraybackslash}m{4cm}}
 		\toprule
+		\rowcolor{gray!30}
 		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
 		\midrule
 		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Asignar un permiso diferente al que ya tiene un usuario} \\
@@ -1445,6 +1482,7 @@ A continuación, se describen los casos de prueba identificados para garantizar 
 			>{\centering\arraybackslash}m{5.5cm}
 			>{\centering\arraybackslash}m{4cm}}
 		\toprule
+		\rowcolor{gray!30}
 		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
 		\midrule
 		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Revocar acceso a usuario} \\
@@ -1473,6 +1511,7 @@ A continuación, se describen los casos de prueba identificados para garantizar 
 			>{\centering\arraybackslash}m{5.5cm}
 			>{\centering\arraybackslash}m{4cm}}
 		\toprule
+		\rowcolor{gray!30}
 		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
 		\midrule
 		\multirow{5}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:} Ingresar a una sección del sistema con un usuario que no tiene permisos} \\
@@ -1499,6 +1538,7 @@ A continuación, se describen los casos de prueba identificados para garantizar 
 			>{\centering\arraybackslash}m{5.5cm}
 			>{\centering\arraybackslash}m{4cm}}
 		\toprule
+		\rowcolor{gray!30}
 		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
 		\midrule
 		\multirow{4}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:} Tener un rol sin actividad por 30 días} \\
@@ -1525,6 +1565,7 @@ A continuación, se describen los casos de prueba identificados para garantizar 
 			>{\centering\arraybackslash}m{5.5cm}
 			>{\centering\arraybackslash}m{4cm}}
 		\toprule
+		\rowcolor{gray!30}
 		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
 		\midrule
 		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:} Acceder a la lista de cambios} \\
@@ -1552,6 +1593,7 @@ A continuación, se describen los casos de prueba identificados para garantizar 
 			>{\centering\arraybackslash}m{5.5cm}
 			>{\centering\arraybackslash}m{4cm}}
 		\toprule
+		\rowcolor{gray!30}
 		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
 		\midrule
 		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:} Exportación de matriz de permisos} \\
@@ -1580,6 +1622,7 @@ A continuación, se describen los casos de prueba identificados para garantizar 
 			>{\centering\arraybackslash}m{5.5cm}
 			>{\centering\arraybackslash}m{4cm}}
 		\toprule
+		\rowcolor{gray!30}
 		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
 		\midrule
 		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:} Búsqueda en logs de acceso} \\
@@ -1606,6 +1649,7 @@ A continuación, se describen los casos de prueba identificados para garantizar 
 			>{\centering\arraybackslash}m{5.5cm}
 			>{\centering\arraybackslash}m{4cm}}
 		\toprule
+		\rowcolor{gray!30}
 		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
 		\midrule
 		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:} Clonación de permisos de usuario} \\

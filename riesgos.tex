@@ -21,15 +21,21 @@
 \hypersetup{colorlinks=true, allcolors=black}
 \setcounter{secnumdepth}{3}   % number sections down to subsubsection
 \setcounter{tocdepth}{3}      % show same depth in TOC
+\usepackage[spanish]{babel}
+\addto\captionsspanish{\renewcommand{\tablename}{Tabla}} 
 
 \usepackage{fancyhdr}
 
-\geometry{a4paper, margin=2.5cm}
 \pagestyle{fancy}
-\fancyhf{}
+\fancyhead{ } % sin encabezado
+\fancyfoot[L]{Sistema de Segmentación de Usuarios, 2025}
+\fancyfoot[C]{}
+\fancyfoot[R]{Página \thepage}
+%\fancyhf{}
 \rhead{Listado de Riesgos}
-\lhead{Sistema de Segmentación de Usuarios}
-\rfoot{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+\setlength{\parindent}{0pt}
 % --------------------------------------------------
 %                 TITLE-PAGE DATA
 % --------------------------------------------------
@@ -84,7 +90,7 @@
                     >{\centering\arraybackslash}c
                     >{\centering\arraybackslash}c}
         \toprule
-        %\rowcolor{gray!30}
+        \rowcolor{gray!30}
         \textbf {Versión} & \textbf {Descripción} & \textbf {Fecha} & \textbf{Autor} \\
         \midrule
         1.0 & Desarrollo inicial del documento & 14/04/2025 & Sofía Pareja \\
@@ -122,8 +128,8 @@ se presente durante el ciclo de vida del proyecto, desde niveles que van de “I
   \begin{tabular}{>{\raggedright\arraybackslash}m{7cm}
                 >{\centering\arraybackslash}m{3cm}
                 >{\centering\arraybackslash}m{2cm}}
-    \toprule\toprule
-    %\rowcolor{gray!30}
+    \toprule
+    \rowcolor{gray!30}
     \textbf {Descripción} & \textbf {Impacto} & \textbf{Valor} \\
     \hline
     Modulos o procesos principales, críticos      &  Crítico      & 5 \\
@@ -150,8 +156,8 @@ se presente durante el ciclo de vida del proyecto, desde niveles que van de “I
                 >{\centering\arraybackslash}m{3.5cm}
                 >{\centering\arraybackslash}m{3cm}
                 >{\centering\arraybackslash}m{1.5cm}}
-    \toprule\toprule
-    %\rowcolor{gray!30}
+    \toprule
+    \rowcolor{gray!30}
     \textbf {Descripción} & \textbf {Probabilidad} & \textbf {Porcentaje} & \textbf{Valor} \\
     \midrule
     En algún momento ocurrirá      & Seguramente   & \(>65\%\)   & 5 \\
@@ -170,32 +176,7 @@ se presente durante el ciclo de vida del proyecto, desde niveles que van de “I
 \end{table}
 \newpage
 
-% \begin{table}[h!]
-% \centering
-% \renewcommand{\arraystretch}{1.6}
-% \setlength{\tabcolsep}{10pt}
 
-% \begin{tabular}{|>{\raggedright\arraybackslash}m{7cm}|
-%                 >{\centering\arraybackslash}m{3cm}|
-%                 >{\centering\arraybackslash}m{2cm}|}
-% \hline
-% \rowcolor{gray!30}
-% \multicolumn{3}{|c|}{\textbf{Impacto}} \\
-% \hline
-% \textbf{Descripción} & \textbf{Impacto} & \textbf{Valor} \\
-% \hline
-% Módulos o procesos principales, críticos & Crítico & 5 \\
-% \hline
-% Módulos o procesos principales, pero no tan críticos & Importante & 4 \\
-% \hline
-% Módulos o procesos secundarios, importantes & Neutral & 3 \\
-% \hline
-% Módulos o procesos secundarios, poco usados & Leve & 2 \\
-% \hline
-% Funcionalidades o procesos terciarios, que no afectan & Nulo & 1 \\
-% \hline
-% \end{tabular}
-% \end{table}
 
 % --------------------------------------------------
 \section{Listado de Riesgos}
@@ -241,10 +222,9 @@ En esta sección se presentan las tablas con los riesgos identificados, su proba
                 >{\centering\arraybackslash}m{3.5cm}
                 >{\centering\arraybackslash}m{2cm}
                 >{\centering\arraybackslash}m{3cm}}
-  %\hline
-  %\rowcolor{gray!30}
-  %\multicolumn{4}{|c|}{\textbf{Riesgos del Sistema}} \\
-  \toprule\toprule
+
+  \toprule
+  \rowcolor{gray!30}
     \textbf{Riesgos} & \textbf{Prob. de Ocurrencia} & \textbf{Impacto} & \textbf{Formas de Mitigación} \\
     \specialrule{0.1pt}{3pt}{3pt}
     Limitaciones de las tecnologías utilizadas 
@@ -300,9 +280,9 @@ En esta sección se presentan las tablas con los riesgos identificados, su proba
                 >{\centering\arraybackslash}m{2cm}
                 >{\centering\arraybackslash}m{3cm}}
 \hline
-% \rowcolor{gray!30}
-% \multicolumn{4}{|c|}{\textbf{Riesgos del Proyecto}} \\
-\toprule\toprule
+
+\toprule
+\rowcolor{gray!30}
 \textbf{Riesgo} & \textbf{Prob. de Ocurrencia} & \textbf{Impacto} & \textbf{Formas de mitigación} \\
 \midrule
 Requerimientos que consumen más tiempo del pensado 

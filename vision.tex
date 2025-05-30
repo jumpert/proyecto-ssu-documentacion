@@ -28,11 +28,16 @@
 \usepackage{longtable}
 \usepackage{fancyhdr}
 
+\usepackage[spanish]{babel}
+\addto\captionsspanish{\renewcommand{\tablename}{Tabla}} 
+
 \pagestyle{fancy}
 \fancyhead{ } % sin encabezado
 \fancyfoot[L]{Sistema de Segmentación de Usuarios, 2025}
 \fancyfoot[C]{}
 \fancyfoot[R]{Página \thepage}
+%\fancyhf{}
+\rhead{Visión del Proyecto}
 \renewcommand{\headrulewidth}{0pt}
 
 \setlength{\parindent}{0pt}
@@ -55,7 +60,7 @@
    % \textsc{\Large Facultad de Ciencias y Tecnología}\\[2cm]
     \vspace{0,7cm}
     {\Huge \bfseries Sistema de Segmentación de Usuarios}\\[0.5cm]
-    {\Large Visión}\\[6cm]
+    {\Large Visión del Proyecto}\\[6cm]
     
     \textbf{Autores:} 
     Juan Lupi\\ 
@@ -595,7 +600,7 @@
             \rowcolors{2}{gray!10}{white} % Filas alternadas
             \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >                                                                 {\raggedright\arraybackslash}X}
             \toprule
-                \rowcolor{gray!30}
+            \rowcolor{gray!30}
                 \textbf{Beneficio para el cliente} &  \textbf{Característica que produce el beneficio}\\
             \midrule
                 Aumentar la eficiencia del equipo de marketing. & Segmentación automática de usuarios con filtros dinámicos y reutilizables. \\
@@ -706,7 +711,7 @@
         \rowcolors{2}{gray!10}{white} % Filas alternadas
         \begin{tabularx}{\textwidth}{>{\centering\arraybackslash}X >                                                                 {\raggedright\arraybackslash}X}
         \toprule
-            \rowcolor{gray!30}
+          \rowcolor{gray!30}
             \textbf{Atributo} &  \textbf{Requerimiento mínimo}\\
         \midrule
             Rendimiento. & Tiempo de respuesta < 2 segundos en operaciones clave (crear segmentos, asignar roles, automatizar campañas). \\
@@ -742,7 +747,7 @@
                                     >{\centering\arraybackslash}m{1.8cm} 
                                     >{\raggedright\arraybackslash}X}
         \toprule
-            \rowcolor{gray!30}
+          \rowcolor{gray!30}
             \textbf{Funcionalidad} &  \textbf{Prioridad} & \textbf{Justificación}\\
         \midrule
             Segmentación de usuarios (crear, editar, eliminar). & Alta. & Es la funcionalidad base del sistema. \\
