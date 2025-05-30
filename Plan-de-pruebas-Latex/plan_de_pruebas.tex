@@ -35,10 +35,13 @@
 \usepackage{amsthm}
 \usepackage{fancyhdr} 
 \pagestyle{fancy}
-\fancyhf{}
-\rhead{Plan de pruebas}
-\lhead{Sistema de Segmentación de Usuarios}
-\rfoot{\thepage}
+\fancyhead{ } % sin encabezado
+\fancyfoot[L]{Sistema de Segmentación de Usuarios, 2025}
+\fancyfoot[C]{}
+\fancyfoot[R]{Página \thepage}
+%\fancyhf{}
+\rhead{Plan de Pruebas}
+\renewcommand{\headrulewidth}{0pt}
 
 % --------------------------------------------------
 %                 TITLE-PAGE DATA
