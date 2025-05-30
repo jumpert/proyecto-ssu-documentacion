@@ -1,0 +1,475 @@
+\documentclass[12pt,a4paper]{article}
+
+% --------------------------------------------------
+%            PACKAGES YOU'LL ACTUALLY USE
+% --------------------------------------------------
+\usepackage[utf8]{inputenc}   % allow ñ, á, ü…
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}          % better Latin Modern fonts
+\usepackage{geometry}         % sane margins
+\geometry{margin=2.5cm}
+\usepackage{graphicx}         % \includegraphics
+\usepackage{caption}          % nicer figure/table captions
+\usepackage{booktabs}         % professional-looking tables
+\usepackage{hyperref}         % clickable TOC / refs
+\usepackage[table,xcdraw]{xcolor}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{multirow}
+\usepackage{colortbl} % colored tables
+\usepackage{setspace}    % Para interlineado
+\usepackage{titling}     % Para personalizar título
+\hypersetup{colorlinks=true, allcolors=black}
+\setcounter{secnumdepth}{3}   % number sections down to subsubsection
+\setcounter{tocdepth}{3}      % show same depth in TOC
+
+\usepackage{fancyhdr}
+
+\geometry{a4paper, margin=2.5cm}
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{Listado de Riesgos}
+\lhead{Sistema de Segmentación de Usuarios}
+\rfoot{\thepage}
+% --------------------------------------------------
+%                 TITLE-PAGE DATA
+% --------------------------------------------------
+\begin{document}
+\begin{titlepage}
+  \begin{center}
+    \vfill
+
+    % Logo (ajusta el ancho según sea necesario)
+    \includegraphics[width=0.6\textwidth]{images/logo-ucu.png}\\[3cm]
+
+    \textsc{\LARGE Universidad Católica del Uruguay}\\[0.2cm]
+   % \textsc{\Large Facultad de Ciencias y Tecnología}\\[2cm]
+    \vspace{0,7cm}
+    {\Huge \bfseries Sistema de Segmentación de Usuarios}\\[0.5cm]
+    {\Large Listado de Riesgos}\\[6cm]
+    
+    \textbf{Autores:} 
+    Juan Lupi\\ 
+    Juan Perez \\ 
+    Rodrigo Jauregui\\
+    Sofía Pareja \\ 
+    Tomás Silva\\ 
+    
+    \vspace{0,3cm}
+    \textbf{Tutor:} Sebastián Feirres\\
+    \vspace{0,3cm}
+    \textbf{Carrera:} Ingeniería en Informática\\[2cm]
+
+    \vfill
+
+    Montevideo, \today
+  \end{center}
+\end{titlepage}
+%--------------------------------
+%              AUTOMATIC TABLE OF CONTENTS
+% --------------------------------------------------
+\tableofcontents
+\newpage      % start first real page on a fresh sheet
+
+% --------------------------------------------------
+%                    SECTIONS
+% --------------------------------------------------
+\section{Historial de revisiones}
+    \begin{table}[htbp]
+       \centering
+       \renewcommand{\arraystretch}{1.6}
+       \setlength{\tabcolsep}{10pt}
+       \rowcolors{2}{gray!10}{white} % Filas alternadas
+       \begin{tabular}{>{\raggedright\arraybackslash}c
+                    >{\centering\arraybackslash}c
+                    >{\centering\arraybackslash}c
+                    >{\centering\arraybackslash}c}
+        \toprule
+        %\rowcolor{gray!30}
+        \textbf {Versión} & \textbf {Descripción} & \textbf {Fecha} & \textbf{Autor} \\
+        \midrule
+        1.0 & Desarrollo inicial del documento & 14/04/2025 & Sofía Pareja \\
+        1.0 & Cambios en tipografía y carátula & 17/05/2025 & Juan Lupi \\
+        
+        \bottomrule
+      \end{tabular}
+      \caption{ Historial de revisiones }
+      \label{tab:historial}
+    \end{table}
+
+
+\section{ Introducción }
+En este documento se presenta un análisis de los principales riesgos identificados para el desarrollo del sistema, agrupados en riesgos del sistema 
+(problemas tecnológicos y técnicos) y riesgos del proyecto (problemas en la organización, comunicación , planificación, etc).
+
+Cada riesgo se describe brevemente y se evalúa según su probabilidad de ocurrencia e impacto en el proyecto. 
+Además se describen acciones previstas para mitigarlo con el fin de lograr un desarrollo controlado.
+% --------------------------------------------------
+\section{Parámetros de evaluación}
+Para poder priorizar y gestionar de forma adecuada los riesgos asociados al proyecto, se establecen dos criterios 
+de evaluación: Impacto y Probabilidad de Ocurrencia. Cada riesgo identificado se evalúa en función a estos parámetros,
+siguiendo una escala del 1 al 5.
+
+El Impacto mide el efecto que tendría el riesgo sobre los módulos o procesos del sistema, desde funcionalidades
+críticas hasta aspectos secundarios o terciarios. La Probabilidad de Ocurrencia evalúa la posibilidad de que dicho riesgo efectivamente 
+se presente durante el ciclo de vida del proyecto, desde niveles que van de “Imposible” hasta “Seguramente”.
+\vspace{0.5cm}
+ \begin{table}[htbp]
+  \centering
+  \renewcommand{\arraystretch}{1.6}
+  \setlength{\tabcolsep}{10pt}
+  
+   \rowcolors{2}{gray!10}{white} % Filas alternadas
+  \begin{tabular}{>{\raggedright\arraybackslash}m{7cm}
+                >{\centering\arraybackslash}m{3cm}
+                >{\centering\arraybackslash}m{2cm}}
+    \toprule\toprule
+    %\rowcolor{gray!30}
+    \textbf {Descripción} & \textbf {Impacto} & \textbf{Valor} \\
+    \hline
+    Modulos o procesos principales, críticos      &  Crítico      & 5 \\
+   %en mi opinion va un hline aca
+    Módulos o procesos principales, pero no tan críticos& Importante      & 4 \\
+    
+    Módulos o procesos secundarios, importantes      & Neutral      & 3 \\
+    
+    Módulos o procesos secundarios, poco usados & Leve & 2\\
+
+    Funcionalidades o procesos terciarios, que no afectan&Nulo&1\\
+    \bottomrule
+  \end{tabular}
+  \caption{ Impacto }
+  \label{tab:impacto}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+   \renewcommand{\arraystretch}{1.6}
+  \setlength{\tabcolsep}{10pt}
+   \rowcolors{2}{gray!10}{white} % Filas alternadas
+   \begin{tabular}{>{\raggedright\arraybackslash}m{4.5cm}
+                >{\centering\arraybackslash}m{3.5cm}
+                >{\centering\arraybackslash}m{3cm}
+                >{\centering\arraybackslash}m{1.5cm}}
+    \toprule\toprule
+    %\rowcolor{gray!30}
+    \textbf {Descripción} & \textbf {Probabilidad} & \textbf {Porcentaje} & \textbf{Valor} \\
+    \midrule
+    En algún momento ocurrirá      & Seguramente   & \(>65\%\)   & 5 \\
+  
+    Probable que ocurra pero sin certeza & Probable      &  \(>40\%  \leq 65\%\) & 4 \\
+    
+    En algún momento puede ocurrir    & Posible &  \(> 15\% \leq 40\% \)& 3 \\
+    
+    Pocas chances de que ocurra & Improbable & \(> 5\% \leq 15\% \)& 2\\
+
+    Puede ocurrir, aunque es muy difícil & Imposible & \( \leq 5\%\) & 1\\
+    \bottomrule
+  \end{tabular}
+  \caption{ Probabilidad de Ocurrencia }
+  \label{tab:probabilidad}
+\end{table}
+\newpage
+
+% \begin{table}[h!]
+% \centering
+% \renewcommand{\arraystretch}{1.6}
+% \setlength{\tabcolsep}{10pt}
+
+% \begin{tabular}{|>{\raggedright\arraybackslash}m{7cm}|
+%                 >{\centering\arraybackslash}m{3cm}|
+%                 >{\centering\arraybackslash}m{2cm}|}
+% \hline
+% \rowcolor{gray!30}
+% \multicolumn{3}{|c|}{\textbf{Impacto}} \\
+% \hline
+% \textbf{Descripción} & \textbf{Impacto} & \textbf{Valor} \\
+% \hline
+% Módulos o procesos principales, críticos & Crítico & 5 \\
+% \hline
+% Módulos o procesos principales, pero no tan críticos & Importante & 4 \\
+% \hline
+% Módulos o procesos secundarios, importantes & Neutral & 3 \\
+% \hline
+% Módulos o procesos secundarios, poco usados & Leve & 2 \\
+% \hline
+% Funcionalidades o procesos terciarios, que no afectan & Nulo & 1 \\
+% \hline
+% \end{tabular}
+% \end{table}
+
+% --------------------------------------------------
+\section{Listado de Riesgos}
+Se identifican y clasifican los principales riesgos asociados al desarrollo del sistema de segmentación de usuarios. Estos se dividen en dos categorías: riesgos del sistema y riesgos del proyecto.
+
+Los riesgos del sistema están relacionados con aspectos técnicos del desarrollo y funcionamiento del software. Por otro lado, los riesgos del proyecto, refieren a situaciones que pueden afectar el cumplimiento de los plazos, la calidad del producto u organización del trabajo.
+
+\subsection{ Riesgos del Sistema }
+\begin{enumerate} 
+  \item  Limitaciones de las tecnologías utilizadas.
+  \item  Posibles fallas por error humano durante la interacción con la aplicación.
+  \item  Dificultades de integración con tecnologías ya existentes en la organización.
+  \item Riesgos relacionados con la manipulación de datos reales sin comprometer la privacidad.
+  \item  Problemas de integración con los servicios internos.
+  \item Problemas con la generación automática de mensajes, como sugerencias inadecuadas con lo esperado.
+  \item Gestión incorrecta de roles y permisos
+\end{enumerate}
+% --------------------------------------------------
+\subsection{ Riesgos del Proyecto }
+\begin{enumerate} 
+  \item  Requerimientos que consumen más tiempo de lo pensado.
+  \item Requerimiento mal definido.
+  \item  Falta de disponibilidad del cliente y/o integrantes del equipo.
+  \item Problemas de comunicación entre las partes involucradas.
+  \item Expectativas no alineadas con el producto final, lo cual puede requerir ajustes. posteriores.
+  \item Falta de experiencia previa en nuevas tecnologías.
+\end{enumerate}
+\newpage
+% --------------------------------------------------
+% --------------------------------------------------
+%                  EVALUATION TABLES
+% --------------------------------------------------
+\section{ Tabla de evaluación de Riesgos}
+En esta sección se presentan las tablas con los riesgos identificados, su probabilidad de ocurrencia e impacto. La descripción detallada de las formas de mitigación se encuentran en la subsección siguiente.
+
+\begin{table}[h!]
+  \centering
+  \renewcommand{\arraystretch}{1.6}
+  \setlength{\tabcolsep}{10pt}
+  \rowcolors{3}{gray!10}{white}
+
+  \begin{tabular}{>{\raggedright\arraybackslash}m{4.5cm}
+                >{\centering\arraybackslash}m{3.5cm}
+                >{\centering\arraybackslash}m{2cm}
+                >{\centering\arraybackslash}m{3cm}}
+  %\hline
+  %\rowcolor{gray!30}
+  %\multicolumn{4}{|c|}{\textbf{Riesgos del Sistema}} \\
+  \toprule\toprule
+    \textbf{Riesgos} & \textbf{Prob. de Ocurrencia} & \textbf{Impacto} & \textbf{Formas de Mitigación} \\
+    \specialrule{0.1pt}{3pt}{3pt}
+    Limitaciones de las tecnologías utilizadas 
+    & \cellcolor{orange!80}\textbf{4} 
+    & \cellcolor{orange!80}\textbf{3} 
+    & FM1 \\
+    \specialrule{0.1pt}{3pt}{3pt}
+    Posibles fallas por error humano durante la interacción con la aplicación 
+    & \cellcolor{Green}\textbf{2} 
+    & \cellcolor{Green}\textbf{2} 
+    & FM2 \\
+    \specialrule{0.1pt}{3pt}{3pt}
+    Dificultades de integración con tecnologías ya existentes en la organización 
+    & \cellcolor{orange!80}\textbf{3} 
+    & \cellcolor{orange!80}\textbf{4} 
+    & FM3 \\
+    \specialrule{0.1pt}{3pt}{3pt}
+    Riesgos relacionados con la manipulación de datos reales sin comprometer la privacidad 
+    & \cellcolor{red!80}\textbf{4}
+    & \cellcolor{red!80}\textbf{5} 
+    & FM4 \\
+    \specialrule{0.1pt}{3pt}{3pt}
+    Problemas de integración con servicios internos 
+    & \cellcolor{orange!80}\textbf{3} 
+    & \cellcolor{orange!80}\textbf{4} 
+    & FM5 \\
+    \specialrule{0.1pt}{3pt}{3pt}
+    Problemas con la generación automática de mensajes, como sugerencias inadecuadas con lo esperado 
+    & \cellcolor{yellow!80}\textbf{3} 
+    & \cellcolor{yellow!80}\textbf{2} 
+    & FM6 \\
+    \specialrule{0.1pt}{3pt}{3pt}
+    Gestión incorrecta de roles y permisos 
+    & \cellcolor{yellow!80}\textbf{3} 
+    & \cellcolor{yellow!80}\textbf{3} 
+    & FM7 \\
+    \bottomrule
+  \end{tabular}
+  \caption{ Riesgos del Sistema }
+\end{table}
+\newpage 
+% --------------------------------------------------
+
+\begin{table}[h!]
+\centering
+\renewcommand{\arraystretch}{1.6}
+\setlength{\tabcolsep}{10pt}
+
+\rowcolors{2}{gray!10}{white} % Filas alternadas
+
+\begin{tabular}{>{\raggedright\arraybackslash}m{4.5cm}
+                >{\centering\arraybackslash}m{3.5cm}
+                >{\centering\arraybackslash}m{2cm}
+                >{\centering\arraybackslash}m{3cm}}
+\hline
+% \rowcolor{gray!30}
+% \multicolumn{4}{|c|}{\textbf{Riesgos del Proyecto}} \\
+\toprule\toprule
+\textbf{Riesgo} & \textbf{Prob. de Ocurrencia} & \textbf{Impacto} & \textbf{Formas de mitigación} \\
+\midrule
+Requerimientos que consumen más tiempo del pensado 
+& \cellcolor{red!80}\textbf{5} 
+& \cellcolor{red!80}\textbf{3} 
+& FM8 \\
+\specialrule{0.1pt}{3pt}{3pt}
+Requerimiento mal definido 
+& \cellcolor{red!80}\textbf{4} 
+& \cellcolor{red!80}\textbf{4} 
+& FM9 \\
+\specialrule{0.1pt}{3pt}{3pt}
+Falta de disponibilidad del cliente y/o integrantes del equipo
+& \cellcolor{yellow!80}\textbf{3}
+& \cellcolor{yellow!80}\textbf{3}
+& FM10 \\
+\specialrule{0.1pt}{3pt}{3pt}
+Problemas de comunicación entre las partes involucradas
+& \cellcolor{yellow!80}\textbf{3}
+& \cellcolor{yellow!80}\textbf{3}
+& FM11 \\   
+\specialrule{0.1pt}{3pt}{3pt}
+Expectativas no alineadas con el producto final, lo cual puede requerir ajustes posteriores
+& \cellcolor{orange!80}\textbf{3}
+& \cellcolor{orange!80}\textbf{4} 
+& FM12 \\
+\specialrule{0.1pt}{3pt}{3pt}
+Falta de experiencia previa en nuevas tecnologías
+& \cellcolor{orange!80}\textbf{3}
+& \cellcolor{orange!80}\textbf{4}
+& FM13 \\
+\bottomrule
+\end{tabular}
+\caption{ Riesgos del Proyecto }
+\end{table}
+
+
+% \begin{table}[h!]
+% \centering
+% \renewcommand{\arraystretch}{1.6}
+% \setlength{\tabcolsep}{10pt}
+
+% \rowcolors{3}{white}{white}
+
+% \begin{tabular}{|>{\raggedright\arraybackslash}m{4.5cm}|
+%                 >{\centering\arraybackslash}m{3.5cm}|
+%                 >{\centering\arraybackslash}m{2cm}|
+%                 >{\centering\arraybackslash}m{3cm}|}
+% \hline
+% \rowcolor{gray!30}
+% \multicolumn{4}{|c|}{\textbf{Riesgos del Proyecto}} \\
+% \hline
+% \textbf{Riesgo} & \textbf{Prob. de Ocurrencia} & \textbf{Impacto} & \textbf{Formas de mitigación} \\
+% \hline
+% Requerimientos que consumen más tiempo del pensado 
+% & \cellcolor{red!80}\textbf{5} 
+% & \cellcolor{red!80}\textbf{3} 
+% & FM8 \\
+% \hline
+% Requerimiento mal definido 
+% & \cellcolor{red!80}\textbf{4} 
+% & \cellcolor{red!80}\textbf{4} 
+% & FM9 \\
+% \hline
+% Falta de disponibilidad del cliente y/o integrantes del equipo
+% & \cellcolor{yellow!80}\textbf{3}
+% & \cellcolor{yellow!80}\textbf{3}
+% & FM10 \\
+% \hline
+% Problemas de comunicación entre las partes involucradas
+% & \cellcolor{yellow!80}\textbf{3}
+% & \cellcolor{yellow!80}\textbf{3}
+% & FM11 \\   
+% \hline
+% Expectativas no alineadas con el producto final, lo cual puede requerir ajustes posteriores
+% & \cellcolor{orange!80}\textbf{3}
+% & \cellcolor{orange!80}\textbf{4} 
+% & FM12 \\
+% \hline
+% Falta de experiencia previa en nuevas tecnologías
+% & \cellcolor{orange!80}\textbf{3}
+% & \cellcolor{orange!80}\textbf{4}
+% & FM13 \\
+% \hline
+% \end{tabular}
+% \caption{ Riesgos del Proyecto }
+% \end{table}
+
+
+\subsection{ Formas de Mitigación }
+
+Se describen las estrategias propuestas para mitigar cada uno de los riesgos evaluados en la sección anterior. Cada forma de mitigación está identificada con un código (por ejemplo, FM1, FM2, etc) que corresponde con la referencia en las tablas anteriores.
+
+\begin{enumerate}
+  \item FM1: Elaborar pruebas tempranas de viabilidad técnica.
+  \item FM2: Diseño centrado en el usuario, validaciones y pruebas. 
+  \item FM3: Evaluación y pruebas de integración en etapas iniciales.
+  \item FM4: Uso de datos anonimizados y cumplimiento de normativas.
+  \item FM5: Análisis anticipado de los servicios provistos.
+  \item FM6: Supervisión humana de los contenidos antes de ser enviados.
+  \item FM7: Diseñar, implementar y mantener un sistema de control de acceso basado en roles (RBAC).
+  \item FM8: Planificación detallada y control de avance continuo.
+  \item FM9: Reuniones periódicas y documento de requerimientos formal.
+  \item FM10: Gestionar tareas acordes a cada participante del equipo, con tiempo y alcance definido. Coordinar de forma anticipada las reuniones con el cliente.
+  \item FM11: Canales de comunicación definidos y roles claros.
+  \item FM12: Feedback continuo.
+  \item FM13: Realizar capacitaciones en etapas tempranas.
+\end{enumerate}
+\newpage
+% --------------------------------------------------
+%                  REFERENCES
+% --------------------------------------------------
+\section{Referencias}
+\subsection{Matriz de Ocurrencia x Impacto}
+
+La siguiente matriz  nos permite visualizar y clasificar los riesgos identificados en función de dos parámetros:
+Impacto y Probabilidad de Ocurrencia. La combinación de ambos parámetros genera una puntuación que hace referencia 
+al nivel de severidad de los riesgos, clasificándolos en categorías como bajo, moderado, alto o muy alto. 
+
+\begin{table}[h!]
+\centering
+\renewcommand{\arraystretch}{1.5}
+
+\begin{tabular}{|c|c|*{5}{c|}}
+\hline
+\multirow{6}{*}{\parbox{2.5cm}{\centering \textbf{Probabilidad\\de\\ocurrencia}}}
+
+& \textbf{Seguramente} & \cellcolor{yellow!80}5 & \cellcolor{orange!80}10 & \cellcolor{red!80}15 & \cellcolor{red!80}20 & \cellcolor{red!80}25 \\
+\cline{2-7}
+& \textbf{Probable}     & \cellcolor{Green}4 & \cellcolor{yellow!80}8 & \cellcolor{orange!80}12 & \cellcolor{red!80}16 & \cellcolor{red!80}20 \\
+\cline{2-7}
+& \textbf{Posible}      & \cellcolor{Green}3 & \cellcolor{yellow!80}6 & \cellcolor{yellow!80}9  & \cellcolor{orange!80}12 & \cellcolor{red!80}15 \\
+\cline{2-7}
+& \textbf{Improbable}   & \cellcolor{Green}2 & \cellcolor{Green}4  & \cellcolor{yellow!80}6 & \cellcolor{yellow!80}8  & \cellcolor{orange!80}10 \\
+\cline{2-7}
+& \textbf{Imposible}    & \cellcolor{Green}1 & \cellcolor{Green}2  & \cellcolor{Green}3  & \cellcolor{Green}4   & \cellcolor{yellow!60}5 \\
+\hline
+\multicolumn{2}{|c|}{} & \textbf{Nulo} & \textbf{Leve} & \textbf{Neutral} & \textbf{Importante} & \textbf{Crítico} \\
+\cline{3-7}
+\multicolumn{2}{|c|}{} & \multicolumn{5}{c|}{\textbf{Impacto}} \\
+\hline
+\end{tabular}
+\caption{Matriz de Ocurrencia x Impacto}
+\end{table}
+
+% --------------------------------------------------
+%                  RISK CATEGORIES
+% --------------------------------------------------
+\begin{table}[h!]
+˘\centering
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{>{\centering\arraybackslash}m{3.5cm}c}
+\toprule
+%\rowcolor{gray!30}
+%\multicolumn{2}{c}{\textbf{Riesgos del Proyecto}} \\
+\textbf{Color}& \textbf{Categoría} \\
+\specialrule{0.5pt}{0.2pt}{0.4pt}
+%\midrule
+\cellcolor{red!80} & \textbf{Muy Alto} \\
+%\hline
+\cellcolor{orange!80} & \textbf{Alto} \\
+%\hline
+\cellcolor{yellow!80} & \textbf{Moderado} \\
+%\hline  
+\cellcolor{Green} & \textbf{Bajo} \\
+\specialrule{0.5pt}{0pt}{0.2pt}
+\end{tabular}
+\caption{Categorías de Riesgos}
+\end{table}
+\end{document}
