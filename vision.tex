@@ -22,7 +22,7 @@
 \usepackage{array}
 \usepackage{ragged2e}     % Para alineación con \raggedright
 \usepackage[dvipsnames]{xcolor}
-\hypersetup{colorlinks=true, allcolors=blue}
+\hypersetup{colorlinks=true, allcolors=black}
 \setcounter{secnumdepth}{3}   % number sections down to subsubsection
 \setcounter{tocdepth}{3}      % show same depth in TOC
 \usepackage{longtable}
@@ -36,6 +36,8 @@
 \renewcommand{\headrulewidth}{0pt}
 
 \setlength{\parindent}{0pt}
+\renewcommand{\contentsname}{Índice}
+
 
 
 % --------------------------------------------------
@@ -71,7 +73,8 @@
 
     Montevideo, \today
   \end{center}
-\end{titlepage}--------------------------------
+\end{titlepage}
+%--------------------------------
 %              AUTOMATIC TABLE OF CONTENTS
 % --------------------------------------------------
 \tableofcontents
@@ -307,7 +310,7 @@
                 \textbf{Comentarios} &  \\
                 \bottomrule
               \end{tabularx}
-              \caption{Interesado 1}
+              \caption{Principal interesado}
               \label{tab:interesado1}
             \end{table}
 
@@ -334,7 +337,7 @@
                 \textbf{Comentarios} & Participa en decisiones técnicas clave. \\
                 \bottomrule
               \end{tabularx}
-              \caption{Interesado 2}
+              \caption{Parte técnica interesada}
               \label{tab:interesado2}
             \end{table}
 
@@ -361,7 +364,7 @@
                 \textbf{Comentarios} &  \\
                 \bottomrule
               \end{tabularx}
-              \caption{Interesado 3}
+              \caption{Líder del equipo técnico interesado}
               \label{tab:interesado3}
             \end{table}
 
@@ -388,7 +391,7 @@
                 \textbf{Comentarios} &  \\
                 \bottomrule
               \end{tabularx}
-              \caption{Interesado 4}
+              \caption{Parte de Business Intelligence interesada}
               \label{tab:interesado4}
             \end{table}
 
@@ -415,7 +418,7 @@
                 \textbf{Comentarios} & Pueden generar feedback sobre segmentaciones poco útiles o confusas.\\
                 \bottomrule
               \end{tabularx}
-              \caption{Interesado 5}
+              \caption{Parte de Ventas y Atención al Cliente interesada}
               \label{tab:interesado5}
             \end{table}
 
@@ -450,7 +453,7 @@
                 \textbf{Comentarios} & Este usuario requiere una experiencia de uso orientada a decisiones: reportes claros, métricas clave, navegación sencilla y acceso rápido a resultados.\\
                 \bottomrule
               \end{tabularx}
-              \caption{Usuario 1}
+              \caption{Usuario admin}
               \label{tab:Usuario1}
             \end{table}
 
@@ -479,7 +482,7 @@
                 \textbf{Comentarios} & Requieren una interfaz amigable, intuitiva y guiada paso a paso. Idealmente con validaciones automáticas, sugerencias de mejora y funciones que agilicen tareas repetitivas.\\
                 \bottomrule
               \end{tabularx}
-              \caption{Usuario 2}
+              \caption{Usuario común}
               \label{tab:Usuario2}
             \end{table}
 
