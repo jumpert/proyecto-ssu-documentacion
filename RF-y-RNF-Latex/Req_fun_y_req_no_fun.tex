@@ -1,0 +1,1822 @@
+\documentclass[12pt,a4paper]{article}
+
+% --------------------------------------------------
+%            PACKAGES YOU'LL ACTUALLY USE
+% --------------------------------------------------
+\usepackage[utf8]{inputenc}   % allow ñ, á, ü…
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}          % better Latin Modern fonts
+\usepackage{geometry}         % sane margins
+\geometry{margin=2.5cm}
+\usepackage{graphicx}         % \includegraphics
+\usepackage{caption}          % nicer figure/table captions
+\usepackage{booktabs}         % professional-looking tables
+\usepackage{hyperref}         % clickable TOC / refs
+\usepackage[table,xcdraw]{xcolor}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{multirow}
+\usepackage{colortbl} % colored tables
+\usepackage{setspace}    % Para interlineado
+\usepackage{titling}     % Para personalizar título
+\hypersetup{colorlinks=true, allcolors=black}
+\setcounter{secnumdepth}{3}   % number sections down to subsubsection
+\setcounter{tocdepth}{3}      % show same depth in TOC
+
+\usepackage{changepage}
+\usepackage{float}
+\usepackage{array}
+\usepackage[spanish]{babel}
+\addto\captionsspanish{\renewcommand{\tablename}{Tabla}}   
+% \usepackage{graphicx} 
+% \geometry{a4paper, margin=2.5cm}
+% importar package para usar ejemplos
+\usepackage{amsthm}
+\usepackage{fancyhdr}
+
+\pagestyle{fancy}
+\fancyhead{ } % sin encabezado
+\fancyfoot[L]{Sistema de Segmentación de Usuarios, 2025}
+\fancyfoot[C]{}
+\fancyfoot[R]{Página \thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+% \setlength{\parindent}{0pt} % quitar sangrías
+% --------------------------------------------------
+%                 TITLE-PAGE DATA
+% --------------------------------------------------
+\begin{document}
+\begin{titlepage}
+  \begin{center}
+    \vfill
+
+    % Logo (ajusta el ancho según sea necesario)
+    \includegraphics[width=0.6\textwidth]{../images/logo-ucu.png}\\[3cm]
+
+    \textsc{\LARGE Universidad Católica del Uruguay}\\[0.2cm]
+   % \textsc{\Large Facultad de Ciencias y Tecnología}\\[2cm]
+    \vspace{0,7cm}
+    {\Huge \bfseries Sistema de Segmentación de Usuarios}\\[0.5cm]
+    {\Large Documento de Requerimientos Funcionales \\y Requerimientos No Funcionales}\\[4cm]
+    
+    \textbf{Autores:} 
+    Juan Lupi\\ 
+    Juan Perez \\ 
+    Rodrigo Jauregui\\
+    Sofía Pareja \\ 
+    Tomás Silva\\ 
+    
+    \vspace{0,3cm}
+    \textbf{Tutor:} Sebastián Feirres\\
+    \vspace{0,3cm}
+    \textbf{Carrera:} Ingeniería en Informática\\[2cm]
+
+    \vfill
+
+    Montevideo, \today
+  \end{center}
+\end{titlepage}
+%--------------------------------
+%              AUTOMATIC TABLE OF CONTENTS
+% --------------------------------------------------
+\tableofcontents
+\newpage      % start first real page on a fresh sheet
+
+\section{Historial de revisiones}
+\begin{table}[H]
+   \centering
+   \renewcommand{\arraystretch}{1.6}
+   \setlength{\tabcolsep}{10pt}
+   \rowcolors{2}{gray!10}{white} % Filas alternadas
+   \begin{tabular}{
+        >{\raggedright\arraybackslash}c
+        >{\raggedright\arraybackslash}p{6cm}
+        >{\centering\arraybackslash}c
+        >{\centering\arraybackslash}c}
+    \toprule
+    \textbf{Versión} & \textbf{Descripción} & \textbf{Fecha} & \textbf{Autor} \\
+    \midrule
+    1.0 & Desarrollo inicial del documento & 27/04/2025 & Juan Pérez \\
+    \bottomrule
+   \end{tabular}
+   \caption{Historial de revisiones}
+   \label{tab:historial}
+\end{table}
+
+\section{Objetivo del documento}
+
+Definir de manera estructurada, completa y precisa los Requisitos Funcionales (RF) y No Funcionales (RNF) del sistema, derivados de los Casos de Uso identificados, que permiten cubrir las necesidades de los procesos de:
+\begin{itemize}
+    \item Segmentación de usuarios
+    \item Envío de notificaciones y correos electrónicos
+    \item Automatización de procesos basados en eventos
+    \item Análisis y reportes de segmentación
+    \item Gestión de permisos y seguridad
+\end{itemize}
+
+Este documento tiene como finaldad:
+\begin{itemize}
+    \item Establecer una base formal de acuerdo entre el equipo de desarrollo, los analistas, los administradores y los usuarios finales del sistema.
+    \item Guiar el diseño, construcción, prueba y validación de la solución.
+    \item  Servir como referencia para futuras ampliaciones o mantenimientos del sistema.
+\end{itemize}
+
+El objetivo es asegurar que el producto final cumpla con los requisitos de negocio, técnicos y de seguridad establecidos, contribuyendo al logro de una implementación eficiente y alineada a los objetivos estratégicos de la organización.
+
+A continuación se detallarán los Requisitos Funcionales y No Funcionales identificados para el sistema de Segmentación de Usuarios, divididos en los módulos correspondientes.
+\newpage
+
+\section{Módulo de Segmentación}
+Este módulo se encarga de la segmentación de usuarios en base a diferentes criterios, permitiendo la creación de grupos específicos para campañas de marketing y análisis.
+
+\subsection{RF-SEG-01 - Crear segmento de usuarios}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{12pt}
+\rowcolors{2}{gray!10}{white}
+\begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{12cm}}
+\toprule
+\textbf{Requerimiento} & Crear un segmento de usuarios \\
+\midrule
+\textbf{Descripción} & Permite crear un nuevo segmento a partir de criterios definidos por el administrador. \\
+\textbf{Prioridad} & Alta \\
+\textbf{Rol que ejecuta} & Administrador \\
+\textbf{Entrada} & Acceso al módulo de segmentación; ingreso de criterios. \\
+\textbf{Salida} & Segmento registrado y visible en el sistema. \\
+\textbf{Procedimiento} &
+\begin{enumerate}
+    \item Acceder al módulo de Segmentación.
+    \item Seleccionar "Crear Segmento".
+    \item Ingresar criterios de segmentación.
+    \item Guardar.
+\end{enumerate} \\
+\textbf{Precondiciones} & El usuario debe tener permisos de administrador. \\
+\textbf{Postcondiciones} & El segmento queda disponible para futuras campañas. \\
+\bottomrule
+\end{tabular}
+\caption{Requerimiento funcional: Crear segmento}
+\label{tab:crear_segmento}
+\end{table}
+
+\subsection{RF-SEG-02 - Editar segmento de usuarios}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{12pt}
+\rowcolors{2}{gray!10}{white}
+\begin{tabular}{
+    >{\raggedright\arraybackslash}m{4cm}
+    >{\raggedright\arraybackslash}m{12cm}}
+\toprule
+\textbf{Requerimiento} & Editar un segmento de usuarios \\
+\midrule
+\textbf{Descripción} & Permite modificar los criterios de segmentación de un segmento existente. \\
+\textbf{Prioridad} & Alta \\
+\textbf{Rol que ejecuta} & Administrador \\
+\textbf{Entrada} & Segmento seleccionado y nuevos criterios. \\
+\textbf{Salida} & Segmento actualizado en el sistema. \\
+\textbf{Procedimiento} &
+\begin{enumerate}
+    \item Acceder al módulo de Segmentación.
+    \item Seleccionar Segmento.
+    \item Seleccionar "Editar Segmento".
+    \item Modificar Criterios.
+    \item Guardar.
+\end{enumerate} \\
+\textbf{Precondiciones} & Debe existir al menos un segmento registrado. \\
+\textbf{Postcondiciones} & El segmento refleja los criterios modificados. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RF-SEG-03 - Eliminar segmento de usuarios}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{12pt}
+\rowcolors{2}{gray!10}{white}
+\begin{tabular}{
+    >{\raggedright\arraybackslash}m{4cm}
+    >{\raggedright\arraybackslash}m{12cm}}
+\toprule
+\textbf{Requerimiento} & Eliminar un segmento de usuarios \\
+\midrule
+\textbf{Descripción} & Permite al administrador eliminar un segmento del sistema. \\
+\textbf{Prioridad} & Media \\
+\textbf{Rol que ejecuta} & Administrador \\
+\textbf{Entrada} & Identificador del segmento a eliminar. \\
+\textbf{Salida} & Segmento eliminado. \\
+\textbf{Procedimiento} &
+\begin{enumerate}
+    \item Acceder al módulo de Segmentación.
+    \item Seleccionar Segmento.
+    \item Seleccionar "Eliminar Segmento".
+    \item Confirmar eliminación.
+\end{enumerate} \\
+\textbf{Precondiciones} &
+\begin{itemize}
+    \item Debe existir al menos un segmento registrado.
+    \item El segmento no debe estar vinculado a una campaña activa.
+\end{itemize} \\
+\textbf{Postcondiciones} & El segmento es removido del sistema. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RF-SEG-04 - Visualizar segmentos de usuarios}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{12pt}
+\rowcolors{2}{gray!10}{white}
+\begin{tabular}{
+    >{\raggedright\arraybackslash}m{4cm}
+    >{\raggedright\arraybackslash}m{12cm}}
+\toprule
+\textbf{Requerimiento} & Visualizar los segmentos de usuarios existentes \\
+\midrule
+\textbf{Descripción} & Permite consultar la lista de segmentos creados, filtrarlos y acceder a sus detalles. \\
+\textbf{Prioridad} & Alta \\
+\textbf{Rol que ejecuta} & Administrador \\
+\textbf{Entrada} & Acceso al módulo y filtros de búsqueda opcionales. \\
+\textbf{Salida} & La lista de segmentos con sus atributos. \\
+\textbf{Procedimiento} &
+\begin{enumerate}
+    \item Acceder al módulo de Segmentación.
+    \item Seleccionar opción “Ver segmentos”.
+    \item Seleccionar filtros a aplicar.
+    \item Seleccionar buscar.
+    \item Visualizar detalles.
+\end{enumerate} \\
+\textbf{Precondiciones} & Debe existir al menos un segmento registrado. \\
+\textbf{Postcondiciones} & El administrador debe poder realizar operaciones futuras con los segmentos listados. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\subsection{RF-SEG-05 - Sincronizar segmentos con fuente externa}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{12pt}
+\rowcolors{2}{gray!10}{white}
+\begin{tabular}{
+    >{\raggedright\arraybackslash}m{4cm}
+    >{\raggedright\arraybackslash}m{12cm}}
+\toprule
+\textbf{Requerimiento} & Sincronizar segmentos con fuente externa \\
+\midrule
+\textbf{Descripción} & Permite sincronizar segmentos con datos provenientes de una fuente externa como una API o base de datos del equipo de BI. \\
+\textbf{Prioridad} & Media \\
+\textbf{Rol que ejecuta} & Administrador \\
+\textbf{Entrada} & Acceso al módulo de segmentación; selección de fuente y tipo de datos. \\
+\textbf{Salida} & Segmentos actualizados con los datos sincronizados. \\
+\textbf{Procedimiento} &
+\begin{enumerate}
+    \item Acceder al módulo de Segmentación.
+    \item Seleccionar “Sincronizar con fuente externa”.
+    \item Seleccionar la fuente.
+    \item Seleccionar tipo de datos.
+    \item Confirmar sincronización.
+\end{enumerate} \\
+\textbf{Precondiciones} & Debe existir una fuente externa configurada y accesible. \\
+\textbf{Postcondiciones} & Los segmentos quedan actualizados con los datos sincronizados. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RF-SEG-06 - Duplicar un segmento existente}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{12pt}
+\rowcolors{2}{gray!10}{white}
+\begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{12cm}}
+\toprule
+\textbf{Requerimiento} & Visualizar los segmentos de usuarios existentes \\
+\midrule
+\textbf{Descripción} & Permite duplicar un segmento ya existente para utilizarlo como base para uno nuevo. \\
+\textbf{Prioridad} & Alta \\
+\textbf{Rol que ejecuta} & Administrador \\
+\textbf{Entrada} & Selección de segmento a duplicar. \\
+\textbf{Salida} & Nuevo segmento editable basado en uno anterior. \\
+\textbf{Procedimiento} &
+\begin{enumerate}
+    \item Acceder al módulo de Segmentación.
+    \item Seleccionar segmento.
+    \item Presionar 'Duplicar'.
+    \item Editar criterios si es necesario.
+    \item Guardar.
+\end{enumerate} \\
+\textbf{Precondiciones} & Debe existir al menos un segmento creado. \\
+\textbf{Postcondiciones} & El nuevo segmento queda registrado en el sistema. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RF-SEG-07 - Activar o inactivar segmento}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{12pt}
+\rowcolors{2}{gray!10}{white}
+\begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{12cm}}
+\toprule
+\textbf{Requerimiento} & Activar o inactivar segmento \\
+\midrule
+\textbf{Descripción} & Permite cambiar el estado de un segmento entre activo e inactivo sin eliminarlo. \\
+\textbf{Prioridad} & Media \\
+\textbf{Rol que ejecuta} & Administrador \\
+\textbf{Entrada} & Selección del segmento y acción de activación o inactivación. \\
+\textbf{Salida} & Estado actualizado del segmento. \\
+\textbf{Procedimiento} &
+\begin{enumerate}
+    \item Acceder al módulo de Segmentación.
+    \item Seleccionar segmento.
+    \item Presionar 'Activar/Inactivar'.
+    \item Confirmar acción.
+\end{enumerate} \\
+\textbf{Precondiciones} & Debe existir al menos un segmento registrado. \\
+\textbf{Postcondiciones} & El segmento queda en estado activo o inactivo según lo indicado. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RF-SEG-08 - Asignar etiquetas o categorías a segmentos}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{12pt}
+\rowcolors{2}{gray!10}{white}
+\begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{12cm}}
+\toprule
+\textbf{Requerimiento} & Asignar etiquetas o categorías a segmentos \\
+\midrule
+\textbf{Descripción} & Permite asignar una o más etiquetas a un segmento para facilitar su organización, búsqueda y clasificación. \\
+\textbf{Prioridad} & Media \\
+\textbf{Rol que ejecuta} & Administrador \\
+\textbf{Entrada} & Selección de segmento y etiquetas a aplicar o crear. \\
+\textbf{Salida} & Segmento actualizado con nuevas etiquetas asociadas. \\
+\textbf{Procedimiento} &
+\begin{enumerate}
+    \item Acceder al módulo de Segmentación.
+    \item Seleccionar un segmento.
+    \item Presionar 'Asignar etiquetas'.
+    \item Seleccionar o crear etiquetas.
+    \item Guardar clasificación.
+\end{enumerate} \\
+\textbf{Precondiciones} & El sistema debe contar con etiquetas disponibles o permitir su creación. \\
+\textbf{Postcondiciones} & El segmento queda clasificado y se puede filtrar mediante etiquetas. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RF-SEG-09 - Fusionar segmentos}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{12pt}
+\rowcolors{2}{gray!10}{white}
+\begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{12cm}}
+\toprule
+\textbf{Requerimiento} & Fusionar segmentos \\
+\midrule
+\textbf{Descripción} & Permite combinar dos o más segmentos en uno nuevo, unificando sus criterios o usuarios asociados. \\
+\textbf{Prioridad} & Alta \\
+\textbf{Rol que ejecuta} & Administrador \\
+\textbf{Entrada} & Selección de múltiples segmentos existentes. \\
+\textbf{Salida} & Nuevo segmento generado a partir de los seleccionados. \\
+\textbf{Procedimiento} &
+\begin{enumerate}
+    \item Acceder al módulo de Segmentación.
+    \item Seleccionar segmentos a fusionar.
+    \item Presionar 'Fusionar segmentos'.
+    \item Definir nombre y configuración del nuevo segmento.
+    \item Confirmar.
+\end{enumerate} \\
+\textbf{Precondiciones} & Deben existir al menos dos segmentos registrados. \\
+\textbf{Postcondiciones} & Se crea un nuevo segmento con la información combinada. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RNF-SEG-01 - Validación de criterios}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{12pt}
+\rowcolors{2}{gray!10}{white}
+\begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{12cm}}
+\toprule
+\textbf{Requerimiento} & Validación de criterios de segmentación \\
+\midrule
+\textbf{Descripción} & El sistema debe validar automáticamente que los criterios ingresados sean válidos y compatibles entre sí. \\
+\textbf{Prioridad} & Alta \\
+\textbf{Aplica a} & RF-SEG-01 (Crear segmento de usuarios), RF-SEG-02 (Editar segmento de usuarios) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RNF-SEG-02 - Tiempos de respuesta}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{12pt}
+\rowcolors{2}{gray!10}{white}
+\begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{12cm}}
+\toprule
+\textbf{Requerimiento} & Tiempo de respuesta al consultar segmentos \\
+\midrule
+\textbf{Descripción} & La lista de segmentos debe cargarse en menos de 5 segundos para el usuario. \\
+\textbf{Prioridad} & Media \\
+\textbf{Aplica a} & RF-SEG-04 (Visualizar segmentos de usuarios) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RNF-SEG-03 - Escalabilidad de criterios}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{12pt}
+\rowcolors{2}{gray!10}{white}
+\begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{12cm}}
+\toprule
+\textbf{Requerimiento} & Soporte de múltiples criterios simultáneos \\
+\midrule
+\textbf{Descripción} & El sistema debe permitir al menos 10 criterios combinados por segmento sin pérdida de rendimiento. \\
+\textbf{Prioridad} & Media \\
+\textbf{Aplica a} & RF-SEG-01 (Crear segmento de usuarios) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\newpage
+
+\section{Módulo de Notificaciones}
+Este módulo se encarga de gestionar el envío de notificaciones y correos electrónicos a los usuarios segmentados, así como la automatización de procesos basados en eventos.
+
+\subsection{RF-NOT-01 - Crear y programar una notificación}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{12pt}
+\rowcolors{2}{gray!10}{white}
+\begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
+\toprule
+\textbf{Requerimiento} & Crear y programar una notificación \\
+\midrule
+\textbf{Descripción} & Permite enviar notificaciones a segmentos definidos, programando su canal y horario. \\
+\textbf{Prioridad} & Alta \\
+\textbf{Rol que ejecuta} & Administrador \\
+\textbf{Entrada} & Segmento, mensaje, canal, fecha y hora \\
+\textbf{Salida} & Notificación registrada y programada para envío \\
+\textbf{Procedimiento} &
+\begin{enumerate}
+    \item Acceder al módulo de Notificación.
+    \item Seleccionar un segmento.
+    \item Redactar mensaje o seleccionar plantilla.
+    \item Seleccionar canal y horario.
+    \item Confirmar.
+\end{enumerate} \\
+\textbf{Precondiciones} & Debe existir al menos un segmento creado. \\
+\textbf{Postcondiciones} & Notificación agendada con éxito. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RF-NOT-02 - Visualizar métricas de notificación}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{12pt}
+\rowcolors{2}{gray!10}{white}
+\begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
+\toprule
+\textbf{Requerimiento} & Visualizar métricas de notificación \\
+\midrule
+\textbf{Descripción} & Permite consultar estadísticas detalladas de una campaña enviada. \\
+\textbf{Prioridad} & Alta \\
+\textbf{Rol que ejecuta} & Administrador \\
+\textbf{Entrada} & Selección de notificación desde historial \\
+\textbf{Salida} & Estadísticas como tasa de apertura, rebotes y clics \\
+\textbf{Procedimiento} &
+\begin{enumerate}
+    \item Acceder al módulo de Notificación.
+    \item Ir a historial.
+    \item Seleccionar una notificación.
+    \item Visualizar métricas.
+\end{enumerate} \\
+\textbf{Precondiciones} & Debe haberse enviado al menos una notificación. \\
+\textbf{Postcondiciones} & El administrador analiza el impacto de la campaña. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RF-NOT-03 - Editar notificación programada}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{12pt}
+\rowcolors{2}{gray!10}{white}
+\begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
+\toprule
+\textbf{Requerimiento} & Editar una notificación que se encuentra programada \\
+\midrule
+\textbf{Descripción} & Permite modificar una notificación antes de su envío. \\
+\textbf{Prioridad} & Media \\
+\textbf{Rol que ejecuta} & Administrador \\
+\textbf{Entrada} & Notificación seleccionada \\
+\textbf{Salida} & Notificación modificada y reprogramada \\
+\textbf{Procedimiento} &
+\begin{enumerate}
+    \item Acceder al módulo de Notificación.
+    \item Seleccionar una notificación.
+    \item Editar contenido o parámetros.
+    \item Guardar.
+    \item Confirmar.
+\end{enumerate} \\
+\textbf{Precondiciones} & Debe existir al menos una notificación en estado programado. \\
+\textbf{Postcondiciones} & La notificación es reemplazada por la nueva versión. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\subsection{RF-NOT-04 - Cancelar notificación programada}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{12pt}
+\rowcolors{2}{gray!10}{white}
+\begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
+\toprule
+\textbf{Requerimiento} & Cancelar una notificación programada \\
+\midrule
+\textbf{Descripción} & Permite cancelar una notificación antes de que sea enviada. \\
+\textbf{Prioridad} & Media \\
+\textbf{Rol que ejecuta} & Administrador \\
+\textbf{Entrada} & Notificación seleccionada \\
+\textbf{Salida} & Notificación cancelada \\
+\textbf{Procedimiento} &
+\begin{enumerate}
+    \item Acceder al módulo de Notificación.
+    \item Seleccionar una notificación.
+    \item Presionar “Cancelar”.
+    \item Confirmar.
+\end{enumerate} \\
+\textbf{Precondiciones} &
+\begin{itemize}
+    \item Debe existir al menos una notificación en estado programado.
+    \item La notificación no debe haberse enviado aún.
+\end{itemize} \\
+\textbf{Postcondiciones} &
+\begin{itemize}
+    \item El sistema no realiza el envío.
+    \item La notificación pasa a estado cancelada.
+\end{itemize} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RF-NOT-05 - Crear plantillas de mensaje}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{12pt}
+\rowcolors{2}{gray!10}{white}
+\begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
+\toprule
+\textbf{Requerimiento} & Crear plantillas de mensajes para casos cotidianos \\
+\midrule
+\textbf{Descripción} & Permite crear plantillas de mensajes reutilizables. \\
+\textbf{Prioridad} & Alta \\
+\textbf{Rol que ejecuta} & Administrador \\
+\textbf{Entrada} & Nombre de la plantilla y texto del mensaje \\
+\textbf{Salida} & Plantilla almacenada \\
+\textbf{Procedimiento} &
+\begin{enumerate}
+    \item Acceder al módulo de Notificación.
+    \item Seleccionar “Crear nueva plantilla”.
+    \item Asignar nombre de la plantilla.
+    \item Redactar texto del mensaje.
+    \item Guardar.
+\end{enumerate} \\
+\textbf{Precondiciones} & El usuario debe tener permisos de administrador. \\
+\textbf{Postcondiciones} & La plantilla queda guardada y disponible para su utilización. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\subsection{RF-NOT-06 - Modificar plantillas de mensaje}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{12pt}
+\rowcolors{2}{gray!10}{white}
+\begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
+\toprule
+\textbf{Requerimiento} & Modificar plantillas de mensajes para casos cotidianos \\
+\midrule
+\textbf{Descripción} & Permite editar plantillas de mensajes reutilizables. \\
+\textbf{Prioridad} & Alta \\
+\textbf{Rol que ejecuta} & Administrador \\
+\textbf{Entrada} & Seleccionar plantilla, ingresar nuevo nombre o texto \\
+\textbf{Salida} & Plantilla modificada \\
+\textbf{Procedimiento} &
+\begin{enumerate}
+    \item Acceder al módulo de Notificación.
+    \item Seleccionar “Editar plantilla”.
+    \item Editar nombre o texto de la plantilla.
+    \item Guardar.
+    \item Confirmar.
+\end{enumerate} \\
+\textbf{Precondiciones} &
+\begin{itemize}
+    \item El usuario debe tener permisos de administrador.
+    \item Debe existir al menos una plantilla.
+    \item La plantilla no debe estar asignada a alguna notificación.
+\end{itemize} \\
+\textbf{Postcondiciones} & La plantilla queda actualizada. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\subsection{RF-NOT-07 - Eliminar plantillas de mensaje}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{12pt}
+\rowcolors{2}{gray!10}{white}
+\begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
+\toprule
+\textbf{Requerimiento} & Eliminar una plantilla \\
+\midrule
+\textbf{Descripción} & Permite eliminar una plantilla existente. \\
+\textbf{Prioridad} & Media \\
+\textbf{Rol que ejecuta} & Administrador \\
+\textbf{Entrada} & Identificador de la plantilla a eliminar \\
+\textbf{Salida} & Plantilla eliminada \\
+\textbf{Procedimiento} &
+\begin{enumerate}
+    \item Acceder al módulo de Notificación.
+    \item Seleccionar una plantilla.
+    \item Presionar “Eliminar plantilla”.
+    \item Confirmar.
+\end{enumerate} \\
+\textbf{Precondiciones} &
+\begin{itemize}
+    \item El usuario debe tener permisos de administrador.
+    \item Debe existir al menos una plantilla.
+\end{itemize} \\
+\textbf{Postcondiciones} & La plantilla queda eliminada. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RF-NOT-08 - Probar canal de envío}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{12pt}
+\rowcolors{2}{gray!10}{white}
+\begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
+\toprule
+\textbf{Requerimiento} & Probar canal de envío \\
+\midrule
+\textbf{Descripción} & Permite enviar una prueba a un contacto para validar el canal seleccionado. \\
+\textbf{Prioridad} & Media \\
+\textbf{Rol que ejecuta} & Administrador \\
+\textbf{Entrada} & Selección de canal y contacto de prueba \\
+\textbf{Salida} & Confirmación de envío exitoso o error \\
+\textbf{Procedimiento} &
+\begin{enumerate}
+    \item Acceder al módulo de Notificación.
+    \item Seleccionar canal y contacto.
+    \item Redactar texto de prueba.
+    \item Enviar prueba.
+    \item Verificar respuesta.
+\end{enumerate} \\
+\textbf{Precondiciones} &
+\begin{itemize}
+    \item El canal debe estar habilitado.
+    \item Debe existir al menos un contacto.
+\end{itemize} \\
+\textbf{Postcondiciones} & Se valida el correcto funcionamiento del canal. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RF-NOT-09 - Reenviar notificación fallida}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{12pt}
+\rowcolors{2}{gray!10}{white}
+\begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
+\toprule
+\textbf{Requerimiento} & Reenviar una notificación fallida \\
+\midrule
+\textbf{Descripción} & Permite reenviar mensajes que no fueron entregados por error técnico. \\
+\textbf{Prioridad} & Alta \\
+\textbf{Rol que ejecuta} & Administrador \\
+\textbf{Entrada} & Notificación con estado de error en el envío \\
+\textbf{Salida} & Nuevo intento de envío \\
+\textbf{Procedimiento} &
+\begin{enumerate}
+    \item Acceder al módulo de Notificación.
+    \item Acceder al historial.
+    \item Filtrar mensajes fallidos.
+    \item Seleccionar “Reintentar envío”.
+    \item Confirmar.
+\end{enumerate} \\
+\textbf{Precondiciones} & Debe existir una notificación con errores de envío. \\
+\textbf{Postcondiciones} & Se registra el nuevo intento y su resultado. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RNF-NOT-01 - Integridad en la entrega de mensajes}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{12pt}
+\rowcolors{2}{gray!10}{white}
+\begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
+\toprule
+\textbf{Requerimiento} & Verificar la integridad en la entrega de mensajes \\
+\midrule
+\textbf{Descripción} & El sistema debe garantizar que cada mensaje programado sea entregado o marcado como fallido con una razón detallada. \\
+\textbf{Prioridad} & Alta \\
+\textbf{Aplica a} & RF-NOT-01 (Crear y programar notificación), RF-NOT-09 (Reenviar notificación fallida) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RNF-NOT-02 - Tolerancia a fallos en servicios de mensajería}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{12pt}
+\rowcolors{2}{gray!10}{white}
+\begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
+\toprule
+\textbf{Requerimiento} & Tolerancia a fallos en servicios de mensajería \\
+\midrule
+\textbf{Descripción} & El sistema debe poder reintentar el envío automáticamente o registrar el error sin afectar el resto de los envíos. \\
+\textbf{Prioridad} & Alta \\
+\textbf{Aplica a} & RF-NOT-01 (Crear y programar notificación), RF-NOT-09 (Reenviar notificación fallida) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RNF-NOT-03 - Compatibilidad multicanal}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{12pt}
+\rowcolors{2}{gray!10}{white}
+\begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
+\toprule
+\textbf{Requerimiento} & Compatibilidad multicanal \\
+\midrule
+\textbf{Descripción} & El sistema debe ser compatible con múltiples canales de notificación como Email, WhatsApp, Meta y Push. \\
+\textbf{Prioridad} & Alta \\
+\textbf{Aplica a} & RF-NOT-01 (Crear y programar notificación), RF-NOT-08 (Probar canal de envío) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\newpage
+
+\section{Módulo de Automatización}
+Este módulo permite la automatización de procesos y acciones basadas en eventos específicos, facilitando la gestión de campañas y notificaciones.
+
+\subsection{RF-AUT-01 - Crear regla de automatización}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{12pt}
+\rowcolors{2}{gray!10}{white}
+\begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
+\toprule
+\textbf{Requerimiento} & Crear regla de automatización \\
+\midrule
+\textbf{Descripción} & Permite definir una regla para ejecutar una acción cuando ocurre un evento. \\
+\textbf{Prioridad} & Alta \\
+\textbf{Rol que ejecuta} & Administrador \\
+\textbf{Entrada} & Evento, acción, destinatario \\
+\textbf{Salida} & Regla de automatización activa en el sistema \\
+\textbf{Procedimiento} &
+\begin{enumerate}
+    \item Acceder al módulo de Automatización.
+    \item Seleccionar “Crear una nueva regla”.
+    \item Configurar evento, acción y destinatario.
+    \item Guardar y activar.
+\end{enumerate} \\
+\textbf{Precondiciones} & Debe existir al menos un evento correctamente definido en el sistema. \\
+\textbf{Postcondiciones} & La regla se activa y queda registrada para ejecución automática. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RF-AUT-02 - Desactivar regla de automatización}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{12pt}
+\rowcolors{2}{gray!10}{white}
+\begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
+\toprule
+\textbf{Requerimiento} & Desactivar una regla de automatización \\
+\midrule
+\textbf{Descripción} & Permite desactivar temporalmente una regla activa sin eliminarla. \\
+\textbf{Prioridad} & Media \\
+\textbf{Rol que ejecuta} & Administrador \\
+\textbf{Entrada} & Seleccionar regla activa \\
+\textbf{Salida} & Regla marcada como inactiva \\
+\textbf{Procedimiento} &
+\begin{enumerate}
+    \item Acceder al módulo de Automatización.
+    \item Acceder al listado de reglas.
+    \item Seleccionar la regla.
+    \item Seleccionar “Desactivar”.
+    \item Confirmar.
+\end{enumerate} \\
+\textbf{Precondiciones} & Debe existir al menos una regla activa. \\
+\textbf{Postcondiciones} & La regla queda en estado inactivo y no se ejecuta. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RF-AUT-03 - Cancelar acción automatizada programada}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{12pt}
+\rowcolors{2}{gray!10}{white}
+\begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
+\toprule
+\textbf{Requerimiento} & Cancelar una acción automatizada que esté programada \\
+\midrule
+\textbf{Descripción} & Permite cancelar una acción programada antes de que se ejecute. \\
+\textbf{Prioridad} & Alta \\
+\textbf{Rol que ejecuta} & Administrador \\
+\textbf{Entrada} & Identificador de la acción programada \\
+\textbf{Salida} & Acción cancelada y no ejecutada \\
+\textbf{Procedimiento} &
+\begin{enumerate}
+    \item Acceder al módulo de Automatización.
+    \item Acceder al historial de acciones programadas.
+    \item Seleccionar acción.
+    \item Seleccionar “Cancelar”.
+    \item Confirmar.
+\end{enumerate} \\
+\textbf{Precondiciones} &
+\begin{itemize}
+    \item Debe existir al menos una acción programada.
+    \item La acción aún no debe haberse ejecutado.
+\end{itemize} \\
+\textbf{Postcondiciones} & La acción es registrada como cancelada. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\subsection{RF-AUT-04 - Automatizar mensaje por creación de cuenta}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{12pt}
+\rowcolors{2}{gray!10}{white}
+\begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
+\toprule
+\textbf{Requerimiento} & Automatizar un mensaje por creación de cuenta nueva \\
+\midrule
+\textbf{Descripción} & Envía automáticamente un mensaje de bienvenida al crear una nueva cuenta. \\
+\textbf{Prioridad} & Alta \\
+\textbf{Rol que ejecuta} & Administrador \\
+\textbf{Entrada} & Evento de creación de una cuenta \\
+\textbf{Salida} & Mensaje de bienvenida enviado \\
+\textbf{Procedimiento} &
+\begin{enumerate}
+    \item Acceder al módulo de Automatización.
+    \item Configurar evento “Nueva Cuenta”.
+    \item Asociar mensaje de bienvenida.
+    \item Activar la regla.
+\end{enumerate} \\
+\textbf{Precondiciones} & Debe existir el evento de “creación de cuenta” registrado. \\
+\textbf{Postcondiciones} & Se envía automáticamente el mensaje al nuevo usuario. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RF-AUT-05 - Automatizar aviso de expiración de servicio}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{12pt}
+\rowcolors{2}{gray!10}{white}
+\begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
+\toprule
+\textbf{Requerimiento} & Automatizar el envío de aviso de expiración de servicio \\
+\midrule
+\textbf{Descripción} & Envía de forma automática un recordatorio de expiración de servicio a los usuarios afectados. \\
+\textbf{Prioridad} & Alta \\
+\textbf{Rol que ejecuta} & Administrador \\
+\textbf{Entrada} & Evento de vencimiento de servicio \\
+\textbf{Salida} & Mensaje de recordatorio enviado \\
+\textbf{Procedimiento} &
+\begin{enumerate}
+    \item Acceder al módulo de Automatización.
+    \item Configurar evento “expiración de servicio”.
+    \item Definir un umbral de aviso.
+    \item Asociar mensaje y canal.
+    \item Activar la regla.
+\end{enumerate} \\
+\textbf{Precondiciones} & Deben existir servicios con fecha de vencimiento registrada. \\
+\textbf{Postcondiciones} & Se envía recordatorio de expiración automáticamente. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RF-AUT-06 - Configurar evento de difusión de información}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{12pt}
+\rowcolors{2}{gray!10}{white}
+\begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
+\toprule
+\textbf{Requerimiento} & Configurar evento de difusión de información \\
+\midrule
+\textbf{Descripción} & Permite definir eventos que disparan el envío automatizado de mensajes informativos o anuncios a segmentos específicos de usuarios. \\
+\textbf{Prioridad} & Alta \\
+\textbf{Rol que ejecuta} & Administrador \\
+\textbf{Entrada} & Evento registrado, mensaje asociado, segmento de destinatarios, canal y programación. \\
+\textbf{Salida} & Evento automatizado configurado para la difusión del mensaje al ocurrir el evento. \\
+\textbf{Procedimiento} &
+\begin{enumerate}
+    \item Acceder al módulo de Automatización.
+    \item Seleccionar tipo de evento (“anuncio” o “información general”).
+    \item Asociar mensaje dinámico.
+    \item Definir segmento y canal de envío.
+    \item Programar la ejecución.
+    \item Activar la automatización.
+\end{enumerate} \\
+\textbf{Precondiciones} & El segmento de usuarios debe estar creado y el evento debe estar registrado en el sistema. \\
+\textbf{Postcondiciones} & El mensaje se enviará automáticamente cuando ocurra el evento configurado. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RF-AUT-07 - Visualizar historial de automatizaciones ejecutadas}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{12pt}
+\rowcolors{2}{gray!10}{white}
+\begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
+\toprule
+\textbf{Requerimiento} & Visualizar historial de automatizaciones ejecutadas \\
+\midrule
+\textbf{Descripción} & Permite consultar el historial de ejecuciones de reglas automatizadas, incluyendo resultados y estadísticas de desempeño. \\
+\textbf{Prioridad} & Alta \\
+\textbf{Rol que ejecuta} & Administrador \\
+\textbf{Entrada} & Acceso al módulo de historial de automatizaciones; filtros opcionales (fecha, estado, regla, destinatario). \\
+\textbf{Salida} & Lista detallada de ejecuciones automáticas con posibilidad de visualizar, filtrar y exportar resultados. \\
+\textbf{Procedimiento} &
+\begin{enumerate}
+    \item Acceder al módulo de Automatización.
+    \item Seleccionar “Historial de automatizaciones”.
+    \item Aplicar filtros si se desea.
+    \item Visualizar resultados.
+    \item Exportar datos si es necesario.
+\end{enumerate} \\
+\textbf{Precondiciones} & Deben existir reglas activas y eventos ocurridos registrados en el sistema. \\
+\textbf{Postcondiciones} & El administrador accede a información histórica útil para análisis o auditorías. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RF-AUT-08 - Eliminar regla de automatización}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{12pt}
+\rowcolors{2}{gray!10}{white}
+\begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
+\toprule
+\textbf{Requerimiento} & Eliminar una regla de automatización \\
+\midrule
+\textbf{Descripción} & Permite eliminar una regla que ya no forme parte del negocio. \\
+\textbf{Prioridad} & Media \\
+\textbf{Rol que ejecuta} & Administrador \\
+\textbf{Entrada} & Identificador de la regla \\
+\textbf{Salida} & Regla de automatización eliminada \\
+\textbf{Procedimiento} &
+\begin{enumerate}
+    \item Acceder al módulo de Automatización.
+    \item Acceder al listado de reglas.
+    \item Seleccionar una regla.
+    \item Seleccionar “Eliminar”.
+    \item Confirmar.
+\end{enumerate} \\
+\textbf{Precondiciones} &
+\begin{itemize}
+    \item Debe existir al menos una regla.
+    \item La regla debe estar desactivada.
+\end{itemize} \\
+\textbf{Postcondiciones} & La regla queda eliminada. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RNF-AUT-01 - Tiempo de respuesta}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{12pt}
+\rowcolors{2}{gray!10}{white}
+\begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
+\toprule
+\textbf{Requerimiento} & Tiempo de respuesta de ejecución de acciones \\
+\midrule
+\textbf{Descripción} & El sistema debe ejecutar acciones automatizadas en un máximo de 2 segundos luego de detectado el evento. \\
+\textbf{Prioridad} & Alta \\
+\textbf{Aplica a} & Todos los eventos de automatización \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RNF-AUT-02 - Tolerancia a fallos}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{12pt}
+\rowcolors{2}{gray!10}{white}
+\begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
+\toprule
+\textbf{Requerimiento} & Tolerancia a fallos en eventos de automatización \\
+\midrule
+\textbf{Descripción} & Si un evento falla debido a un error externo, el sistema debe registrar el error y permitir reintentos manuales o automáticos. \\
+\textbf{Prioridad} & Alta \\
+\textbf{Aplica a} & RF-AUT-01 (Crear regla de automatización), RF-AUT-03 (Cancelar acción automatizada programada) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RNF-AUT-03 - Disponibilidad de reglas}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{12pt}
+\rowcolors{2}{gray!10}{white}
+\begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
+\toprule
+\textbf{Requerimiento} & Disponibilidad de reglas de automatización \\
+\midrule
+\textbf{Descripción} & El sistema debe mantener todas las reglas configuradas disponibles incluso después de reinicios o actualizaciones. \\
+\textbf{Prioridad} & Alta \\
+\textbf{Aplica a} & RF-AUT-01 (Crear regla de automatización), RF-AUT-02 (Desactivar regla de automatización) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\newpage
+
+\section{Módulo de análisis y reportes}
+Este módulo permite generar reportes y análisis de las campañas, segmentos y notificaciones enviadas, facilitando la toma de decisiones.
+
+\subsection{RF-REP-01 - Generar reporte de segmentación}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{12pt}
+\rowcolors{2}{gray!10}{white}
+\begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
+\toprule
+\textbf{Requerimiento} & Generar reportes de segmentación \\
+\midrule
+\textbf{Descripción} & Permite generar reportes detallados de los segmentos de usuarios y sus métricas. \\
+\textbf{Prioridad} & Alta \\
+\textbf{Rol que ejecuta} & Administrador, Analista de datos \\
+\textbf{Entrada} & Selección de criterios de segmentación \\
+\textbf{Salida} & Reporte generado con visualizaciones y estadísticas \\
+\textbf{Procedimiento} &
+\begin{enumerate}
+    \item Acceder al módulo de Reportes.
+    \item Seleccionar criterios y métricas.
+    \item Generar reporte.
+\end{enumerate} \\
+\textbf{Precondiciones} &
+\begin{itemize}
+    \item Los datos deben estar estructurados.
+    \item Los datos deben estar actualizados.
+\end{itemize} \\
+\textbf{Postcondiciones} & Reporte disponible para su visualización y exportación. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RF-REP-02 - Evaluar efectividad de campañas}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{12pt}
+\rowcolors{2}{gray!10}{white}
+\begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
+\toprule
+\textbf{Requerimiento} & Evaluar efectividad de campañas \\
+\midrule
+\textbf{Descripción} & Permite medir el impacto y desempeño de las campañas enviadas a segmentos específicos, utilizando métricas relevantes. \\
+\textbf{Prioridad} & Alta \\
+\textbf{Rol que ejecuta} & Administrador, Analista de datos \\
+\textbf{Entrada} & Selección de campaña o segmento objetivo, criterios de medición (aperturas, clics, conversiones) \\
+\textbf{Salida} & Reporte de efectividad de la campaña, con métricas detalladas y comparativas \\
+\textbf{Procedimiento} &
+\begin{enumerate}
+    \item Acceder al módulo de reportes.
+    \item Seleccionar campaña o segmento a evaluar.
+    \item Visualizar métricas de desempeño.
+    \item Analizar resultados.
+    \item Exportar reporte si es necesario.
+\end{enumerate} \\
+\textbf{Precondiciones} &
+\begin{itemize}
+    \item Debe existir al menos una campaña enviada.
+    \item Debe haber datos recolectados sobre su desempeño.
+\end{itemize} \\
+\textbf{Postcondiciones} & El usuario puede utilizar el reporte para ajustar estrategias futuras o realizar presentaciones. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RF-REP-03 - Configurar reportes recurrentes}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{12pt}
+\rowcolors{2}{gray!10}{white}
+\begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
+\toprule
+\textbf{Requerimiento} & Configurar reportes recurrentes \\
+\midrule
+\textbf{Descripción} & Permite automatizar la generación y entrega periódica de reportes. \\
+\textbf{Prioridad} & Media \\
+\textbf{Rol que ejecuta} & Administrador, Analista de datos \\
+\textbf{Entrada} & Reporte configurado, frecuencia de ejecución \\
+\textbf{Salida} & Reportes generados y enviados automáticamente \\
+\textbf{Procedimiento} &
+\begin{enumerate}
+    \item Acceder al módulo de Reportes.
+    \item Seleccionar reporte.
+    \item Definir frecuencia de actualización.
+    \item Confirmar programación.
+\end{enumerate} \\
+\textbf{Precondiciones} & Debe existir al menos un reporte generado. \\
+\textbf{Postcondiciones} & El sistema programa la generación y entrega de reportes. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RF-REP-04 - Exportar reporte personalizado}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{12pt}
+\rowcolors{2}{gray!10}{white}
+\begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
+\toprule
+\textbf{Requerimiento} & Exportar un reporte generado \\
+\midrule
+\textbf{Descripción} & Permite exportar los reportes generados en distintos formatos como PDF, Excel o txt. \\
+\textbf{Prioridad} & Alta \\
+\textbf{Rol que ejecuta} & Administrador, Analista de datos \\
+\textbf{Entrada} & Reporte visualizado \\
+\textbf{Salida} & Archivo exportado \\
+\textbf{Procedimiento} &
+\begin{enumerate}
+    \item Acceder al módulo de Reportes.
+    \item Visualizar reporte.
+    \item Seleccionar “Exportar”.
+    \item Elegir formato y descargar.
+\end{enumerate} \\
+\textbf{Precondiciones} & Debe existir al menos un reporte generado correctamente. \\
+\textbf{Postcondiciones} & El reporte queda disponible fuera del sistema para su análisis o distribución. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RF-REP-05 - Visualizar historial de reportes generados}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{12pt}
+\rowcolors{2}{gray!10}{white}
+\begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
+\toprule
+\textbf{Requerimiento} & Visualizar historial de los reportes generados \\
+\midrule
+\textbf{Descripción} & Permite acceder y consultar reportes generados anteriormente. \\
+\textbf{Prioridad} & Alta \\
+\textbf{Rol que ejecuta} & Administrador, Analista de datos \\
+\textbf{Entrada} & Acceso a la pestaña de historial de reportes \\
+\textbf{Salida} & Listado de reportes previos disponibles para visualización o exportación \\
+\textbf{Procedimiento} &
+\begin{enumerate}
+    \item Acceder al módulo de Reportes.
+    \item Ingresar a la pestaña de historial de reportes.
+    \item Buscar o filtrar reportes.
+    \item Seleccionar un reporte.
+    \item Visualizar.
+\end{enumerate} \\
+\textbf{Precondiciones} & Deben existir reportes previamente generados. \\
+\textbf{Postcondiciones} & El usuario puede consultar o descargar reportes anteriores. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RF-REP-06 - Filtrar y comparar datos en reportes}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{12pt}
+\rowcolors{2}{gray!10}{white}
+\begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
+\toprule
+\textbf{Requerimiento} & Filtrar y comparar datos entre reportes \\
+\midrule
+\textbf{Descripción} & Permite aplicar filtros dinámicos sobre los reportes para comparar métricas específicas entre segmentos o campañas. \\
+\textbf{Prioridad} & Alta \\
+\textbf{Rol que ejecuta} & Analista de datos \\
+\textbf{Entrada} & Criterios de filtro y comparación definidos por el usuario \\
+\textbf{Salida} & Visualización comparativa de datos filtrados \\
+\textbf{Procedimiento} &
+\begin{enumerate}
+    \item Acceder al módulo de Reportes.
+    \item Seleccionar reporte.
+    \item Aplicar filtros por segmento, fecha o métrica.
+    \item Visualizar resultados comparativos.
+\end{enumerate} \\
+\textbf{Precondiciones} & Debe existir al menos dos reportes generados. \\
+\textbf{Postcondiciones} & Visualización mejorada para análisis detallado. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RF-REP-07 - Gestionar reportes con inconsistencias}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{12pt}
+\rowcolors{2}{gray!10}{white}
+\begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
+\toprule
+\textbf{Requerimiento} & Generar reportes con inconsistencias \\
+\midrule
+\textbf{Descripción} & Permite identificar reportes afectados por inconsistencias y solicitar su regeneración o corrección. \\
+\textbf{Prioridad} & Media \\
+\textbf{Rol que ejecuta} & Administrador \\
+\textbf{Entrada} & Detección de errores de carga de datos o inconsistencias \\
+\textbf{Salida} & Alerta al usuario y acción de corrección disponible \\
+\textbf{Procedimiento} &
+\begin{enumerate}
+    \item Acceder al módulo de Reportes.
+    \item Detectar reporte con error.
+    \item Notificar al usuario.
+    \item Permitir reintento de generación o actualización de datos.
+\end{enumerate} \\
+\textbf{Precondiciones} & Debe existir al menos un reporte afectado. \\
+\textbf{Postcondiciones} & El reporte se corrige o se genera nuevamente con datos válidos. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RNF-REP-01 - Formato de exportación estándar}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{12pt}
+\rowcolors{2}{gray!10}{white}
+\begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
+\toprule
+\textbf{Requerimiento} & Formato de exportación estándar \\
+\midrule
+\textbf{Descripción} & El sistema debe permitir exportar los reportes al menos en formatos PDF, Excel (.xlsx) y texto (.csv o .txt). \\
+\textbf{Prioridad} & Alta \\
+\textbf{Aplica a} & RF-REP-04 (Exportar reporte generado) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RNF-REP-02 - Persistencia de reportes históricos}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{12pt}
+\rowcolors{2}{gray!10}{white}
+\begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
+\toprule
+\textbf{Requerimiento} & Persistencia de reportes históricos \\
+\midrule
+\textbf{Descripción} & El sistema debe almacenar los reportes generados por un período mínimo de 12 meses para su consulta histórica. \\
+\textbf{Prioridad} & Alta \\
+\textbf{Aplica a} & RF-REP-05 (Visualizar historial de reportes generados) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\newpage
+
+\section{Módulo de Seguridad y Roles}
+Este módulo permite gestionar la seguridad del sistema, incluyendo la creación de roles, asignación de permisos y auditoría de acciones.
+
+\subsection{RF-SEC-01 - Crear rol de sistema}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{12pt}
+\rowcolors{2}{gray!10}{white}
+\begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
+\toprule
+\textbf{Requerimiento} & Crear rol de sistema \\
+\midrule
+\textbf{Descripción} & Permite definir un nuevo rol asignando permisos específicos. \\
+\textbf{Prioridad} & Alta \\
+\textbf{Rol que ejecuta} & Administrador, Administrador de seguridad \\
+\textbf{Entrada} & Nombre del rol y permisos a asociar \\
+\textbf{Salida} & Nuevo rol registrado en el sistema \\
+\textbf{Procedimiento} &
+\begin{enumerate}
+    \item Acceder al módulo de Gestión de Permisos y Seguridad.
+    \item Seleccionar “Crear Rol”.
+    \item Asignar nombre y definir permisos.
+    \item Guardar.
+\end{enumerate} \\
+\textbf{Precondiciones} & El usuario debe tener permiso de administrador. \\
+\textbf{Postcondiciones} & El rol queda disponible para asignar a usuarios. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RF-SEC-02 - Editar rol de sistema}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{12pt}
+\rowcolors{2}{gray!10}{white}
+\begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
+\toprule
+\textbf{Requerimiento} & Editar rol de sistema \\
+\midrule
+\textbf{Descripción} & Permite modificar nombre y permisos de un rol existente. \\
+\textbf{Prioridad} & Alta \\
+\textbf{Rol que ejecuta} & Administrador, Administrador de seguridad \\
+\textbf{Entrada} & Selección de rol existente y nuevos parámetros \\
+\textbf{Salida} & Rol actualizado \\
+\textbf{Procedimiento} &
+\begin{enumerate}
+    \item Acceder al módulo de Gestión de Permisos y Seguridad.
+    \item Seleccionar un Rol.
+    \item Modificar permisos o nombre.
+    \item Guardar.
+\end{enumerate} \\
+\textbf{Precondiciones} & Debe existir al menos un rol existente. \\
+\textbf{Postcondiciones} & El rol refleja los cambios realizados. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RF-SEC-03 - Eliminar rol de sistema}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{12pt}
+\rowcolors{2}{gray!10}{white}
+\begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
+\toprule
+\textbf{Requerimiento} & Eliminar rol de sistema \\
+\midrule
+\textbf{Descripción} & Permite eliminar un rol que ya no sea necesario. \\
+\textbf{Prioridad} & Media \\
+\textbf{Rol que ejecuta} & Administrador, Administrador de seguridad \\
+\textbf{Entrada} & Identificador del rol a eliminar \\
+\textbf{Salida} & Rol eliminado \\
+\textbf{Procedimiento} &
+\begin{enumerate}
+    \item Acceder al módulo de Gestión de Permisos y Seguridad.
+    \item Seleccionar rol.
+    \item Seleccionar “Eliminar”.
+    \item Confirmar.
+\end{enumerate} \\
+\textbf{Precondiciones} & El rol no debe estar asignado a ningún usuario. \\
+\textbf{Postcondiciones} & El rol desaparece del sistema. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RF-SEC-04 - Asignar rol a usuario}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{12pt}
+\rowcolors{2}{gray!10}{white}
+\begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
+\toprule
+\textbf{Requerimiento} & Asignar rol a usuario \\
+\midrule
+\textbf{Descripción} & Permite asignar uno o varios roles previamente creados a un usuario registrado. \\
+\textbf{Prioridad} & Alta \\
+\textbf{Rol que ejecuta} & Administrador, Administrador de seguridad \\
+\textbf{Entrada} & Identificación del usuario, rol o roles a asignar \\
+\textbf{Salida} & Usuario actualizado con nuevos permisos \\
+\textbf{Procedimiento} &
+\begin{enumerate}
+    \item Acceder al módulo de Gestión de Permisos y Seguridad.
+    \item Seleccionar usuario.
+    \item Asignar uno o más roles.
+    \item Confirmar cambios.
+\end{enumerate} \\
+\textbf{Precondiciones} & Debe existir al menos un rol y un usuario registrado. \\
+\textbf{Postcondiciones} & El usuario puede acceder según los roles asignados. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RF-SEC-05 - Modificar permisos de usuario por solicitud}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{12pt}
+\rowcolors{2}{gray!10}{white}
+\begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
+\toprule
+\textbf{Requerimiento} & Modificar permisos de usuario por solicitud \\
+\midrule
+\textbf{Descripción} & Permite ajustar los permisos de un usuario tras una solicitud formal de modificación. \\
+\textbf{Prioridad} & Alta \\
+\textbf{Rol que ejecuta} & Administrador de seguridad \\
+\textbf{Entrada} & Solicitud de modificación recibida, identificador de usuario y permisos a asignar o eliminar. \\
+\textbf{Salida} & Permisos de usuario actualizados \\
+\textbf{Procedimiento} &
+\begin{enumerate}
+    \item Se recibe solicitud de modificación de permisos a un usuario.
+    \item Acceder al módulo de Gestión de Permisos y Seguridad.
+    \item Seleccionar usuario por identificador.
+    \item Ajustar roles o accesos.
+    \item Guardar cambios.
+\end{enumerate} \\
+\textbf{Precondiciones} & Debe existir al menos un usuario registrado. \\
+\textbf{Postcondiciones} & El usuario accede conforme a los nuevos permisos definidos. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RF-SEC-06 - Eliminar rol asignado a usuario}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{12pt}
+\rowcolors{2}{gray!10}{white}
+\begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
+\toprule
+\textbf{Requerimiento} & Eliminar rol asignado a usuario \\
+\midrule
+\textbf{Descripción} & Permite quitar uno o más roles de un usuario cuando cambian sus funciones o responsabilidades. \\
+\textbf{Prioridad} & Alta \\
+\textbf{Rol que ejecuta} & Administrador de seguridad \\
+\textbf{Entrada} & Identificador de usuario, rol o roles a eliminar \\
+\textbf{Salida} & Usuario sin los roles especificados \\
+\textbf{Procedimiento} &
+\begin{enumerate}
+    \item Acceder al módulo de Gestión de Permisos y Seguridad.
+    \item Seleccionar usuario por identificador.
+    \item Seleccionar rol o roles a eliminar.
+    \item Guardar.
+    \item Confirmar.
+\end{enumerate} \\
+\textbf{Precondiciones} & Usuario debe tener al menos un rol activo. \\
+\textbf{Postcondiciones} & Permisos asociados al rol eliminado dejan de estar disponibles para el usuario. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RF-SEC-07 - Detectar accesos no autorizados}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{12pt}
+\rowcolors{2}{gray!10}{white}
+\begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
+\toprule
+\textbf{Requerimiento} & Detectar accesos no autorizados \\
+\midrule
+\textbf{Descripción} & El sistema debe detectar e impedir accesos no autorizados a módulos restringidos. \\
+\textbf{Prioridad} & Alta \\
+\textbf{Rol que ejecuta} & Sistema \\
+\textbf{Entrada} & Intento de acceso a un módulo sin permisos \\
+\textbf{Salida} & Registro de intento fallido y alerta generada \\
+\textbf{Procedimiento} &
+\begin{enumerate}
+    \item Verificar permisos de acceso.
+    \item Bloquear acceso no autorizado.
+    \item Registrar evento.
+\end{enumerate} \\
+\textbf{Precondiciones} & Usuario intenta acceder a módulo restringido. \\
+\textbf{Postcondiciones} & El intento queda registrado para auditoría. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RF-SEC-08 - Consultar permisos asignados a un usuario}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{12pt}
+\rowcolors{2}{gray!10}{white}
+\begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
+\toprule
+\textbf{Requerimiento} & Consultar permisos asignados a un usuario \\
+\midrule
+\textbf{Descripción} & Permite al administrador visualizar los roles y permisos vigentes que tiene un usuario registrado en el sistema. \\
+\textbf{Prioridad} & Alta \\
+\textbf{Rol que ejecuta} & Administrador de seguridad \\
+\textbf{Entrada} & Selección del usuario cuya información de permisos se desea consultar \\
+\textbf{Salida} & Listado detallado de roles y permisos actuales asignados al usuario \\
+\textbf{Procedimiento} &
+\begin{enumerate}
+    \item Acceder al módulo de gestión de usuarios.
+    \item Buscar o seleccionar un usuario.
+    \item Visualizar los roles y permisos asignados.
+    \item (Opcional) Exportar o imprimir el listado.
+\end{enumerate} \\
+\textbf{Precondiciones} & El usuario debe estar registrado en el sistema y tener al menos un rol asignado. \\
+\textbf{Postcondiciones} & El administrador obtiene información actualizada de los permisos para acciones de auditoría o modificación. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RF-SEC-09 - Automatizar eliminación de roles por inactividad}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{12pt}
+\rowcolors{2}{gray!10}{white}
+\begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
+\toprule
+\textbf{Requerimiento} & Automatizar eliminación de roles por inactividad \\
+\midrule
+\textbf{Descripción} & Permite eliminar automáticamente los roles de usuarios que llevan más de X días sin ingresar al sistema. \\
+\textbf{Prioridad} & Alta \\
+\textbf{Rol que ejecuta} & Sistema, Administrador de Seguridad \\
+\textbf{Entrada} & Registro de última fecha de acceso del usuario, cantidad de días a controlar \\
+\textbf{Salida} & Usuarios inactivos pierden sus roles y accesos \\
+\textbf{Procedimiento} &
+\begin{enumerate}
+    \item Acceder al módulo de Gestión de Permisos y Seguridad.
+    \item Ingresar los días a controlar.
+    \item Obtener listado de usuarios con más de X días de inactividad.
+    \item Eliminar roles asignados.
+    \item Actualizar registros.
+\end{enumerate} \\
+\textbf{Precondiciones} & Debe existir al menos un usuario registrado. \\
+\textbf{Postcondiciones} & Los usuarios inactivos pierden el acceso al sistema automáticamente. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RF-SEC-10 - Auditar accesos}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{12pt}
+\rowcolors{2}{gray!10}{white}
+\begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
+\toprule
+\textbf{Requerimiento} & Auditar accesos \\
+\midrule
+\textbf{Descripción} & Permite registrar y consultar todos los intentos exitosos o fallidos de acceso al sistema. \\
+\textbf{Prioridad} & Alta \\
+\textbf{Rol que ejecuta} & Administrador de seguridad \\
+\textbf{Entrada} & Registro de eventos de login exitosos y fallidos \\
+\textbf{Salida} & Historial de accesos detallado \\
+\textbf{Procedimiento} &
+\begin{enumerate}
+    \item Registrar cada intento de login.
+    \item Registrar estado del acceso (exitoso o fallido).
+    \item Permitir búsqueda y filtrado.
+\end{enumerate} \\
+\textbf{Precondiciones} & Sistema de auditoría habilitado. \\
+\textbf{Postcondiciones} & Los accesos quedan disponibles para análisis de seguridad. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RF-SEC-11 - Auditar cambios de permisos}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{12pt}
+\rowcolors{2}{gray!10}{white}
+\begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
+\toprule
+\textbf{Requerimiento} & Auditar cambios de permisos \\
+\midrule
+\textbf{Descripción} & Permite registrar y consultar todas las modificaciones realizadas sobre los permisos y roles de los usuarios. \\
+\textbf{Prioridad} & Alta \\
+\textbf{Rol que ejecuta} & Administrador de seguridad \\
+\textbf{Entrada} & Acciones sobre asignación, modificación o eliminación de roles \\
+\textbf{Salida} & Historial de cambios de permisos \\
+\textbf{Procedimiento} &
+\begin{enumerate}
+    \item Registrar toda acción de cambio de permisos.
+    \item Guardar responsable, fecha y detalle.
+    \item Permitir consultas históricas.
+\end{enumerate} \\
+\textbf{Precondiciones} & Sistema de auditoría habilitado. \\
+\textbf{Postcondiciones} & Registro histórico de cambios disponible para auditorías o investigaciones. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RF-SEC-12 - Clonar roles de usuarios}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{12pt}
+\rowcolors{2}{gray!10}{white}
+\begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
+\toprule
+\textbf{Requerimiento} & Clonar roles de usuarios \\
+\midrule
+\textbf{Descripción} & Permite copiar los roles asignados de un usuario a otro para agilizar configuraciones similares. \\
+\textbf{Prioridad} & Media \\
+\textbf{Rol que ejecuta} & Administrador de seguridad \\
+\textbf{Entrada} & Usuario de origen (del que se clonan roles) y usuario de destino (al que se asignan los roles) \\
+\textbf{Salida} & Usuario de destino actualizado con los mismos roles que el usuario de origen \\
+\textbf{Procedimiento} &
+\begin{enumerate}
+    \item Acceder a gestión de permisos.
+    \item Seleccionar usuario de origen.
+    \item Seleccionar usuario de destino.
+    \item Confirmar clonación.
+\end{enumerate} \\
+\textbf{Precondiciones} & Ambos usuarios deben estar registrados en el sistema. \\
+\textbf{Postcondiciones} & El usuario destino hereda todos los roles asignados al usuario de origen. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RNF-SEC-01 - Disponibilidad de auditoría de seguridad}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{12pt}
+\rowcolors{2}{gray!10}{white}
+\begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
+\toprule
+\textbf{Requerimiento} & Disponibilidad de auditoría de seguridad \\
+\midrule
+\textbf{Descripción} & El sistema debe mantener un registro de accesos y cambios de permisos disponible para consulta por un mínimo de 12 meses. \\
+\textbf{Prioridad} & Alta \\
+\textbf{Aplica a} &
+\begin{itemize}
+    \item RF-SEC-10 (Auditar accesos)
+    \item RF-SEC-11 (Auditar cambios de permisos)
+\end{itemize} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RNF-SEC-02 - Integridad de asignación de roles}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{12pt}
+\rowcolors{2}{gray!10}{white}
+\begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
+\toprule
+\textbf{Requerimiento} & Integridad de asignación de roles \\
+\midrule
+\textbf{Descripción} & Cada asignación, modificación o eliminación de roles debe ser atómica y garantizar la consistencia del sistema en caso de error. \\
+\textbf{Prioridad} & Alta \\
+\textbf{Aplica a} &
+\begin{itemize}
+    \item RF-SEC-01 (Crear rol de sistema)
+    \item RF-SEC-02 (Editar rol de sistema)
+    \item RF-SEC-03 (Eliminar rol de sistema)
+    \item RF-SEC-04 (Asignar rol a usuario)
+    \item RF-SEC-06 (Eliminar rol asignado a usuario)
+\end{itemize} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RNF-SEC-03 - Tiempo de respuesta en asignación y modificación de permisos}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{12pt}
+\rowcolors{2}{gray!10}{white}
+\begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
+\toprule
+\textbf{Requerimiento} & Tiempo de respuesta en operaciones de permisos \\
+\midrule
+\textbf{Descripción} & Las operaciones de asignación o modificación de permisos deben ejecutarse en menos de 2 segundos. \\
+\textbf{Prioridad} & Media \\
+\textbf{Aplica a} &
+\begin{itemize}
+    \item RF-SEC-04 (Asignar rol a usuario)
+    \item RF-SEC-05 (Modificar permisos de usuario por solicitud)
+    \item RF-SEC-06 (Eliminar rol asignado a usuario)
+\end{itemize} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RNF-SEC-04 - Notificación de accesos no autorizados}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{12pt}
+\rowcolors{2}{gray!10}{white}
+\begin{tabular}{>{\raggedright\arraybackslash}m{4cm} >{\raggedright\arraybackslash}m{10cm}}
+\toprule
+\textbf{Requerimiento} & Notificación de accesos no autorizados \\
+\midrule
+\textbf{Descripción} & Cada intento fallido de acceso debe ser registrado y, opcionalmente, generar una alerta inmediata al administrador si supera un umbral de intentos fallidos. \\
+\textbf{Prioridad} & Alta \\
+\textbf{Aplica a} &
+\begin{itemize}
+    \item RF-SEC-07 (Detectar accesos no autorizados)
+\end{itemize} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}
