@@ -1,0 +1,117 @@
+\documentclass[12pt,a4paper]{article}
+
+% --------------------------------------------------
+%            PACKAGES YOU'LL ACTUALLY USE
+% --------------------------------------------------
+\usepackage[utf8]{inputenc}   % allow ñ, á, ü…
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}          % better Latin Modern fonts
+\usepackage{geometry}         % sane margins
+\geometry{margin=2.5cm}
+\usepackage{graphicx}         % \includegraphics
+\usepackage{caption}          % nicer figure/table captions
+\usepackage{booktabs}         % professional-looking tables
+\usepackage{hyperref}         % clickable TOC / refs
+\usepackage[table,xcdraw]{xcolor}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{multirow}
+\usepackage{colortbl} % colored tables
+\usepackage{setspace}    % Para interlineado
+\usepackage{titling}     % Para personalizar título
+\hypersetup{colorlinks=true, allcolors=blue}
+\setcounter{secnumdepth}{3}   % number sections down to subsubsection
+\setcounter{tocdepth}{3}      % show same depth in TOC
+
+% --------------------------------------------------
+%                 TITLE-PAGE DATA
+% --------------------------------------------------
+\begin{document}
+\begin{titlepage}
+  \begin{center}
+    \vfill
+
+    % Logo (ajusta el ancho según sea necesario)
+    \includegraphics[width=0.6\textwidth]{images/logo-ucu.png}\\[3cm]
+
+    \textsc{\LARGE Universidad Católica del Uruguay}\\[0.2cm]
+   % \textsc{\Large Facultad de Ciencias y Tecnología}\\[2cm]
+    \vspace{0,7cm}
+    {\Huge \bfseries Sistema de Segmentación de Usuarios}\\[0.5cm]
+    {\Large Documento XXX}\\[6cm]
+    
+    \textbf{Autores:} 
+    Juan Lupi\\ 
+    Juan Perez \\ 
+    Rodrigo Jauregui\\
+    Sofía Pareja \\ 
+    Tomás Silva\\ 
+    
+    \vspace{0,3cm}
+    \textbf{Tutor:} Sebastián Feirres\\
+    \vspace{0,3cm}
+    \textbf{Carrera:} Ingeniería en Informática\\[2cm]
+
+    \vfill
+
+    Montevideo, \today
+  \end{center}
+\end{titlepage}--------------------------------
+%              AUTOMATIC TABLE OF CONTENTS
+% --------------------------------------------------
+\tableofcontents
+\newpage      % start first real page on a fresh sheet
+% --------------------------------------------------
+%                    SECTIONS
+% --------------------------------------------------
+\section{ First-level Section }
+Text…
+
+\subsection{ Second-level Section }
+More text…
+
+\subsubsection{ Third-level Section }
+Even more text…  % add \paragraph{…} if you ever need level 4.
+
+% --------------------------------------------------
+%                    A TABLE
+% --------------------------------------------------
+
+\begin{table}[htbp]
+   \centering
+   \renewcommand{\arraystretch}{1.6}
+   \setlength{\tabcolsep}{10pt}
+   \rowcolors{2}{gray!10}{white} % Filas alternadas
+   \begin{tabular}{>{\raggedright\arraybackslash}c
+                >{\centering\arraybackslash}c
+                >{\centering\arraybackslash}c
+                >{\centering\arraybackslash}c}
+    \toprule
+    %\rowcolor{gray!30}
+    \textbf {Column 1} & \textbf {Column 2} & \textbf {Column 3} & \textbf{Column 4} \\
+    \midrule
+   Foo      & 123      & x & Something \\
+    Bar      & 456      & y  & Something \\
+    Baz      & 789      & z & Something \\
+    \bottomrule
+  \end{tabular}
+  \caption{ Probabilidad de Ocurrencia }
+  \label{tab:probabilidad}
+\end{table}
+
+% --------------------------------------------------
+%                    AN IMAGE
+% --------------------------------------------------
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.6\textwidth]{images/logo-ucu.png}
+  \caption{ Legend / caption explaining the image }
+  \label{fig:example}
+\end{figure}
+
+% --------------------------------------------------
+%                  ANOTHER SECTION
+% --------------------------------------------------
+\section{ Next Big Topic }
+% … and so on …
+
+\end{document}

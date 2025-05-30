@@ -1,0 +1,847 @@
+\documentclass[12pt,a4paper]{article}
+
+% --------------------------------------------------
+%            PACKAGES YOU'LL ACTUALLY USE
+% --------------------------------------------------
+\usepackage[utf8]{inputenc}   % allow ñ, á, ü…
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}          % better Latin Modern fonts
+\usepackage{geometry}         % sane margins
+\geometry{margin=2.5cm}
+\usepackage{graphicx}         % \includegraphics
+\usepackage{caption}          % nicer figure/table captions
+\usepackage{booktabs}         % professional-looking tables
+\usepackage{hyperref}         % clickable TOC / refs
+\usepackage[table,xcdraw]{xcolor}
+\usepackage{multirow}
+\usepackage{colortbl} % colored tables
+\usepackage{setspace}    % Para interlineado
+\usepackage{titling}     % Para personalizar título
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{ragged2e}     % Para alineación con \raggedright
+\usepackage[dvipsnames]{xcolor}
+\hypersetup{colorlinks=true, allcolors=blue}
+\setcounter{secnumdepth}{3}   % number sections down to subsubsection
+\setcounter{tocdepth}{3}      % show same depth in TOC
+\usepackage{longtable}
+\usepackage{fancyhdr}
+
+\pagestyle{fancy}
+\fancyhead{ } % sin encabezado
+\fancyfoot[L]{Sistema de Segmentación de Usuarios, 2025}
+\fancyfoot[C]{}
+\fancyfoot[R]{Página \thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+\setlength{\parindent}{0pt}
+
+
+% --------------------------------------------------
+%                 TITLE-PAGE DATA
+% --------------------------------------------------
+\begin{document}
+\begin{titlepage}
+  \begin{center}
+    \vfill
+
+    % Logo (ajusta el ancho según sea necesario)
+    \includegraphics[width=0.6\textwidth]{images/logo-ucu.png}\\[3cm]
+
+    \textsc{\LARGE Universidad Católica del Uruguay}\\[0.2cm]
+   % \textsc{\Large Facultad de Ciencias y Tecnología}\\[2cm]
+    \vspace{0,7cm}
+    {\Huge \bfseries Sistema de Segmentación de Usuarios}\\[0.5cm]
+    {\Large Visión}\\[6cm]
+    
+    \textbf{Autores:} 
+    Juan Lupi\\ 
+    Juan Perez \\ 
+    Rodrigo Jauregui\\
+    Sofía Pareja \\ 
+    Tomás Silva\\ 
+    
+    \vspace{0,3cm}
+    \textbf{Tutor:} Sebastián Feirres\\
+    \vspace{0,3cm}
+    \textbf{Carrera:} Ingeniería en Informática\\[2cm]
+
+    \vfill
+
+    Montevideo, \today
+  \end{center}
+\end{titlepage}--------------------------------
+%              AUTOMATIC TABLE OF CONTENTS
+% --------------------------------------------------
+\tableofcontents
+\newpage      % start first real page on a fresh sheet
+% --------------------------------------------------
+%                    SECTIONS
+% --------------------------------------------------
+
+\section{Historial de revisiones}
+    \begin{table}[htbp]
+       \centering
+       \renewcommand{\arraystretch}{1.6}
+       \setlength{\tabcolsep}{10pt}
+       \rowcolors{2}{gray!10}{white} % Filas alternadas
+       \begin{tabular}{>{\raggedright\arraybackslash}c
+                    >{\centering\arraybackslash}c
+                    >{\centering\arraybackslash}c
+                    >{\centering\arraybackslash}c}
+        \toprule
+        %\rowcolor{gray!30}
+        \textbf {Versión} & \textbf {Descripción} & \textbf {Fecha} & \textbf{Autor} \\
+        \midrule
+        1.0 & Desarrollo inicial del documento & 15/04/2025 & Juan Lupi \\
+        1.0 & Posicionamiento del Proyecto & 15/04/2025 & Tomás Silva \\
+        1.1 & Correcciones & 03/05/2025 & Juan Lupi \\
+        1.1 & Cambios en tipografía y carátula & 17/05/2025 & Juan Lupi \\
+        1.1 & Continuación del documento & 27/05/2025 & Juan Lupi \\
+        \bottomrule
+      \end{tabular}
+      \caption{ Historial de revisiones }
+      \label{tab:historial}
+    \end{table}
+
+
+\section{ Introducción }
+  El propósito de este documento es reunir, analizar y definir las necesidades de alto nivel del usuario y las funcionalidades del Sistema de Segmentación de Usuarios. Se enfoca en las capacidades requeridas por los usuarios objetivo y en por qué existen esas necesidades. Los detalles de cómo el sistema satisfará esas necesidades se describen en el documento de casos de uso y en las especificaciones de requerimientos suplementarios.
+
+  \subsection{ Definiciones, Acrónimos y Abreviaciones }
+    Esta sección tiene como objetivo clarificar los términos técnicos y de negocio que se utilizarán a lo largo del documento. Incluir estas definiciones permite establecer un lenguaje común entre todas las partes involucradas en el proyecto, facilitando la comprensión y evitando ambigüedades durante el análisis, diseño, desarrollo e implementación del sistema.
+
+    \subsubsection{ \textit{Definiciones técnicas} }
+
+      \begin{itemize}
+        \item \textbf{RF - Requerimiento Funcional / Requisito Funcional:}  
+        Describe una funcionalidad específica que el sistema debe cumplir para satisfacer una necesidad del usuario o del negocio.
+        
+        \item \textbf{RNF - Requerimiento No Funcional / Requisito No Funcional:}  
+        Define criterios de calidad o restricciones del sistema, como rendimiento, seguridad, usabilidad o disponibilidad.
+        
+        \item \textbf{CU - Caso de Uso:}  
+        Representa una interacción típica entre un usuario y el sistema para lograr un objetivo particular.
+        
+        \item \textbf{BUC - Business User Case / Caso de Uso de Negocio:}  
+        Describe procesos o actividades que reflejan necesidades o acciones del negocio, independientemente de las soluciones tecnológicas.
+        
+        \item \textbf{PUC - Product User Case / Caso de Uso de Producto:}  
+        Define cómo un producto o sistema debe comportarse para apoyar un BUC o una necesidad específica de usuario.
+        
+        \item \textbf{BE - Business Event / Evento de Negocio:}  
+        Es un hecho o situación que ocurre en el entorno del negocio y que dispara una acción o proceso dentro del sistema.
+      \end{itemize}
+
+    \subsubsection{ \textit{Definiciones de negocio} }
+
+      \begin{itemize}
+        \item \textbf{SSU - Sistema de Segmentación de Usuarios}  
+                
+        \item \textbf{CRM - Customer Relationship Management / Gestión de Relaciones con el Cliente: }  
+        Conjunto de estrategias, prácticas y tecnologías utilizadas para gestionar y analizar las interacciones con los clientes a lo largo de su ciclo de vida, con el objetivo de mejorar las relaciones comerciales y optimizar la fidelización y el crecimiento de ventas.
+        
+        \item \textbf{Segmento: }  
+        Es un conjunto definido de entidades, en este contexto: usuarios, que comparten una o varias características comunes, las cuales se definen por criterios establecidos.
+        
+      \end{itemize}
+
+  \subsection{ Referencias }
+    Esta sección enumera los documentos y materiales utilizados como base para la elaboración del presente proyecto. Las referencias aquí citadas contienen información relevante sobre el contexto, los requerimientos, la planificación, el diseño y las decisiones técnicas adoptadas. Constituyen fuentes de consulta clave para el desarrollo y seguimiento del sistema.
+
+    \begin{itemize}
+      \item {Documento de Anteproyecto SSU - La Banca}  
+      
+      \item {Carta Presentación Proyecto}
+      
+      \item {Documento Justificación de Herramientas SSU}   
+    
+      \item {Especificación de Casos de Uso}
+    
+      \item {Especificación de Requerimientos Funcionales y No Funcionales}
+    
+      \item {Lista de Riesgos}
+      
+      \item {Plan de Proyecto}
+      
+      \item {Plan de Pruebas}
+      
+      \item {Notas de Arquitectura y Diseño}
+    
+    \end{itemize}
+
+
+\section{Posicionamiento del Proyecto}
+  Esta sección presenta una visión general del proyecto, explicando el contexto en el que surge, su relevancia estratégica para el cliente y el valor que busca aportar a través del desarrollo del producto.
+  \\[0.5em]
+  El Sistema de Segmentación de Usuarios (SSU) surge para optimizar y coordinar eficientemente diversos canales de comunicación. Este sistema permite segmentar usuarios mediante un coordinador que captura eventos de comunicación, adquiere los segmentos correspondientes, y envía comunicaciones a través de los canales adecuados. Facilitará la automatización del envío de notificaciones, correos electrónicos personalizados y otros servicios implementados por el cliente.
+    
+  \subsection{ Oportunidad de negocios }
+    En esta subsección se describe la oportunidad comercial que el cliente busca aprovechar mediante el proyecto. Se analiza cómo este desarrollo contribuirá a mejorar procesos, reducir costos o generar nuevas oportunidades de valor.
+    \\[0.5em]
+    Actualmente, el cliente cuenta con un departamento de inteligencia de negocios para segmentar las cuentas de sus usuarios y opera múltiples canales de comunicación de manera manual. Automatizar el envío de comunicaciones a segmentos específicos de usuarios agilizará el proceso y reducirá costos laborales. La oportunidad de negocio radica en desarrollar un sistema que permita segmentar usuarios según criterios definidos por el cliente y enviar notificaciones a través de varios canales de comunicación seleccionados.
+
+
+
+  \subsection{ Declaración del problema }
+    Aquí se expone de manera concisa el problema principal que el proyecto pretende abordar. Se contextualiza la necesidad sin detallar aún las soluciones técnicas.
+    \\[0.5em]
+    Actualmente, el cliente gestiona de forma manual el envío de comunicaciones y campañas publicitarias a sus usuarios, utilizando procesos poco eficientes y no automatizados. Esta metodología implica la ejecución manual de tareas repetitivas como la segmentación de usuarios y el envío de mensajes, lo que genera demoras, dependencia de recursos humanos y una limitada capacidad de respuesta ante eventos del negocio. Esto se representa en la siguiente tabla:
+ 
+    \begin{table}[htbp]
+      \centering
+      \renewcommand{\arraystretch}{1.6}
+      \setlength{\tabcolsep}{10pt}
+      \rowcolors{2}{gray!10}{white} % Filas alternadas
+      \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}m{3cm} >                                     {\raggedright\arraybackslash}X}
+      
+        \toprule
+        \textbf{El problema} & La segmentación manual de usuarios para el envío de mensajes y campañas personalizadas provoca ineficiencias y limita la capacidad de respuesta del negocio.\\
+        \midrule
+        \textbf{Afecta a} & \begin{itemize}[leftmargin=*, topsep=0pt, itemsep=0pt]
+                                \item Gerente de Marketing (principal interesado).
+                                \item Gerente de TI.
+                                \item Analista de BI.
+                                \item Arquitecto de Sistemas.
+                            \end{itemize} \\
+        \midrule
+        \textbf{Cuyo impacto es} & Actualmente realizan la tarea a mano, formulando consultas   personalizadas para cada evento del negocio. \\
+        \midrule
+        \textbf{Una solución exitosa sería} & Automatizar la posibilidad de segmentar           usuarios en forma estática (notificaciones programadas, de carácter general) y        dinámica (específica dirigida a cierto grupo de clientes). Así como también el        apoyo a la formulación de contenidos. \\
+        \bottomrule
+      \end{tabularx}
+      \caption{Declaración del Problema}
+      \label{tab:problema}
+    \end{table}
+
+    \newpage
+   
+  \subsection{ Declaración de posicionamiento del Producto }
+    Esta parte ofrece un resumen general del producto a desarrollar, resaltando sus objetivos clave y su propuesta de valor, sin entrar todavía en aspectos técnicos o funcionales específicos.
+    \\[0.5em]
+    El sistema a desarrollar es una solución personalizada para \textit{La Banca Juegos Oficiales}, orientada a automatizar y optimizar la comunicación entre la empresa y sus usuarios. Se trata de un sistema de segmentación de usuarios que funciona como un CRM enfocado en campañas de comunicación.
+    \\[0.5em]
+    Este producto permite coordinar distintos canales de comunicación, segmentar a los usuarios según criterios estáticos o dinámicos definidos por el operador, y enviar mensajes personalizados de forma eficiente. Esto es representado en la siguiente tabla:
+ 
+    \begin{table}[htbp]
+      \centering
+      \renewcommand{\arraystretch}{1.6}
+      \setlength{\tabcolsep}{10pt}
+      \rowcolors{2}{gray!10}{white} % Filas alternadas
+      \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}m{3cm} >                                     {\raggedright\arraybackslash}X}
+        \toprule
+        \textbf{Para} & La Banca Juegos Oficiales. \\
+        \midrule
+        \textbf{Que} & Un sistema automatizado de segmentación de usuarios. \\
+        \midrule
+        \textbf{El} & Sistema de Segmentación de Usuario. \\
+        \midrule
+        \textbf{Que} & Permite segmentar usuarios de forma estática o dinámica, coordinar canales de comunicación y enviar mensajes personalizados según criterios definidos. \\
+        \midrule
+        \textbf{A diferencia de } & Los procesos manuales actualmente utilizados para segmentar usuarios y enviar comunicaciones. \\
+        \midrule
+        \textbf{Nuestro Producto } & Automatiza la segmentación de manera simple e intuitiva, permitiendo al Departamento de Marketing ejecutar campañas y notificaciones personalizadas con agilidad y eficiencia. \\
+        \bottomrule
+      \end{tabularx}
+      \caption{Posicionamiento del Producto}
+      \label{tab:posicionamiento}
+    \end{table}
+
+    \newpage
+
+
+\section{Descripción de Usuarios e Interesados}
+    Para garantizar que el sistema a desarrollar satisfaga las necesidades reales del negocio, es fundamental comprender quiénes son los usuarios y cuáles son sus principales desafíos. Esta sección analiza a los usuarios y a los interesados clave del SSU, identificando sus contextos, motivaciones y criterios de éxito. Esta información servirá de base para la definición de requerimientos en las secciones posteriores.
+    
+    \subsection{Estadísticas del Mercado o Usuarios}
+        Esta subsección presenta un resumen de los datos demográficos y del contexto del cliente que justifican las decisiones de diseño del producto. Se identifican quiénes serán los principales usuarios del sistema, su volumen esperado y los problemas actuales que enfrentan al intentar cumplir sus objetivos por medios alternativos.
+        \\[0.5em]
+        \textbf{Público objetivo del SSU:}
+        \begin{itemize}
+          \item \textbf{Usuarios directos:}
+          \begin{itemize}
+            \item Departamento de Marketing.
+          \end{itemize}
+        
+          \item \textbf{Cantidad estimada de usuarios iniciales:}
+          \begin{itemize}
+            \item Se estima que entre 2 y 6 usuarios accedan al sistema en su primera etapa.
+          \end{itemize}
+        
+          \item \textbf{Contexto del cliente:}
+          \begin{itemize}
+            \item Actualmente, el cliente destina recursos considerables en mano de obra para segmentar audiencias y enviar campañas personalizadas de forma manual, lo que implica tiempos operativos largos y altos costos indirectos.
+          \end{itemize}
+        
+          \item \textbf{Tendencias relevantes:}
+          \begin{itemize}
+            \item Mayor uso de automatización en marketing digital.
+            \item Aumento en la personalización de comunicaciones.
+          \end{itemize}
+        \end{itemize}
+
+    \subsection{Interesados}
+        Esta subsección describe a los principales interesados en el proyecto, entendidos como todas aquellas personas cuyo trabajo será impactado directa o indirectamente por el sistema. Se detallan sus roles organizacionales y en el proyecto, sus conocimientos técnicos, criterios de éxito y otros aspectos relevantes.
+        \\[0.5em]
+        A continuación, se presentan tablas descriptivas que resumen la información clave sobre los interesados del SSU.
+
+        \subsubsection{\textit{ Gerente Comercial y Marketing }}
+            \begin{table}[htbp]
+              \centering
+              \renewcommand{\arraystretch}{1.6}
+              \setlength{\tabcolsep}{10pt}
+              \rowcolors{2}{gray!10}{white} % Filas alternadas
+              \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}m{3cm} >                                     {\raggedright\arraybackslash}X}
+                \toprule
+                \textbf{Interesado(s)} & Carlos Pignataro. \\
+                \midrule
+                \textbf{Rol en la organización} & Gerente Comercial y Marketing. \\
+                \midrule
+                \textbf{Rol en el proyecto} & Proveer requerimientos de negocio. Busca mejorar la efectividad y eficiencia de las campañas de marketing. \\
+                \midrule
+                \textbf{Perfil técnico} & Experto en negocio. \\
+                \midrule
+                \textbf{Criterio de éxito} & Incremento en el alcance y personalización de campañas. Mayor autonomía del equipo de marketing. \\
+                \midrule
+                \textbf{Comentarios} &  \\
+                \bottomrule
+              \end{tabularx}
+              \caption{Interesado 1}
+              \label{tab:interesado1}
+            \end{table}
+
+        \newpage
+
+        \subsubsection{\textit{ Arquitecto de software }}
+            \begin{table}[htbp]
+              \centering
+              \renewcommand{\arraystretch}{1.6}
+              \setlength{\tabcolsep}{10pt}
+              \rowcolors{2}{gray!10}{white} % Filas alternadas
+              \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}m{3cm} >                                     {\raggedright\arraybackslash}X}
+                \toprule
+                \textbf{Interesado(s)} & Gabriel Pérez. \\
+                \midrule
+                \textbf{Rol en la organización} & Arquitecto de software. \\
+                \midrule
+                \textbf{Rol en el proyecto} & Definir la arquitectura técnica y supervisar la implementación de los componentes del sistema. \\
+                \midrule
+                \textbf{Perfil técnico} & Técnico avanzado. \\
+                \midrule
+                \textbf{Criterio de éxito} & Que el sistema sea escalable, seguro y bien integrado con los sistemas existentes. \\
+                \midrule
+                \textbf{Comentarios} & Participa en decisiones técnicas clave. \\
+                \bottomrule
+              \end{tabularx}
+              \caption{Interesado 2}
+              \label{tab:interesado2}
+            \end{table}
+
+        \newpage
+
+        \subsubsection{\textit{ Gerente de TI }}
+            \begin{table}[htbp]
+              \centering
+              \renewcommand{\arraystretch}{1.6}
+              \setlength{\tabcolsep}{10pt}
+              \rowcolors{2}{gray!10}{white} % Filas alternadas
+              \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}m{3cm} >                                     {\raggedright\arraybackslash}X}
+                \toprule
+                \textbf{Interesado(s)} & Pablo Piriz. \\
+                \midrule
+                \textbf{Rol en la organización} & Gerente de TI. \\
+                \midrule
+                \textbf{Rol en el proyecto} & Responsable del área de tecnología. Asegurar la viabilidad técnica y alineación con políticas de seguridad y operación. \\
+                \midrule
+                \textbf{Perfil técnico} & Técnico avanzado. \\
+                \midrule
+                \textbf{Criterio de éxito} & Que el sistema se mantenga operativo, seguro y con bajo costo de mantenimiento. \\
+                \midrule
+                \textbf{Comentarios} &  \\
+                \bottomrule
+              \end{tabularx}
+              \caption{Interesado 3}
+              \label{tab:interesado3}
+            \end{table}
+
+        \newpage
+
+        \subsubsection{\textit{ Business Intelligence }}
+            \begin{table}[htbp]
+              \centering
+              \renewcommand{\arraystretch}{1.6}
+              \setlength{\tabcolsep}{10pt}
+              \rowcolors{2}{gray!10}{white} % Filas alternadas
+              \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}m{3cm} >                                     {\raggedright\arraybackslash}X}
+                \toprule
+                \textbf{Interesado(s)} & Encargados de área de Business Intelligence. \\
+                \midrule
+                \textbf{Rol en la organización} & Personal de Business Intelligence. \\
+                \midrule
+                \textbf{Rol en el proyecto} & Utiliza los datos del sistema para generar insights y medir la efectividad de las campañas. \\
+                \midrule
+                \textbf{Perfil técnico} & Usuario técnico. \\
+                \midrule
+                \textbf{Criterio de éxito} & Acceso ágil a información segmentada y visualizaciones útiles para análisis y reportes. \\
+                \midrule
+                \textbf{Comentarios} &  \\
+                \bottomrule
+              \end{tabularx}
+              \caption{Interesado 4}
+              \label{tab:interesado4}
+            \end{table}
+
+        \newpage
+
+        \subsubsection{\textit{ Red de Ventas y Atención al Cliente }}
+            \begin{table}[htbp]
+              \centering
+              \renewcommand{\arraystretch}{1.6}
+              \setlength{\tabcolsep}{10pt}
+              \rowcolors{2}{gray!10}{white} % Filas alternadas
+              \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}m{3cm} >                                     {\raggedright\arraybackslash}X}
+                \toprule
+                \textbf{Interesado(s)} & Encargados de áreas. \\
+                \midrule
+                \textbf{Rol en la organización} & Personal de Red de Ventas y Atención al Cliente. \\
+                \midrule
+                \textbf{Rol en el proyecto} & Utilizan los resultados de la segmentación para orientar su atención al cliente y realizar acciones específicas. \\
+                \midrule
+                \textbf{Perfil técnico} & Usuario común. \\
+                \midrule
+                \textbf{Criterio de éxito} & Recibir alertas o campañas alineadas con los perfiles de clientes que atienden. \\
+                \midrule
+                \textbf{Comentarios} & Pueden generar feedback sobre segmentaciones poco útiles o confusas.\\
+                \bottomrule
+              \end{tabularx}
+              \caption{Interesado 5}
+              \label{tab:interesado5}
+            \end{table}
+
+   \newpage
+            
+    \subsection{Usuarios}
+        Esta sección describe a los usuarios finales del sistema, entendidos como las personas que  van a interactuar directamente con la plataforma en su uso cotidiano. El objetivo es comprender sus responsabilidades, capacidades técnicas y expectativas, con el fin de diseñar una solución alineada con sus necesidades reales.
+        \\[0.5em]
+        A continuación, se presentan tablas descriptivas que resumen la información clave sobre los usuarios del SSU.
+
+
+        \subsubsection{\textit{ Supervisor / Administrador }}
+            \begin{table}[htbp]
+              \centering
+              \renewcommand{\arraystretch}{1.6}
+              \setlength{\tabcolsep}{10pt}
+              \rowcolors{2}{gray!10}{white} % Filas alternadas
+              \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}m{3cm} >                                     {\raggedright\arraybackslash}X}
+                \toprule
+                \textbf{Descripción} & Usuario estratégico que lidera la planificación de campañas, define los objetivos comerciales y supervisa los resultados de las acciones de marketing. Utiliza el sistema para validar segmentaciones, aprobar campañas y consultar reportes clave de desempeño. \\
+                \midrule
+                \textbf{Representado por} & Gerente de Marketing y Comercial. \\
+                \midrule
+                \textbf{Rol en la organización} & Responsable de la estrategia de comunicación, fidelización y crecimiento de la base de clientes mediante campañas personalizadas y multicanal. \\
+                \midrule
+                \textbf{Rol en el sistema} & Usuario supervisor y decisor. Revisa la configuración de campañas, valida criterios de segmentación, accede a dashboards ejecutivos y toma decisiones basadas en reportes. \\
+                \midrule
+                \textbf{Perfil técnico} & Experto en negocio. Familiarizado con herramientas de marketing digital, con enfoque en resultados, pero sin perfil técnico avanzado. \\
+                \midrule
+                \textbf{Criterio de éxito} & Poder ejecutar campañas altamente personalizadas con mayor eficiencia. \\
+                \midrule
+                \textbf{Comentarios} & Este usuario requiere una experiencia de uso orientada a decisiones: reportes claros, métricas clave, navegación sencilla y acceso rápido a resultados.\\
+                \bottomrule
+              \end{tabularx}
+              \caption{Usuario 1}
+              \label{tab:Usuario1}
+            \end{table}
+
+        \newpage
+
+        \subsubsection{\textit{ Personal de Marketing }}
+            \begin{table}[htbp]
+              \centering
+              \renewcommand{\arraystretch}{1.6}
+              \setlength{\tabcolsep}{10pt}
+              \rowcolors{2}{gray!10}{white} % Filas alternadas
+              \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}m{3cm} >                                     {\raggedright\arraybackslash}X}
+                \toprule
+                \textbf{Descripción} & Usuario operativo encargado de configurar campañas, crear contenidos, seleccionar segmentos y programar envíos a través de los canales disponibles. Interactúa directamente con el sistema en su uso diario. \\
+                \midrule
+                \textbf{Representado por} & Empleado del área de Marketing. \\
+                \midrule
+                \textbf{Rol en la organización} & Ejecutores de las campañas de comunicación. Aplican los lineamientos estratégicos definidos por el Gerente de Marketing para llegar a los distintos públicos objetivo. \\
+                \midrule
+                \textbf{Rol en el sistema} & Usuarios principales. Configuran segmentos, eligen canales, programan mensajes, cargan contenido y consultan resultados básicos de sus campañas. \\
+                \midrule
+                \textbf{Perfil técnico} & Usuario común. Con conocimiento funcional en herramientas de marketing y comunicación digital, pero sin formación técnica especializada. \\
+                \midrule
+                \textbf{Criterio de éxito} & Contar con un sistema fácil de usar, que les permita configurar campañas rápidamente, reutilizar plantillas o segmentos, y hacer seguimiento básico de resultados sin depender de otros equipos. \\
+                \midrule
+                \textbf{Comentarios} & Requieren una interfaz amigable, intuitiva y guiada paso a paso. Idealmente con validaciones automáticas, sugerencias de mejora y funciones que agilicen tareas repetitivas.\\
+                \bottomrule
+              \end{tabularx}
+              \caption{Usuario 2}
+              \label{tab:Usuario2}
+            \end{table}
+
+    \newpage
+
+\section{Identificación de necesidades clave}
+    Esta sección presenta los principales problemas que enfrentan los usuarios e interesados del sistema, según sus propias percepciones. Identificar estas necesidades permite orientar el desarrollo hacia funcionalidades que realmente aporten valor. Para cada necesidad se detallan sus causas, la forma actual en que se aborda (si existe), y las soluciones esperadas por los interesados. Además, se asigna un nivel de prioridad según la importancia atribuida por los actores clave del proyecto. 
+    \\[0.5em]
+    A continuación, se presentan tablas descriptivas que presentan y clasifican las principales necesidades que el SSU resolverá.
+
+    
+    
+    \begin{table}[htbp]
+        \raggedright
+        \renewcommand{\arraystretch}{1.6}
+        \setlength{\tabcolsep}{10pt}
+        \rowcolors{2}{gray!10}{white} % Filas alternadas
+      \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}m{3cm} >                                     {\raggedright\arraybackslash}X}
+      \toprule
+      \rowcolor{gray!40}
+        \textbf{Necesidad 1} & Automatizar la segmentación de usuarios y la ejecución de campañas. \newline \newline
+        La segmentación de usuarios actualmente se realiza manualmente mediante consultas personalizadas por parte del equipo de Marketing y Comercial, lo que genera demoras y dependencia entre áreas. Esto afecta la agilidad con la que el equipo de marketing puede ejecutar campañas.\\
+        \midrule
+        \textbf{Prioridad} & Alta. \\
+        \midrule
+        \textbf{Concierne a} & Departamento de Marketing, Gerente Comercial. \\
+        \midrule
+        \textbf{Solución actual} & Segmentación realizada manualmente. \\
+        \midrule
+        \textbf{Soluciones propuestas} & Implementar segmentación dinámica y estática desde una interfaz amigable, accesible para los usuarios de marketing. Permitir el guardado y reutilización de segmentos, y la aplicación de filtros de forma visual. \\
+        \bottomrule
+      \end{tabularx}
+      \caption{Necesidad 1}
+      \label{tab:necesidad1}
+    \end{table}
+
+    \newpage
+    
+    \begin{table}[htbp]
+        \raggedright
+        \renewcommand{\arraystretch}{1.6}
+        \setlength{\tabcolsep}{10pt}
+        \rowcolors{2}{gray!10}{white} % Filas alternadas
+      \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}m{3cm} >                                     {\raggedright\arraybackslash}X}
+      \toprule
+      \rowcolor{gray!40}
+        \textbf{Necesidad 2} &  Coordinar los diferentes canales de comunicación desde una sola plataforma. \newline \newline
+        Actualmente, cada canal (correo, notificaciones) se gestiona de forma separada, utilizando distintas herramientas. Esto provoca duplicación de esfuerzos, inconsistencias en los mensajes, y mayores tiempos de ejecución.\\
+        \midrule
+        \textbf{Prioridad} & Alta. \\
+        \midrule
+        \textbf{Concierne a} & Departamento de Marketing, TI, Atención al Cliente.. \\
+        \midrule
+        \textbf{Solución actual} & Uso de plataformas independientes para cada canal. La coordinación se realiza manualmente. \\
+        \midrule
+        \textbf{Soluciones propuestas} & Centralizar la gestión de campañas en una única plataforma con acceso a todos los canales disponibles. Integrar los canales existentes al SSU. \\
+        \bottomrule
+      \end{tabularx}
+      \caption{Necesidad 2}
+      \label{tab:necesidad2}
+    \end{table}
+
+    \newpage
+    
+    \begin{table}[htbp]
+        \raggedright
+        \renewcommand{\arraystretch}{1.6}
+        \setlength{\tabcolsep}{10pt}
+        \rowcolors{2}{gray!10}{white} % Filas alternadas
+      \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}m{3cm} >                                     {\raggedright\arraybackslash}X}
+      \toprule
+      \rowcolor{gray!40}
+        \textbf{Necesidad 3} &  Obtener reportes de efectividad de campañas en tiempo real. \newline \newline
+        El análisis posterior de campañas se realiza con retraso. Esto impide tomar decisiones correctivas a tiempo o comparar resultados entre campañas de forma sencilla.\\
+        \midrule
+        \textbf{Prioridad} & Media-Alta. \\
+        \midrule
+        \textbf{Concierne a} & Departamento de Marketing, Gerente Comercial. \\
+        \midrule
+        \textbf{Solución actual} & Reportes generados a pedido por el equipo de BI. En algunos casos, los datos no están disponibles en tiempo real. \\
+        \midrule
+        \textbf{Soluciones propuestas} & Incorporar dashboards dentro del sistema con indicadores clave (aperturas, clics, conversiones), programar reportes automáticos y permitir exportación de datos por parte de los usuarios. \\
+        \bottomrule
+      \end{tabularx}
+      \caption{Necesidad 3}
+      \label{tab:necesidad3}
+    \end{table}
+
+\section{Resumen del Producto}
+    Esta sección proporciona una visión general de alto nivel del sistema a desarrollar. Su propósito es describir el producto dentro del entorno organizacional del cliente, identificar sus principales funciones, interfaces, beneficios esperados, y detallar los aspectos que podrían condicionar o influir en su desarrollo e implementación.
+
+    \subsection{Contexto del Producto}
+        El Sistema de Segmentación de Usuarios (SSU) se integrará como una solución interna para el área de Marketing y Comunicación de La Banca Juegos Oficiales. Su objetivo principal es optimizar la forma en que se segmentan, gestionan y contactan a los usuarios, mediante la automatización de procesos que actualmente se realizan de manera manual y desarticulada.
+        \\[0.5em]
+        El SSU interactuará con sistemas ya existentes en la organización, como las bases de datos de usuarios, sistemas de envío de correos electrónicos y mensajería. Por lo tanto, es un sistema que, si bien autónomo en su operación, requiere una integración armónica con componentes existentes, asegurando fluidez de datos y continuidad operativa.
+
+\newpage
+
+    \subsection{Resumen de Capacidades}
+        A continuación, se describen los principales beneficios esperados del SSU y las funcionalidades clave que los hacen posibles. Estas capacidades están diseñadas para dar respuesta directa a las necesidades identificadas por los usuarios e interesados del proyecto.
+        \\[0.5em]
+        Lo anterior mencionado se representa en la siguiente tabla:
+
+        
+    
+        \begin{table}[htbp]
+            \raggedright
+            \renewcommand{\arraystretch}{1.6}
+            \setlength{\tabcolsep}{10pt}
+            \rowcolors{2}{gray!10}{white} % Filas alternadas
+            \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >                                                                 {\raggedright\arraybackslash}X}
+            \toprule
+                \textbf{Beneficio para el cliente} &  \textbf{Característica que produce el beneficio}\\
+            \midrule
+                Aumentar la eficiencia del equipo de marketing. & Segmentación automática de usuarios con filtros dinámicos y reutilizables. \\
+            \midrule
+                Disminuir dependencia del área técnica. & Interfaz visual intuitiva para configurar campañas y segmentos sin conocimientos técnicos. \\
+            \midrule
+                Mejorar la personalización de las campañas. & Configuración de campañas dirigidas por criterios demográficos, comportamiento y eventos. \\
+            \midrule
+               Disminuir el tiempo entre análisis y acción. & Dashboards y reportes en tiempo real sobre el desempeño de campañas y segmentos. \\
+            \midrule
+               Coordinar múltiples canales de comunicación desde un mismo lugar. & Integración de canales (correo, notificaciones push) con programación y automatización desde la plataforma. \\
+            \midrule
+               Disminuir errores y tareas repetitivas. & Plantillas de campañas, programación de envíos, validaciones automáticas. \\
+            \midrule
+               Facilitar la toma de decisiones basada en datos. & Historial de campañas, reportes automatizados y exportación de métricas clave. \\
+            \bottomrule
+          \end{tabularx}
+          \caption{Resumen de Capacidades}
+          \label{tab:resumencapacidades}
+        \end{table}
+
+    \subsection{Asunciones y Dependencias}
+        Esta subsección enumera las principales suposiciones que se están tomando para el desarrollo e implementación del producto. Si alguna de ellas cambia, podría requerir una modificación en el alcance o diseño del sistema.
+        \begin{itemize}
+            \item Se espera contar con acceso a las bases de datos actuales de usuarios y eventos del           negocio.
+            \item Se presupone que los canales de comunicación (correo, notificaciones) pueden ser              integrados técnicamente.
+            \item Se requiere la disponibilidad de infraestructura (servidores o nube) para el despliegue       del sistema y el almacenamiento de datos.
+            \item Se asume la participación activa del área de Marketing en la validación de                    funcionalidades.
+        \end{itemize}
+
+    \subsection{Costos y Precios}
+        Las características de costo y precio pueden tener un impacto significativo en la definición, desarrollo e implementación del sistema. En este caso, se ha priorizado el uso de tecnologías y recursos que minimicen el impacto presupuestal, asegurando a la vez robustez y escalabilidad.
+        
+        \begin{itemize}
+            \item Operación sin costos externos: El sistema se ejecutará en el entorno de Kubernetes ya implementado en la infraestructura interna del cliente. Esto significa que no se incurrirán en costos adicionales por servicios de terceros en lo que refiere al despliegue o la operación del sistema, más allá del mantenimiento habitual de los servidores internos.
+            \item Tecnologías sin costo de licencia: Todas las herramientas y tecnologías seleccionadas para el desarrollo del sistema (frameworks, lenguajes de programación, librerías, bases de datos, etc.) son de uso libre o cuentan con licencias abiertas, lo que elimina costos asociados a licencias de software.
+            \item Integración con canales de comunicación: El canal de correo electrónico, una de las vías principales de comunicación con los usuarios, será operado completamente desde la infraestructura interna del cliente, sin generar costos por servicios de envío externo.
+            \item Escalabilidad controlada: En caso de crecimiento o incorporación futura de nuevos canales (ej. WhatsApp Business API), se evaluarán costos adicionales por parte del cliente según las políticas del proveedor correspondiente.
+        \end{itemize}
+
+        En conclusión, el diseño del sistema fue concebido desde su origen bajo una lógica de eficiencia económica, evitando dependencias costosas y asegurando un control completo sobre la infraestructura operativa.
+
+    \subsection{Instalación}
+        Esta sección describe las características esperadas del proceso de instalación del SSU. La instalación adecuada es crítica para asegurar que el sistema funcione correctamente en el entorno tecnológico del cliente, y puede tener implicancias directas sobre el esfuerzo de desarrollo, pruebas y mantenimiento. Dado que el SSU se desplegará en la infraestructura interna del cliente, es fundamental que el proceso de instalación sea controlado, seguro, reproducible y acorde a las restricciones técnicas de La Banca.
+        \\[0.5em]
+        Características de instalación:
+        \begin{itemize}
+            \item Despliegue en contenedores: El sistema deberá instalarse mediante contenedores Docker, orquestados por Kubernetes en el entorno interno del cliente, como parte del ecosistema tecnológico ya existente.
+            \item Entorno preconfigurado: Se asumirá la existencia de ciertos componentes en el entorno del cliente, como PostgreSQL, Redis, RabbitMQ y servicios de autenticación. El instalador deberá validar su disponibilidad e integridad antes del despliegue.
+            \item Instalador automatizado: Se recomienda desarrollar scripts de instalación automatizados para facilitar el despliegue inicial y futuras reinstalaciones o actualizaciones.
+            \item Seguridad en la instalación: Las credenciales, claves de encriptación y configuraciones sensibles deberán manejarse mediante Secret Management (por ejemplo, Kubernetes Secrets). Se debe evitar el uso de configuraciones embebidas en el código.
+            \item Configuración modular: El sistema debe permitir la parametrización mediante archivos de configuración externos (YAML o JSON), permitiendo cambiar entornos (producción, pruebas) sin recompilar el código.
+            \item Dependencias externas: No se deberán requerir servicios externos a la infraestructura de La Banca. Todo el proceso de instalación y operación debe funcionar de manera autónoma dentro del entorno interno.
+            \item Serialización y cifrado: Se deberá asegurar que las configuraciones y datos en tránsito estén encriptados. La configuración del cifrado (TLS para comunicaciones, hashing de contraseñas, etc.) debe estar incluida como parte de la instalación.
+            \item Documentación del proceso: Será obligatorio proveer una Guía de instalación y configuración detallada, dirigida al equipo de TI, que incluya:
+                \begin{itemize}
+                    \item Requisitos previos
+                    \item Pasos de instalación
+                    \item Validación de la instalación
+                    \item Resolución de errores comunes
+                    \item Procedimientos de rollback y actualización
+                \end{itemize}
+        \end{itemize}
+        
+    \subsection{Alternativas competitivas}
+        Actualmente, debido a las restricciones impuestas por las normativas legales vigentes en materia de protección de datos personales, en particular la Ley N.º 18.331 sobre Protección de Datos Personales y Acción de Habeas Data, el cliente se encuentra impedido de utilizar herramientas de tipo CRM convencionales para la gestión de su problemática, que involucra la segmentación de usuarios y el envío de mensajes personalizados.
+        \\[0.5em]
+        Las soluciones CRM disponibles en el mercado, en su mayoría, se basan en arquitecturas de servicios alojados en la nube (SaaS), lo que implicaría el almacenamiento de datos personales de los usuarios en servidores de terceros. Esta situación contravendría los requisitos de confidencialidad y localización de datos exigidos por la normativa, que establece que los datos deben ser tratados y almacenados conforme a garantías específicas de seguridad y, en ciertos casos, dentro del territorio nacional o en jurisdicciones que aseguren niveles de protección equivalentes.
+
+        \subsubsection{\textit{Alternativa 1}}
+        Una posible solución para abordar esta limitante sería el desarrollo interno de una herramienta específica, que permita gestionar la segmentación y el envío de mensajes respetando plenamente las exigencias legales. Sin embargo, debido a las prioridades establecidas por la Directiva de la empresa y a la carga de proyectos actualmente en curso, este desarrollo ha sido asignado a una precedencia muy baja. Como consecuencia, la ejecución del proyecto podría postergarse varios meses, o incluso años, antes de ser considerada y puesta en marcha.
+
+\section{Restricciones}
+    Esta sección enumera las restricciones técnicas, normativas y de integración que condicionan el diseño, desarrollo e implementación del Sistema de Segmentación de Usuarios (SSU). Estas restricciones deben considerarse desde el inicio del proyecto, ya que impactan directamente en las decisiones tecnológicas, de arquitectura y operativas.
+    \\[0.5em]
+    Restricciones legales y normativas:
+    \begin{itemize}
+        \item Prohibición de servicios en la nube extranjera: Debido a la legislación vigente en Uruguay, La Banca no puede utilizar servicios alojados fuera del territorio nacional para gestionar datos de usuarios. Esto impide el uso de soluciones comerciales de CRM en la nube, como Salesforce o HubSpot.
+        \item Protección de datos sensibles: Todo el sistema debe garantizar la confidencialidad y seguridad de la información de los usuarios, en cumplimiento con las políticas internas de la organización y las normativas locales de protección de datos.
+        \item Autonomía del cliente sobre sus datos: La solución debe permitir la gestión interna de los datos sin depender de proveedores externos, lo cual influye directamente en la elección de tecnologías y el diseño de arquitectura.
+    \end{itemize}
+    
+    Restricciones técnicas:
+    \begin{itemize}
+        \item Infraestructura restringida a Kubernetes interno: El sistema debe ejecutarse en el clúster de Kubernetes interno del cliente, lo cual limita la adopción de servicios externos de infraestructura o almacenamiento.
+        \item Tecnologías compatibles con el stack existente: Debe utilizarse una pila tecnológica basada en Quarkus + Java 21, Angular 19 + Node.js 22, y bases de datos compatibles con PostgreSQL, como se detalla en la arquitectura del proyecto.
+        \item Integración obligatoria con servicios internos: El sistema debe integrarse con plataformas ya operativas, como servicios de correo electrónico interno, motores de autenticación del cliente, y bases de datos.
+    \end{itemize}
+    
+    Restricciones de diseño:
+    \begin{itemize}
+        \item Arquitectura basada en microservicios contenedorizados: La solución debe estar diseñada para operar mediante microservicios desplegados en contenedores Docker.
+        \item Separación de subsistemas: La arquitectura impone una separación lógica entre el subsistema de programación de campañas y el subsistema de envío, los cuales se comunican por colas de mensajes, y deben operar de forma desacoplada.
+        \item Escalabilidad horizontal obligatoria: Dada la demanda esperada y la naturaleza asincrónica del sistema, todos los componentes deben ser escalables horizontalmente.
+    \end{itemize}
+
+
+\section{Rangos de Calidad}
+    Esta sección define los parámetros de calidad no funcionales que debe cumplir el sistema SSU. Estos rangos aseguran que la solución sea confiable, eficiente, segura y utilizable, especialmente en un entorno con restricciones legales y operativas como el de La Banca.
+    \\[0.5em]
+    A continuación, se presenta una tabla estableciendo los distintos criterios.
+
+ 
+    \begin{table}[htbp]
+        \raggedright
+        \renewcommand{\arraystretch}{1.6}
+        \setlength{\tabcolsep}{10pt}
+        \rowcolors{2}{gray!10}{white} % Filas alternadas
+        \begin{tabularx}{\textwidth}{>{\centering\arraybackslash}X >                                                                 {\raggedright\arraybackslash}X}
+        \toprule
+            \textbf{Atributo} &  \textbf{Requerimiento mínimo}\\
+        \midrule
+            Rendimiento. & Tiempo de respuesta < 2 segundos en operaciones clave (crear segmentos, asignar roles, automatizar campañas). \\
+        \midrule
+            Escalabilidad. & Soporte para campañas con > 50.000 usuarios por ejecución, procesamiento distribuido en Kubernetes. \\
+        \midrule
+            Tolerancia a fallos. & Recuperación automática ante caída de servicios. \\
+        \midrule
+           Disponibilidad. & Uptime esperado superior al 99\% en condiciones normales. \\
+        \midrule
+           Usabilidad. & Curva de aprendizaje baja; interfaz pensada para usuarios no técnicos del área comercial. \\
+        \midrule
+           Auditoría y seguridad. & Registro de accesos, cambios de permisos, y notificaciones ante accesos no autorizados. \\
+        \bottomrule
+      \end{tabularx}
+      \caption{Rangos de Calidad}
+      \label{tab:rangocalidad}
+    \end{table}
+
+\newpage
+
+\section{Precedencia y Prioridad}
+    Aquí se detallan las funcionalidades principales del SSU ordenadas según su impacto en el negocio y su urgencia de implementación.
+    \\[0.5em]
+    A continuación, se presenta una tabla estableciendo los distintos requerimientos.
+
+    \begin{table}[htbp]
+        \raggedright
+        \renewcommand{\arraystretch}{1.6}
+        \setlength{\tabcolsep}{10pt}
+        \rowcolors{2}{gray!10}{white} % Filas alternadas
+        \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X
+                                    >{\centering\arraybackslash}m{1.8cm} 
+                                    >{\raggedright\arraybackslash}X}
+        \toprule
+            \textbf{Funcionalidad} &  \textbf{Prioridad} & \textbf{Justificación}\\
+        \midrule
+            Segmentación de usuarios (crear, editar, eliminar). & Alta. & Es la funcionalidad base del sistema. \\
+        \midrule
+            Automatización de notificaciones y correos. & Alta. & Permite reducir el trabajo manual y mejorar tiempos de respuesta. \\
+        \midrule
+            Gestión de roles y permisos (RBAC). & Alta. & Necesario para controlar el acceso seguro según perfiles.\\
+        \midrule
+           Análisis y reportes de campañas. & Media. & Apoya la toma de decisiones, pero puede desarrollarse iterativamente.\\
+        \midrule
+           Configuración de reglas automatizadas. & Media. & Mejora la eficiencia operativa, pero depende de la segmentación.\\
+        \midrule
+           Exportación de reportes e historial. & Media. & Facilita auditoría y análisis posterior, no crítico para el MVP. \\
+        \bottomrule
+      \end{tabularx}
+      \caption{Precedencia y Prioridad}
+      \label{tab:precedenciayprioridad}
+    \end{table}
+
+\section{Otros Requerimientos del Producto}
+    Además de los requerimientos funcionales descritos en el documento \textit{Evaluación de Requerimientos RF y RNF}, el SSU debe cumplir con ciertos aspectos técnicos y normativos que aseguren su correcta operatividad, compatibilidad e integración dentro del entorno tecnológico del cliente. Esta sección detalla los estándares, requisitos técnicos, de rendimiento, ambientales y de integración que debe cumplir el sistema.
+
+    \subsection{Estándares aplicables}
+        Para garantizar la calidad, interoperabilidad y seguridad del sistema, es necesario cumplir con estándares reconocidos en la industria. Estos estándares aseguran que la solución pueda mantenerse, escalarse y adaptarse fácilmente a futuros requerimientos.
+        \\[0.5em]
+        \textbf{Seguridad:} Buenas prácticas OWASP para sistemas web.
+        \\[0.5em]
+        \textbf{Privacidad de datos:} Alineación con normativa nacional (Uruguay), evitando servicios fuera del país.
+        \\[0.5em]
+        \textbf{Auditoría:} Trazabilidad de accesos, cambios de permisos, y uso del sistema.
+        \\[0.5em]
+        \textbf{Compatibilidad tecnológica:} Alineación con stack de desarrollo del cliente: Java 21 (Quarkus), Angular 19, PostgreSQL, RabbitMQ.
+
+    \subsection{Requerimientos del Sistema}\
+        Describe la infraestructura mínima sobre la cual debe desplegarse el SSU, considerando que será ejecutado en el entorno interno del cliente.
+        \begin{itemize}
+            \item \textbf{Infraestructura:} Kubernetes interno, con servicios en contenedores Docker.
+            \item \textbf{Base de datos:} PostgreSQL.
+            \item \textbf{Encolado:} RabbitMQ (versión 3.13.7).
+            \item \textbf{Frontend:} Angular 19.
+            \item \textbf{Backend:} Quarkus con Java 21.
+            \item \textbf{Middleware:} Redis para cacheo de consultas frecuentes.
+        \end{itemize}
+
+    \subsection{Requerimientos de Rendimiento}
+        Asegurar el rendimiento del sistema bajo condiciones de uso intensivo es fundamental para su adopción.
+        \begin{itemize}
+            \item Soporte mínimo para 50.000 usuarios segmentados en menos de 10 minutos.
+            \item Entregas automatizadas de notificaciones en < 5 segundos por usuario.
+            \item Tolerancia a fallos en la red sin pérdida de integridad en la automatización.
+            \item Escalado horizontal transparente mediante contenedores sin reiniciar el sistema.
+        \end{itemize}
+
+    \subsection{Requerimientos ambientales}
+        Dado que el sistema se operará exclusivamente en entornos corporativos, debe adaptarse a las condiciones tecnológicas internas del cliente.
+        \begin{itemize}
+            \item Acceso desde oficinas mediante navegador moderno (Chrome/Firefox).
+            \item Requiere conexión segura a la red corporativa.
+            \item No se prevé uso en dispositivos móviles.
+            \item Dependencia de sistemas de autenticación internos.
+            \item Las pruebas deben realizarse con datos anonimizados por motivos de privacidad.
+        \end{itemize}
+
+\section{Requerimientos de Documentación}
+    Esta sección describe los documentos clave que deben ser elaborados para garantizar una correcta instalación, uso y mantenimiento del sistema.
+
+    \subsection{Manual del Usuario}
+        El manual del usuario tiene como objetivo facilitar la adopción del sistema por parte del equipo de Marketing, quienes serán los usuarios principales. Debe proporcionar una guía clara, ordenada y didáctica que cubra todas las funcionalidades del sistema desde una perspectiva operativa.
+        \\[0.5em]
+        Contenido requerido:
+        \begin{itemize}
+            \item Explicación de cada módulo (segmentación, campañas, reportes, etc.).
+            \item Instrucciones paso a paso para realizar tareas frecuentes. 
+            \item Capturas de pantalla representativas.
+            \item Resolución de errores comunes.
+            \item Glosario de términos técnicos y funcionales.
+            \item Preguntas frecuentes.
+            \item Índice temático y navegación amigable.
+        \end{itemize}
+
+    \subsection{Ayuda en línea}
+        La ayuda en línea complementa al manual del usuario y permite resolver dudas operativas directamente desde la interfaz del sistema, brindando soporte contextual sin necesidad de abandonar la plataforma.
+        \\[0.5em]
+        Características esperadas:
+        \begin{itemize}
+            \item Sistema de ayuda accesible mediante botones o íconos de “?” junto a cada funcionalidad.
+            \item Contenido organizado por secciones y funciones del sistema.
+            \item Búsqueda por palabras clave.
+            \item Explicaciones breves, con lenguaje claro y orientado al usuario no técnico.
+            \item Vínculos entre temas relacionados.
+            \item Mensajes de error documentados con posibles causas y soluciones.
+        \end{itemize}
+
+    \subsection{Guías de instalación y configuración}
+        Estas guías están destinadas al equipo de Tecnología de la Información (TI) del cliente, y tienen como propósito facilitar el despliegue inicial, la configuración del sistema y el mantenimiento a lo largo del tiempo.
+        \\[0.5em]
+        Contenido requerido:
+        \begin{itemize}
+            \item Requisitos técnicos previos (infraestructura, base de datos, servidores, permisos).
+            \item Instrucciones para el despliegue en Kubernetes.
+            \item Configuración inicial del sistema y servicios asociados (correo, autenticación, etc.).
+            \item Procedimientos de actualización y rollback.
+            \item Gestión de backups y restauración de datos.
+            \item Solución de problemas técnicos frecuentes.
+            \item Lista de versiones, dependencias y librerías utilizadas.
+        \end{itemize}
+
+\end{document}

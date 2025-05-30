@@ -48,6 +48,43 @@ Thumbs.db
 *.mov
 *.wmv
 
+# Archivos generados por compilación de LaTeX
+*.aux
+*.bbl
+*.blg
+*.brf
+*.fls
+*.fdb_latexmk
+*.log
+*.nav
+*.out
+*.snm
+*.synctex.gz
+*.toc
+*.vrb
+*.lof
+*.lot
+*.xdv
+
+# Archivos temporales
+*~
+*.bak
+*.backup
+*.tmp
+
+# Archivos de auto guardado de editores
+*.swp
+*.swo
+
+# Archivos de compiladores específicos
+*.dvi
+*.pdf
+*.ps
+
+# Carpetas comunes
+_build/
+build/
+output/
 # LaTeX ignore
 *.acn
 *.acr
