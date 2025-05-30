@@ -26,13 +26,18 @@
 \setlength{\parskip}{10pt} % space between paragraphs
 
 \usepackage{fancyhdr}
+\usepackage[spanish]{babel}
+\addto\captionsspanish{\renewcommand{\tablename}{Tabla}}   
 
 \geometry{a4paper, margin=2.5cm}
 \pagestyle{fancy}
-\fancyhf{}
+\fancyhead{ } % sin encabezado
+\fancyfoot[L]{Sistema de Segmentación de Usuarios, 2025}
+\fancyfoot[C]{}
+\fancyfoot[R]{Página \thepage}
+%\fancyhf{}
 \rhead{Notas de Arquitectura y Diseño}
-\lhead{Sistema de Segmentación de Usuarios}
-\rfoot{\thepage}
+\renewcommand{\headrulewidth}{0pt}
 
 \begin{document}
 \begin{titlepage}
@@ -80,7 +85,7 @@
                 >{\centering\arraybackslash}c
                 >{\centering\arraybackslash}c}
     \toprule
-    %\rowcolor{gray!30}
+    \rowcolor{gray!30}
     \textbf {Versión} & \textbf {Descripción} & \textbf {Fecha} & \textbf{Autor} \\
     \midrule
     1.0      & \begin{tabular}{@{}c@{}}Revisión inicial partiendo\\desde documento de Anteproyecto\end{tabular}           & 17/04/2025 & Rodrigo Jauregui \\
