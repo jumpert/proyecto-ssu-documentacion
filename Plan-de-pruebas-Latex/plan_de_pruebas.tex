@@ -1,0 +1,1626 @@
+\documentclass[12pt,a4paper]{article}
+
+% --------------------------------------------------
+%            PACKAGES YOU'LL ACTUALLY USE
+% --------------------------------------------------
+\usepackage[utf8]{inputenc}   % allow ñ, á, ü…
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}          % better Latin Modern fonts
+\usepackage{geometry}         % sane margins
+\geometry{margin=2.5cm}
+\usepackage{graphicx}         % \includegraphics
+\usepackage{longtable}
+\usepackage{caption}          % nicer figure/table captions
+\usepackage{booktabs}         % professional-looking tables
+\usepackage{float}
+\usepackage{hyperref}         % clickable TOC / refs
+\usepackage[table,xcdraw]{xcolor}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{multirow}
+\usepackage{colortbl} % colored tables
+\usepackage{setspace}    % Para interlineado
+\usepackage{titling}     % Para personalizar título
+\hypersetup{colorlinks=true, allcolors=black}
+\setcounter{secnumdepth}{3}   % number sections down to subsubsection
+\setcounter{tocdepth}{3}      % show same depth in TOC
+
+\usepackage{changepage}
+\usepackage{float}
+\usepackage{array}
+\usepackage[spanish]{babel}
+\addto\captionsspanish{\renewcommand{\tablename}{Tabla}}   
+% \usepackage{graphicx} 
+% \geometry{a4paper, margin=2.5cm}
+% importar package para usar ejemplos
+\usepackage{amsthm}
+\usepackage{fancyhdr} 
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{Plan de pruebas}
+\lhead{Sistema de Segmentación de Usuarios}
+\rfoot{\thepage}
+
+% --------------------------------------------------
+%                 TITLE-PAGE DATA
+% --------------------------------------------------
+\begin{document}
+\begin{titlepage}
+  \begin{center}
+    \vfill
+
+    % Logo (ajusta el ancho según sea necesario)
+    \includegraphics[width=0.6\textwidth]{../images/logo-ucu.png}\\[3cm]
+
+    \textsc{\LARGE Universidad Católica del Uruguay}\\[0.2cm]
+   % \textsc{\Large Facultad de Ciencias y Tecnología}\\[2cm]
+    \vspace{0,7cm}
+    {\Huge \bfseries Sistema de Segmentación de Usuarios}\\[0.5cm]
+    {\Large Documento de Plan de Pruebas}\\[4cm]
+    
+    \textbf{Autores:} 
+    Juan Lupi\\ 
+    Juan Perez \\ 
+    Rodrigo Jauregui\\
+    Sofía Pareja \\ 
+    Tomás Silva\\ 
+    
+    \vspace{0,3cm}
+    \textbf{Tutor:} Sebastián Feirres\\
+    \vspace{0,3cm}
+    \textbf{Carrera:} Ingeniería en Informática\\[2cm]
+
+    \vfill
+
+    Montevideo, \today
+  \end{center}
+\end{titlepage}
+% --------------------------------
+%              AUTOMATIC TABLE OF CONTENTS
+% --------------------------------------------------
+\tableofcontents
+\newpage      % start first real page on a fresh sheet
+
+\section{Historial de revisiones}
+\begin{table}[h]
+    \centering
+    \begin{tabular}{|c|c|c|c|}
+        \hline
+        \textbf{Versión} & \textbf{Descripción} & \textbf{Fecha} & \textbf{Autor} \\ \hline
+        1.0 & Desarrollo inicial del documento & 14/04/2025 & Sofía Pareja \\ \hline
+        1.1 & Cambios en tipografía y carátula & 17/05/2025 & Juan Lupi\\ \hline
+        1.2 & Añadir casos de prueba & 26/05/2025 & Tomás Silva \\ \hline
+        1.3 & Añadir casos de prueba & 28/05/2025 & Tomás Silva \\ \hline
+        1.4 & Casos de prueba de Notificaciones y reportes & 28/05/2025 & Tomás Silva \\ \hline
+    \end{tabular}
+    \caption[]{Historial de revisiones}
+    \label{tab:historial}
+\end{table}
+
+\section{Introducción}
+Este documento presenta los casos de prueba mínimos necesarios para validar el correcto funcionamiento del Sistema de Segmentación de Usuarios (SSU). En él se detallan las acciones, datos de entrada y resultados esperados para comprobar que cada funcionalidad desarrollada cumple con los requerimientos del sistema y responde adecuadamente a las necesidades del negocio.
+
+Los casos incluidos fueron priorizados según su impacto en el funcionamiento general del sistema, con el fin de asegurar una experiencia segura, eficiente y alineada con las restricciones técnicas y normativas vigentes. Este documento cumple un rol fundamental en las etapas de verificación y validación, ofreciendo una base clara para evaluar la calidad y confiabilidad del SSU. 
+
+A continuación, se describen los criterios de aceptación que deben cumplirse para considerar el sistema listo para su implementación.
+
+\section{Parámetros de evalución}
+
+Para que el sistema sea considerado listo para su implementación, deberá cumplir con una serie de criterios básicos que aseguren su correcto funcionamiento y su utilidad práctica para los usuarios.
+
+En primer lugar, el sistema debe superar con éxito todos los casos de prueba considerados críticos, es decir, aquellos que validan funciones esenciales como la segmentación de usuarios, el envío de campañas y la generación de reportes. Además, se espera que al menos el 90\% del total de funcionalidades previstas haya sido correctamente probado, incluyendo tanto situaciones habituales como escenarios límite.
+
+Otro punto clave es que durante las pruebas no deben detectarse errores graves que impidan el uso del sistema. Asimismo, las funcionalidades principales deben responder en tiempos aceptables (menos de dos segundos en condiciones normales), garantizando una experiencia fluida.
+
+También es fundamental que el sistema cumpla con los requisitos técnicos y legales establecidos, como la protección de datos y la ejecución dentro de la infraestructura interna. Finalmente, se requiere que usuarios reales —como administradores y operadores— participen en las pruebas y validen que el sistema cumple con lo que necesitan para su trabajo diario.
+
+A continuación pasaremos a desarrollar los casos de pruebas para los diferentes módulos del sistema.
+
+\section{Módulo de Segmentación}
+Este módulo permite crear y administrar grupos de usuarios según criterios como ubicación, comportamiento o características demográficas. Es el núcleo del sistema, ya que sobre estos segmentos se construyen las campañas y automatizaciones.
+Ahora veremos los casos identificados para este módulo.
+
+\subsection{Caso de uso: Crear Segmento de Usuarios}
+
+    \begin{table}[H]
+		\centering
+		%\small % Ajusta tamaño de fuente
+		\renewcommand{\arraystretch}{1.5}
+		\setlength{\tabcolsep}{6pt} % Reducido para que entre bien
+		
+		
+		\begin{tabular}{>{\centering\arraybackslash}m{1.0cm}
+				>{\centering\arraybackslash}m{4cm}
+				>{\centering\arraybackslash}m{5.5cm}
+				>{\centering\arraybackslash}m{4cm}}
+			\toprule
+			\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
+			\midrule
+			\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Creación exitosa de segmento con criterios completos} \\
+			\cline{2-4}
+			& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema permite crear un segmento cuando se ingresan todos los criterios válidos.}
+			& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+				1. Iniciar sesión con un rol que permita crear segmentos.\\
+				2. Seleccionar opción de creación de un nuevo segmento.\\
+				3. Completar todos los campos correctamente.\\
+				4. Guardar el segmento.
+			\end{tabular}
+			& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema muestra un mensaje dando a entender al usuario que el segmento se ha creado correctamente y aparece en la lista de segmentos.} \\ \hline
+			\multirow{6}{*}{2} & \multicolumn{3}{l}{\textbf{Nombre:}   Intento de creación de segmento con criterios no válidos} \\
+			\cline{2-4}
+			&\parbox[l][\height][c]{4cm}{\raggedbottom  El sistema muestra un error al ingresar datos erróneos. }
+			& \begin{tabular}[l]{>{\raggedright\arraybackslash}p{5.5cm}}1. Iniciar sesión con un rol que permita crear segmentos.\\
+				2. Seleccionar opción de creación de un nuevo segmento.\\
+				3. Completar todos los campos correctamente. En el campo edad ingresar “200”.\\
+				4. Guardar el segmento.\end{tabular}
+			& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema muestra un mensaje de error dando a entender al usuario que el campo edad debe ser válido. }\\ 
+			\bottomrule
+		\end{tabular}
+	\end{table}
+
+\subsection{Caso de uso: Editar Segmento de Usuarios}
+
+\begin{table}[H]
+	\centering
+	\renewcommand{\arraystretch}{1.5}
+	\setlength{\tabcolsep}{6pt}
+	\begin{tabular}{>{\centering\arraybackslash}m{1.0cm}
+			>{\centering\arraybackslash}m{4cm}
+			>{\centering\arraybackslash}m{5.5cm}
+			>{\centering\arraybackslash}m{4cm}}
+		\toprule
+		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
+		\midrule
+		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Edición exitosa de segmento existente} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema permite editar un segmento cuando se ingresan todos los criterios válidos.}
+		& \begin{tabular}[l]{>{\raggedright\arraybackslash}p{5.5cm}}
+			1. Iniciar sesión con un rol que permita crear segmentos.\\
+			2. Seleccionar segmento al azar.\\
+			3. Modificar criterios dentro de la aceptación del sistema.\\
+			4. Guardar cambios.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema muestra un mensaje al usuario que el segmento se ha modificado correctamente y aparece en la lista de segmentos.} \\
+		\midrule
+		\multirow{6}{*}{2} & \multicolumn{3}{l}{\textbf{Nombre:}  Cancelar edición de segmento sin guardar} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema debe ser capaz de descartar cambios al cancelar la edición de un segmento.}
+		& \begin{tabular}[l]{>{\raggedright\arraybackslash}p{5.5cm}}
+			1. Iniciar sesión con un rol que permita gestionar segmentos.\\
+			2. Seleccionar segmento al azar.\\
+			3. Modificar criterios dentro de la aceptación del sistema.\\
+			4. No guardar cambios y cancelar.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema no debería tener en cuenta los cambios sin guardar que ha hecho el usuario.} \\
+		\midrule
+		\multirow{6}{*}{3} & \multicolumn{3}{l}{\textbf{Nombre:}  Intento de modificación de segmento con criterios no válidos} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema muestra un error al ingresar datos inválidos al intentar modificar un segmento.}
+		& \begin{tabular}[l]{>{\raggedright\arraybackslash}p{5.5cm}}
+			1. Iniciar sesión con un rol que permita gestionar segmentos.\\
+			2. Seleccionar segmento al azar.\\
+			3. Modificar criterio edad con valor “200”.\\
+			4. Intentar guardar los cambios del segmento.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema no debería guardar los cambios de modificación de segmento y debería mostrar una advertencia que dé a entender al usuario cuál es el criterio que necesita modificación.} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection{Caso de uso: Eliminar Segmento de Usuarios}
+
+\begin{table}[H]
+	\centering
+	\renewcommand{\arraystretch}{1.5}
+	\setlength{\tabcolsep}{6pt}
+	\begin{tabular}{>{\centering\arraybackslash}m{1.0cm}
+			>{\centering\arraybackslash}m{4cm}
+			>{\centering\arraybackslash}m{5.5cm}
+			>{\centering\arraybackslash}m{4cm}}
+		\toprule
+		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
+		\midrule
+		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:} Eliminación de segmento} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{Verificar que se pueda eliminar correctamente un segmento.}
+		& \begin{tabular}[l]{@{}p{5.5cm}@{}}
+			1. Iniciar sesión con un rol que permita gestionar segmentos.\\
+			2. Seleccionar segmento al azar.\\
+			3. Eliminar segmento clickeando en el botón correspondiente.\\
+			4. Clickear en eliminar cuando en el modal de confirmación.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{El sistema debería consultar al usuario si desea eliminar el segmento. En caso de que el usuario confirme, el segmento debería dejar de aparecer en la lista. }\\ \hline
+		
+		\multirow{6}{*}{2} & \multicolumn{3}{l}{\textbf{Nombre:} Cancelación de eliminación de segmento} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{Verificar que se pueda cancelar la eliminación de un segmento.}
+		& \begin{tabular}[l]{@{}p{5.5cm}@{}}
+			1. Iniciar sesión con un rol que permita gestionar segmentos.\\
+			2. Seleccionar segmento al azar.\\
+			3. Eliminar segmento clickeando en el botón correspondiente.\\
+			4. Clickear en cancelar cuando en el modal de confirmación.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{El sistema debería consultar al usuario si desea eliminar el segmento. En caso de que el usuario opte por cancelar, el segmento no debería verse afectado.} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+% visualización de los segmentos
+\subsection{Caso de uso: Visualizar Segmentos de Usuarios}
+\begin{table}[H]
+	\centering
+	%\small % Ajusta tamaño de fuente
+	\renewcommand{\arraystretch}{1.5}
+	\setlength{\tabcolsep}{6pt} % Reducido para que entre bien
+	
+	\begin{tabular}{>{\centering\arraybackslash}m{1.0cm}
+			>{\centering\arraybackslash}m{4cm}
+			>{\centering\arraybackslash}m{5.5cm}
+			>{\centering\arraybackslash}m{4cm}}
+		\toprule
+		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
+		\midrule
+		\multirow{6}{*}{8} & \multicolumn{3}{l}{\textbf{Nombre:}  Visualizar Segmentos} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema debe poder mostrar una visualización clara de los segmentos disponibles.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Iniciar sesión con un rol que permita gestionar segmentos.\\
+			2. Seleccionar la opción de listar elementos.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema muestra una lista completa de los segmentos disponibles.} \\ \hline
+		
+		\multirow{6}{*}{9} & \multicolumn{3}{l}{\textbf{Nombre:}  Búsqueda de segmento por nombre} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema debe tener una funcionalidad de búsqueda de segmentos por alguno de sus criterios.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Iniciar sesión con un rol que permita gestionar segmentos.\\
+			2. Seleccionar la barra de búsqueda.\\
+			3. Ingresar el nombre de uno de los segmentos.\\
+			4. Hacer submit del formulario.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema debería mostrar sólo el/los segmentos que coincidan con la búsqueda.} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+% duplciar segmentos
+\subsection{Caso de uso: Duplicar Segmento de Usuarios}
+
+\begin{table}[H]
+	\centering
+	%\small % Ajusta tamaño de fuente
+	\renewcommand{\arraystretch}{1.5}
+	\setlength{\tabcolsep}{6pt} % Reducido para que entre bien
+	
+	\begin{tabular}{>{\centering\arraybackslash}m{1.0cm}
+			>{\centering\arraybackslash}m{4cm}
+			>{\centering\arraybackslash}m{5.5cm}
+			>{\centering\arraybackslash}m{4cm}}
+		\toprule
+		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
+		\midrule
+		\multirow{6}{*}{10} & \multicolumn{3}{l}{\textbf{Nombre:}  Duplicar segmento existente} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema debe permitir la duplicación exacta de un segmento que se encuentre disponible.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Iniciar sesión con un rol que permita gestionar segmentos.\\
+			2. Seleccionar un segmento al azar.\\
+			3. Clickear opción para duplicar segmento.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema debe disponibilizar en la lista de segmentos un segmento idéntico con un distintivo “Copia” anidado del título.} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection{Caso de uso: Activar/Desactivar Segmentos de Usuarios}
+
+\begin{table}[H]
+	\centering
+	%\small % Ajusta tamaño de fuente
+	\renewcommand{\arraystretch}{1.5}
+	\setlength{\tabcolsep}{6pt} % Reducido para que entre bien
+
+	\begin{tabular}{>{\centering\arraybackslash}m{1.0cm}
+			>{\centering\arraybackslash}m{4cm}
+			>{\centering\arraybackslash}m{5.5cm}
+			>{\centering\arraybackslash}m{4cm}}
+		\toprule
+		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
+		\midrule
+		\multirow{6}{*}{11} & \multicolumn{3}{l}{\textbf{Nombre:}  Desactivar segmento existente que se encuentre activo} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema debe poder cambiar de estado entre activado y desactivado cada segmento.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Iniciar sesión con un rol que permita gestionar segmentos.\\
+			2. Seleccionar un segmento al azar.\\
+			3. Seleccionar la opción que hace referencia a desactivar el segmento.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema debe mostrar el segmento como inactivo, con su distintivo correspondiente.} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\newpage
+
+\section{Módulo de Notificaciones}
+
+Este módulo gestiona el envío de mensajes a usuarios segmentados. Incluye opciones para programar envíos, reutilizar plantillas, monitorear resultados y corregir errores.
+
+A continuación, se detallan los casos de prueba correspondientes.
+
+\subsection{Caso de uso: Crear y Programar Notificación}
+
+\begin{table}[H]
+	\centering
+	%\small % Ajusta tamaño de fuente
+	\renewcommand{\arraystretch}{1.5}
+	\setlength{\tabcolsep}{6pt}
+	
+	\begin{tabular}{>{\centering\arraybackslash}m{1.0cm}
+			>{\centering\arraybackslash}m{4cm}
+			>{\centering\arraybackslash}m{5.5cm}
+			>{\centering\arraybackslash}m{4cm}}
+		\toprule
+		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
+		\midrule
+		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Programación básica de notificación} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom Probar la creación y programación de una notificación con todos los campos obligatorios.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Acceder al módulo de notificaciones.\\
+			2. Seleccionar "Nueva notificación".\\
+			3. Seleccionar un segmento válido.\\
+			4. Redactar el mensaje.\\
+			5. Seleccionar "Correo electrónico" como canal.\\
+			6. Definir fecha y hora futura.\\
+			7. Confirmar y guardar.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema muestra un mensaje de éxito de la operación. La notificación queda programada y aparece listada en notificaciones pendientes.} \\ \hline
+		
+		\multirow{6}{*}{2} & \multicolumn{3}{l}{\textbf{Nombre:}  Envío de mensaje de prueba previo a notificación programada} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom Probar que los envíos de mensajes queden correctamente programados después de generar una notificación.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Acceder al módulo de notificaciones.\\
+			2. Seleccionar "Nueva notificación".\\
+			3. Seleccionar un segmento válido.\\
+			4. Redactar el mensaje.\\
+			5. Seleccionar la opción de "Enviar mensaje de prueba".\\
+			6. Ingresar usuario interno.\\
+			7. Confirmar envío del mensaje de prueba.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema muestra un mensaje detallando el estado de la configuración de envío. El mensaje se envía al usuario indicado y el sistema verifica el estado de la operación.} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection{Caso de uso: Visualizar Métricas de Notificación}
+
+\begin{table}[H]
+	\centering
+	%\small
+	\renewcommand{\arraystretch}{1.5}
+	\setlength{\tabcolsep}{6pt}
+	
+	\begin{tabular}{>{\centering\arraybackslash}m{1.0cm}
+			>{\centering\arraybackslash}m{4cm}
+			>{\centering\arraybackslash}m{5.5cm}
+			>{\centering\arraybackslash}m{4cm}}
+		\toprule
+		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
+		\midrule
+		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Visualización simple de métricas de notificación enviada} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom Verificar que las métricas de una notificación enviada puedan visualizarse correctamente.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Ingresar a "Historial de notificaciones".\\
+			2. Seleccionar una notificación.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema muestra las métricas señalando las tasas de apertura, entrega, rebote y fallos de la campaña.} \\ \hline
+		
+		\multirow{6}{*}{2} & \multicolumn{3}{l}{\textbf{Nombre:}  Visualización detallada de métricas de notificación enviada} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom Verificar que las métricas de una notificación enviada puedan visualizarse con filtros aplicados.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Ingresar a "Historial de notificaciones".\\
+			2. Seleccionar el filtro a aplicar (enviados, apertura o fallos) y refrescar.\\
+			3. Seleccionar una notificación.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema muestra las métricas del mensaje que se haya seleccionado.} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection{Caso de uso: Editar Notificación Programada}
+
+\begin{table}[H]
+	\centering
+	\renewcommand{\arraystretch}{1.5}
+	\setlength{\tabcolsep}{6pt}
+
+	\begin{tabular}{>{\centering\arraybackslash}m{1.0cm}
+			>{\centering\arraybackslash}m{4cm}
+			>{\centering\arraybackslash}m{5.5cm}
+			>{\centering\arraybackslash}m{4cm}}
+		\toprule
+		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
+		\midrule
+		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Editar título de una notificación programada} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom Editar de forma total o parcial el título de una notificación existente.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Ingresar a "Notificaciones Programadas".\\
+			2. Seleccionar una notificación.\\
+			3. Editar el título de la notificación.\\
+			4. Confirmar y guardar los cambios realizados.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema valida los cambios realizados y muestra un mensaje de éxito de edición.} \\ \hline
+
+		\multirow{6}{*}{2} & \multicolumn{3}{l}{\textbf{Nombre:}  Editar contenido de una notificación programada} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom Editar de forma total o parcial el contenido de una notificación existente.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Ingresar a "Notificaciones Programadas".\\
+			2. Seleccionar una notificación.\\
+			3. Editar el contenido de la notificación.\\
+			4. Confirmar y guardar los cambios realizados.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema valida los cambios realizados y muestra un mensaje de éxito de edición.} \\ \hline
+
+		\multirow{6}{*}{3} & \multicolumn{3}{l}{\textbf{Nombre:}  Editar configuración de una notificación programada} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom Editar los datos de una notificación que ya esté programada.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Ingresar a "Notificaciones Programadas".\\
+			2. Seleccionar una notificación.\\
+			3. Entrar en configuración.\\
+			4. Modificar evento que dispara la notificación o segmento de destino.\\
+			5. Confirmar y guardar los cambios realizados.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema verifica que la notificación no esté activa y actualiza el estado según los cambios.} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection{Caso de uso: Cancelar Notificación Programada}
+
+\begin{table}[H]
+	\centering
+	\renewcommand{\arraystretch}{1.5}
+	\setlength{\tabcolsep}{6pt}
+
+	\begin{tabular}{>{\centering\arraybackslash}m{1.0cm}
+			>{\centering\arraybackslash}m{4cm}
+			>{\centering\arraybackslash}m{5.5cm}
+			>{\centering\arraybackslash}m{4cm}}
+		\toprule
+		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
+		\midrule
+		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Cancelar una notificación programada} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom La cancelación de una notificación programada.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Ingresar a "Notificaciones Programadas".\\
+			2. Seleccionar una notificación.\\
+			3. Seleccionar cancelar la notificación.\\
+			4. Confirmar y guardar.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema valida que la notificación no haya sido enviada ni esté activa. Solicita confirmación al usuario, y tras aceptarla, marca la notificación como cancelada, mostrando mensaje de éxito.} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection{Caso de uso: Crear Plantillas de Mensaje}
+
+\begin{table}[H]
+	\centering
+	\renewcommand{\arraystretch}{1.5}
+	\setlength{\tabcolsep}{6pt}
+
+	\begin{tabular}{>{\centering\arraybackslash}m{1.0cm}
+			>{\centering\arraybackslash}m{4cm}
+			>{\centering\arraybackslash}m{5.5cm}
+			>{\centering\arraybackslash}m{4cm}}
+		\toprule
+		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
+		\midrule
+		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Crear plantilla de mensaje básica} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom Crear una nueva plantilla con todos los campos completos.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Ingresar a la pestaña de gestión de plantillas.\\
+			2. Seleccionar "Crear nueva plantilla".\\
+			3. Completar título, asunto y contenido del mensaje.\\
+			4. Guardar la plantilla.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema muestra que la plantilla es creada y aparece en la lista de plantillas disponibles.} \\ \hline
+
+		\multirow{6}{*}{2} & \multicolumn{3}{l}{\textbf{Nombre:}  Guardar plantilla como borrador} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom Crear una plantilla sin finalizar y guardarla como borrador.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Ingresar a la pestaña de gestión de plantillas.\\
+			2. Seleccionar "Crear nueva plantilla".\\
+			3. Completar sólo algunos campos.\\
+			4. Seleccionar la opción "Guardar como borrador”.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema muestra que la plantilla se guarda en estado "borrador" y es editable más adelante.} \\ \hline
+
+		\multirow{6}{*}{3} & \multicolumn{3}{l}{\textbf{Nombre:}  Crear plantilla de mensaje con campos mínimos} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom Intentar crear una plantilla completando solo el título y contenido.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Ingresar a la pestaña de gestión de plantillas.\\
+			2. Seleccionar "Crear nueva plantilla".\\
+			3. Completar el título y contenido.\\
+			4. Dejar el campo asunto vacío.\\
+			5. Guardar la plantilla.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema muestra un mensaje de error solicitando completar todos los campos obligatorios.} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection{Caso de uso: Modificar Plantillas de Mensaje}
+
+\begin{table}[H]
+	\centering
+	\renewcommand{\arraystretch}{1.5}
+	\setlength{\tabcolsep}{6pt}
+
+	\begin{tabular}{>{\centering\arraybackslash}m{1.0cm}
+			>{\centering\arraybackslash}m{4cm}
+			>{\centering\arraybackslash}m{5.5cm}
+			>{\centering\arraybackslash}m{4cm}}
+		\toprule
+		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
+		\midrule
+		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Modificar título de una plantilla existente} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom Editar el título de una plantilla de mensaje ya registrada.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Ingresar a la pestaña de gestión de plantillas.\\
+			2. Seleccionar una plantilla existente.\\
+			3. Editar el campo título.\\
+			4. Guardar los cambios.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema actualiza el título de la plantilla correctamente.} \\ \hline
+
+		\multirow{6}{*}{2} & \multicolumn{3}{l}{\textbf{Nombre:}  Modificar asunto de una plantilla existente} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom Actualizar el asunto de una plantilla ya creada.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Acceder a la gestión de plantillas.\\
+			2. Seleccionar una plantilla existente.\\
+			3. Editar el campo asunto.\\
+			4. Guardar los cambios.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El asunto de la plantilla se actualiza correctamente y queda disponible.} \\ \hline
+
+		\multirow{6}{*}{3} & \multicolumn{3}{l}{\textbf{Nombre:}  Modificar contenido con errores de formato} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom Intentar guardar una plantilla con errores en el contenido.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Acceder a la gestión de plantillas.\\
+			2. Seleccionar una plantilla.\\
+			3. Ingresar código malformado en el contenido (por ejemplo: nombre sin cerrar).\\
+			4. Guardar los cambios.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema muestra una advertencia sobre el error de formato en el contenido antes de guardar.} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection{Caso de uso: Eliminar Plantillas de Mensaje}
+
+\begin{table}[H]
+	\centering
+	\renewcommand{\arraystretch}{1.5}
+	\setlength{\tabcolsep}{6pt}
+
+	\begin{tabular}{>{\centering\arraybackslash}m{1.0cm}
+			>{\centering\arraybackslash}m{4cm}
+			>{\centering\arraybackslash}m{5.5cm}
+			>{\centering\arraybackslash}m{4cm}}
+		\toprule
+		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
+		\midrule
+		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Eliminar plantilla de mensaje} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom Eliminar una plantilla que no se esté utilizando actualmente.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Ingresar a la pestaña de gestión de plantillas.\\
+			2. Seleccionar una plantilla no utilizada.\\
+			3. Presionar "Eliminar" y confirmar.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom La plantilla es eliminada del sistema y no puede volver a ser utilizada.} \\ \hline
+
+		\multirow{6}{*}{2} & \multicolumn{3}{l}{\textbf{Nombre:}  Cancelar eliminación de plantilla} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom Probar el comportamiento del sistema al cancelar la eliminación de una plantilla.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Ingresar a la gestión de plantillas.\\
+			2. Seleccionar una plantilla.\\
+			3. Presionar "Eliminar".\\
+			4. Cuando se solicite confirmación, presionar "Cancelar".
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom La operación de eliminación se invalida y la plantilla permanece sin cambios.} \\ \hline
+
+		\multirow{6}{*}{3} & \multicolumn{3}{l}{\textbf{Nombre:}  Intentar eliminar plantilla en uso} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom Probar que el sistema impida la eliminación de una plantilla usada en notificaciones.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Ingresar a la gestión de plantillas.\\
+			2. Seleccionar una plantilla en uso.\\
+			3. Presionar "Eliminar".
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema impide la eliminación y muestra un mensaje indicando que la plantilla está vinculada.} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection{Caso de uso: Probar Canal de Envío}
+
+\begin{table}[H]
+	\centering
+	\renewcommand{\arraystretch}{1.5}
+	\setlength{\tabcolsep}{6pt}
+
+	\begin{tabular}{>{\centering\arraybackslash}m{1.0cm}
+			>{\centering\arraybackslash}m{4cm}
+			>{\centering\arraybackslash}m{5.5cm}
+			>{\centering\arraybackslash}m{4cm}}
+		\toprule
+		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
+		\midrule
+		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Probar canal de envío con plantilla válida} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom Enviar un mensaje de prueba a un correo válido usando un canal configurado.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Ingresar a la pestaña de prueba de canales.\\
+			2. Seleccionar canal disponible.\\
+			3. Seleccionar una plantilla.\\
+			4. Ingresar contacto de prueba válido.\\
+			5. Presionar "Enviar prueba".
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema verifica que el mensaje se envía correctamente y se muestra confirmación del resultado.} \\ \hline
+
+		\multirow{6}{*}{2} & \multicolumn{3}{l}{\textbf{Nombre:}  Probar canal con contacto inválido} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom Verificar comportamiento ante ingreso de contacto con formato incorrecto.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Ingresar a la pestaña de prueba de canales.\\
+			2. Seleccionar canal de correo.\\
+			3. Elegir plantilla.\\
+			4. Ingresar correo malformado.\\
+			5. Presionar "Enviar prueba".
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema valida el formato e impide el envío hasta corregirlo.} \\ \hline
+
+		\multirow{6}{*}{3} & \multicolumn{3}{l}{\textbf{Nombre:}  Probar múltiples canales con mismo contacto} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom Probar el envío de prueba por más de un canal a la vez.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Ingresar a prueba de canales.\\
+			2. Seleccionar correo y WhatsApp.\\
+			3. Seleccionar plantilla válida.\\
+			4. Ingresar contacto compartido.\\
+			5. Enviar prueba.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema confirma los estados individuales de cada canal utilizado.} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection{Caso de uso: Reenviar Notificación Fallida}
+
+\begin{table}[H]
+	\centering
+	\renewcommand{\arraystretch}{1.5}
+	\setlength{\tabcolsep}{6pt}
+
+	\begin{tabular}{>{\centering\arraybackslash}m{1.0cm}
+			>{\centering\arraybackslash}m{4cm}
+			>{\centering\arraybackslash}m{5.5cm}
+			>{\centering\arraybackslash}m{4cm}}
+		\toprule
+		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
+		\midrule
+		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Reenviar notificación fallida} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom Reintentar el envío de una notificación con errores anteriores.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Acceder al historial de notificaciones.\\
+			2. Seleccionar una con fallos.\\
+			3. Presionar "Reintentar envío".
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema reintenta el envío a los usuarios afectados y actualiza las métricas.} \\ \hline
+
+		\multirow{6}{*}{2} & \multicolumn{3}{l}{\textbf{Nombre:}  Reenviar a subconjunto de usuarios con filtro} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom Aplicar un filtro previo al reenvío de una notificación fallida.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Ingresar al historial de notificaciones.\\
+			2. Seleccionar una con errores.\\
+			3. Aplicar filtro por canal (ej. WhatsApp).\\
+			4. Confirmar reintento.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema reintenta envío solo a usuarios del canal filtrado.} \\ \hline
+
+		\multirow{6}{*}{3} & \multicolumn{3}{l}{\textbf{Nombre:}  Reenviar con error persistente en canal} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom Probar el reintento de notificación cuando el canal sigue inhabilitado.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Acceder al historial de fallos.\\
+			2. Seleccionar una con error en canal no resuelto.\\
+			3. Presionar "Reintentar".
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema registra nuevo fallo y sugiere contactar con soporte técnico.} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\newpage
+
+\section{Modulo de Automatización}
+Este módulo permite definir reglas que activan acciones automáticas según eventos del sistema. Esto facilita una operación más ágil y sin intervención constante.
+
+Veamos ahora los casos de prueba diseñados para este módulo.
+
+\subsection{Caso de uso: Crear Reglas Automatizadas}
+
+\begin{table}[H]
+	\centering
+	\renewcommand{\arraystretch}{1.5}
+	\setlength{\tabcolsep}{6pt}
+
+	\begin{tabular}{>{\centering\arraybackslash}m{1.0cm}
+			>{\centering\arraybackslash}m{4cm}
+			>{\centering\arraybackslash}m{5.5cm}
+			>{\centering\arraybackslash}m{4cm}}
+		\toprule
+		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
+		\midrule
+		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Creación correcta de regla activa} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema debe permitir al usuario crear una regla con activación automática.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Seleccionar “Nueva regla”.\\
+			2. Completar los campos de forma correcta.\\
+			3. Activar la opción “Activar automáticamente”.\\
+			4. Guardar.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema notifica al usuario que se ha creado correctamente la regla y aparece en la lista de reglas activas.} \\ \hline
+
+		\multirow{6}{*}{2} & \multicolumn{3}{l}{\textbf{Nombre:}  Creación de regla en estado inactivo} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema debe permitir al usuario crear una regla sin activación.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Seleccionar “Nueva regla”.\\
+			2. Completar los campos de forma correcta.\\
+			3. No activar la opción “Activar automáticamente”.\\
+			4. Guardar.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema notifica al usuario que se ha creado correctamente la regla pero que el estado de la misma es inactivo.} \\ \hline
+
+		\multirow{6}{*}{3} & \multicolumn{3}{l}{\textbf{Nombre:}  Creación de regla con datos incorrectos} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema debe ser capaz de no crear una regla si los datos proporcionados por el usuario son incorrectos.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Seleccionar “Nueva regla”.\\
+			2. Completar los campos.\\
+			3. Seleccionar un evento no existente.\\
+			4. Guardar.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema notifica al usuario que la regla que intenta crear tiene datos incoherentes y le permite volver a intentar.} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection{Caso de uso: Desactivar Reglas Automatizadas}
+
+\begin{table}[H]
+	\centering
+	\renewcommand{\arraystretch}{1.5}
+	\setlength{\tabcolsep}{6pt}
+
+	\begin{tabular}{>{\centering\arraybackslash}m{1.0cm}
+			>{\centering\arraybackslash}m{4cm}
+			>{\centering\arraybackslash}m{5.5cm}
+			>{\centering\arraybackslash}m{4cm}}
+		\toprule
+		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
+		\midrule
+		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Desactivar regla temporalmente} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom Validar que se cambie de estado activo a inactivo.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Seleccionar regla al azar en la lista de reglas activas.\\
+			2. Hacer click en “Desactivar”.\\
+			3. Confirmar que se quiere desactivar la regla.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema cambia el estado de la regla a inactiva.} \\ \hline
+
+		\multirow{6}{*}{2} & \multicolumn{3}{l}{\textbf{Nombre:}  Reactivación de regla} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom Verificar que se cambie de estado de inactivo a activo.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Seleccionar regla al azar en la lista de reglas inactivas.\\
+			2. Hacer click en “Activar”.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema cambia el estado de la regla a activa.} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection{Caso de uso: Cancelar Acción Automatización Programada}
+
+\begin{table}[H]
+	\centering
+	\renewcommand{\arraystretch}{1.5}
+	\setlength{\tabcolsep}{6pt}
+
+	\begin{tabular}{>{\centering\arraybackslash}m{1.0cm}
+			>{\centering\arraybackslash}m{4cm}
+			>{\centering\arraybackslash}m{5.5cm}
+			>{\centering\arraybackslash}m{4cm}}
+		\toprule
+		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
+		\midrule
+		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Cancelación de acción} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom Validar anulación de acción no ejecutada.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Filtrar por “Acciones Programadas”.\\
+			2. Seleccionar una acción.\\
+			3. Hacer click en “Cancelar”.\\
+			4. Confirmar.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema actualiza el estado a “Cancelado” y elimina el cronograma.} \\ \hline
+
+		\multirow{6}{*}{2} & \multicolumn{3}{l}{\textbf{Nombre:}  Cancelación solicitada por usuario} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom Verificar el flujo de aprobación para solicitudes.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Como usuario, solicitar cancelación de acción.\\
+			2. Como administrador, revisar solicitud en cola.\\
+			3. Aprobar.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema debe registrar que esta cancelada la solicitud del usuario en el historial.} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection{Caso de uso: Automatizar Mensaje por Creación de Cuenta}
+
+\begin{table}[H]
+	\centering
+	\renewcommand{\arraystretch}{1.5}
+	\setlength{\tabcolsep}{6pt}
+
+	\begin{tabular}{>{\centering\arraybackslash}m{1.0cm}
+			>{\centering\arraybackslash}m{4cm}
+			>{\centering\arraybackslash}m{5.5cm}
+			>{\centering\arraybackslash}m{4cm}}
+		\toprule
+		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
+		\midrule
+		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Creación exitosa de mensaje de bienvenida} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema debe poder crear una regla para enviar mensaje automático al crear cuenta.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Seleccionar evento que hace referencia a la creación de cuenta.\\
+			2. Configurar acción de enviar mail de bienvenida.\\
+			3. Seleccionar la plantilla correcta.\\
+			4. Establecer el canal de comunicación email.\\
+			5. Activar regla.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema le notifica al usuario que la regla fue activada correctamente.} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection{Caso de uso: Automatizar aviso de expiración de servicio}
+
+\begin{table}[H]
+	\centering
+	\renewcommand{\arraystretch}{1.5}
+	\setlength{\tabcolsep}{6pt}
+
+	\begin{tabular}{>{\centering\arraybackslash}m{1.0cm}
+			>{\centering\arraybackslash}m{4cm}
+			>{\centering\arraybackslash}m{5.5cm}
+			>{\centering\arraybackslash}m{4cm}}
+		\toprule
+		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
+		\midrule
+		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Configuración de recordatorio por vencimiento} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom Verificar la creación de regla para avisar 5 días antes de la expiración.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Seleccionar evento “Vencimiento de servicio”.\\
+			2. Establecer 5 días previos.\\
+			3. Agregar destinatario secundario.\\
+			4. Activar regla.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema le notifica al usuario que la regla fue activada.} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection{Caso de uso: Crear evento de difusión de información}
+
+\begin{table}[H]
+	\centering
+	\renewcommand{\arraystretch}{1.5}
+	\setlength{\tabcolsep}{6pt}
+
+	\begin{tabular}{>{\centering\arraybackslash}m{1.0cm}
+			>{\centering\arraybackslash}m{4cm}
+			>{\centering\arraybackslash}m{5.5cm}
+			>{\centering\arraybackslash}m{4cm}}
+		\toprule
+		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
+		\midrule
+		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Configuración de evento de difusión informativa} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom Verificar la creación de una regla para difundir información a un segmento.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Seleccionar evento “Difusión de novedades”.\\
+			2. Elegir plantilla informativa disponible.\\
+			3. Seleccionar canal de envío (correo o push).\\
+			4. Definir segmento destinatario.\\
+			5. Activar regla.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema informa que la regla fue creada exitosamente y queda activa.} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\newpage
+
+\section{Módulo de Análisis y Reportes}
+Ofrece herramientas visuales para analizar campañas, aplicar filtros y generar reportes exportables. Es clave para la toma de decisiones basada en datos.
+
+Seguidamente, se presentan los casos de prueba asociados.
+
+\subsection{Caso de uso: Generar Reporte de Segmentación}
+
+\begin{table}[H]
+	\centering
+	\renewcommand{\arraystretch}{1.5}
+	\setlength{\tabcolsep}{6pt}
+
+	\begin{tabular}{>{\centering\arraybackslash}m{1.0cm}
+			>{\centering\arraybackslash}m{4cm}
+			>{\centering\arraybackslash}m{5.5cm}
+			>{\centering\arraybackslash}m{4cm}}
+		\toprule
+		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
+		\midrule
+		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Generar reporte básico de segmentación} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom Generar un reporte simple de segmentación usando criterios básicos.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Acceder a 'Reporte de segmentación'.\\
+			2. Seleccionar un criterio único (por ejemplo: edad).\\
+			3. Confirmar.\\
+			4. Explorar la visualización generada.\\
+			5. Exportar el reporte a PDF.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema genera correctamente el reporte y permite su exportación.} \\
+		\hline
+		\multirow{6}{*}{2} & \multicolumn{3}{l}{\textbf{Nombre:}  Aplicar filtros cruzados en reporte de segmentación} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom Generar reporte aplicando múltiples filtros combinados para segmentación compleja.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Acceder a 'Reporte de segmentación'.\\
+			2. Seleccionar múltiples criterios (edad + ubicación + comportamiento).\\
+			3. Confirmar y revisar los resultados.\\
+			4. Exportar reporte en Excel.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema aplica correctamente los filtros y genera un reporte combinado exportable.} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection{Caso de uso: Evaluar Efectividad de Campañas}
+
+\begin{table}[H]
+	\centering
+	\renewcommand{\arraystretch}{1.5}
+	\setlength{\tabcolsep}{6pt}
+
+	\begin{tabular}{>{\centering\arraybackslash}m{1.0cm}
+			>{\centering\arraybackslash}m{4cm}
+			>{\centering\arraybackslash}m{5.5cm}
+			>{\centering\arraybackslash}m{4cm}}
+		\toprule
+		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
+		\midrule
+		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Evaluar efectividad de una campaña individual} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom Consultar métricas de una campaña específica para evaluar su rendimiento.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Acceder a 'Reporte de campaña'.\\
+			2. Seleccionar una campaña de la lista.\\
+			3. Visualizar métricas de apertura, clics y conversiones.\\
+			4. Exportar los resultados.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom Se muestran correctamente las métricas asociadas y se puede exportar el reporte.} \\
+		\hline
+		\multirow{6}{*}{2} & \multicolumn{3}{l}{\textbf{Nombre:}  Comparar efectividad de dos campañas} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom Comparar métricas entre dos campañas distintas desde la misma vista.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Acceder a 'Reporte de campaña'.\\
+			2. Seleccionar dos campañas.\\
+			3. Activar modo de visualización comparativa.\\
+			4. Revisar gráficas y exportar comparativo.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema muestra correctamente la comparación entre campañas y permite exportarla.} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection{Caso de uso: Configurar Reportes Recurrentes}
+
+\begin{table}[H]
+	\centering
+	\renewcommand{\arraystretch}{1.5}
+	\setlength{\tabcolsep}{6pt}
+
+	\begin{tabular}{>{\centering\arraybackslash}m{1.0cm}
+			>{\centering\arraybackslash}m{4cm}
+			>{\centering\arraybackslash}m{5.5cm}
+			>{\centering\arraybackslash}m{4cm}}
+		\toprule
+		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
+		\midrule
+		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Programar reporte recurrente semanal} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom Automatizar la generación semanal de un reporte existente.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Seleccionar un reporte generado previamente.\\
+			2. Indicar frecuencia semanal.\\
+			3. Definir envío por correo.\\
+			4. Confirmar programación.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema programa correctamente el envío automático semanal del reporte.} \\
+		\hline
+		\multirow{6}{*}{2} & \multicolumn{3}{l}{\textbf{Nombre:}  Modificar frecuencia de reporte recurrente} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom Actualizar la frecuencia de envío de un reporte recurrente ya configurado.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Acceder al reporte programado.\\
+			2. Editar configuración de frecuencia.\\
+			3. Cambiar de semanal a mensual.\\
+			4. Confirmar cambios.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema actualiza la configuración de la recurrencia y notifica la modificación.} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection{Caso de uso: Exportar Reporte Personalizado}
+
+\begin{table}[H]
+	\centering
+	\renewcommand{\arraystretch}{1.5}
+	\setlength{\tabcolsep}{6pt}
+
+	\begin{tabular}{>{\centering\arraybackslash}m{1.0cm}
+			>{\centering\arraybackslash}m{4cm}
+			>{\centering\arraybackslash}m{5.5cm}
+			>{\centering\arraybackslash}m{4cm}}
+		\toprule
+		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
+		\midrule
+		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Exportar solo gráficos de un reporte} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom Exportar únicamente los gráficos incluidos en un reporte visualizado.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Acceder a 'Exportar personalizado'.\\
+			2. Seleccionar solo los gráficos del reporte.\\
+			3. Definir formato de exportación (PDF).\\
+			4. Descargar el archivo generado.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El archivo generado contiene únicamente los gráficos seleccionados del reporte.} \\
+		\hline
+		\multirow{6}{*}{2} & \multicolumn{3}{l}{\textbf{Nombre:}  Exportar métricas específicas de un reporte} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom Seleccionar y exportar únicamente las métricas numéricas del reporte.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Acceder a 'Exportar personalizado'.\\
+			2. Seleccionar solo la sección de métricas (números de apertura y clics).\\
+			3. Descargar en formato CSV.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El archivo exportado incluye únicamente los valores métricos seleccionados.} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection{Caso de uso: Visualizar Historial de Reportes Generados}
+
+\begin{table}[H]
+	\centering
+	\renewcommand{\arraystretch}{1.5}
+	\setlength{\tabcolsep}{6pt}
+
+	\begin{tabular}{>{\centering\arraybackslash}m{1.0cm}
+			>{\centering\arraybackslash}m{4cm}
+			>{\centering\arraybackslash}m{5.5cm}
+			>{\centering\arraybackslash}m{4cm}}
+		\toprule
+		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
+		\midrule
+		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Consultar historial y exportar reporte anterior} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom Acceder al historial de reportes y exportar uno previamente generado.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Acceder a 'Historial de reportes'.\\
+			2. Seleccionar un reporte de la lista.\\
+			3. Exportar en formato Excel.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema permite acceder y exportar correctamente el reporte seleccionado del historial.} \\
+		\hline
+		\multirow{6}{*}{2} & \multicolumn{3}{l}{\textbf{Nombre:}  Duplicar reporte desde historial} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom Guardar un reporte del historial como nuevo para futuras modificaciones.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Ingresar al historial de reportes.\\
+			2. Seleccionar un reporte.\\
+			3. Usar la opción 'Guardar como nuevo'.\\
+			4. Asignar un nuevo nombre.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema crea una copia del reporte y lo deja disponible para edición.} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection{Caso de uso: Aplicar filtro y comparar campañas}
+
+\begin{table}[H]
+	\centering
+	\renewcommand{\arraystretch}{1.5}
+	\setlength{\tabcolsep}{6pt}
+
+	\begin{tabular}{>{\centering\arraybackslash}m{1.0cm}
+			>{\centering\arraybackslash}m{4cm}
+			>{\centering\arraybackslash}m{5.5cm}
+			>{\centering\arraybackslash}m{4cm}}
+		\toprule
+		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
+		\midrule
+		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Consultar historial y exportar reporte anterior} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom Comparar métricas de dos campañas aplicando filtros por segmento.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Acceder a un reporte generado.\\
+			2. Aplicar filtro por segmento.\\
+			3. Seleccionar dos campañas.\\
+			4. Visualizar la comparación.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom Se muestran correctamente las métricas comparadas en una visualización conjunta.} \\
+		\hline
+		\multirow{6}{*}{2} & \multicolumn{3}{l}{\textbf{Nombre:}  Restablecer filtros en un reporte comparativo} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom Eliminar todos los filtros aplicados y restablecer vista original del reporte.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Acceder a un reporte generado con filtros activos.\\
+			2. Presionar 'Restablecer filtros'.\\
+			3. Confirmar la acción.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema elimina todos los filtros y restablece el reporte a su estado original.} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection{Caso de uso: Gestionar Reportes con Inconsistencias}
+
+\begin{table}[H]
+	\centering
+	\renewcommand{\arraystretch}{1.5}
+	\setlength{\tabcolsep}{6pt}
+
+	\begin{tabular}{>{\centering\arraybackslash}m{1.0cm}
+			>{\centering\arraybackslash}m{4cm}
+			>{\centering\arraybackslash}m{5.5cm}
+			>{\centering\arraybackslash}m{4cm}}
+		\toprule
+		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
+		\midrule
+		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Detectar y corregir reporte con inconsistencias} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom Gestionar un reporte que presenta inconsistencias de datos y solicitar su regeneración.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Acceder al módulo de reportes.\\
+			2. Identificar un reporte marcado como inconsistente.\\
+			3. Seleccionar la opción de 'Regenerar'.\\
+			4. Confirmar operación.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema regenera el reporte y notifica si se resolvió la inconsistencia.} \\
+		\hline
+		\multirow{6}{*}{2} & \multicolumn{3}{l}{\textbf{Nombre:}  Corregir datos fuente antes de regenerar reporte} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom Editar manualmente los datos fuente antes de regenerar un reporte con errores.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Acceder a reporte inconsistente.\\
+			2. Seleccionar opción de editar datos fuente.\\
+			3. Corregir errores detectados (duplicados, vacíos).\\
+			4. Confirmar regeneración del reporte.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema procesa los datos corregidos y genera un reporte sin inconsistencias.} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\newpage
+
+\section{Módulo de Seguridad y Roles}
+Este módulo controla el acceso al sistema mediante roles y permisos. Incluye autenticación, auditoría y trazabilidad de acciones.
+
+A continuación, se describen los casos de prueba identificados para garantizar su correcto funcionamiento.
+
+\subsection{Caso de uso: Crear Rol de Sistema}
+
+\begin{table}[H]
+	\centering
+	\renewcommand{\arraystretch}{1.5}
+	\setlength{\tabcolsep}{6pt}
+
+	\begin{tabular}{>{\centering\arraybackslash}m{1.0cm}
+			>{\centering\arraybackslash}m{4cm}
+			>{\centering\arraybackslash}m{5.5cm}
+			>{\centering\arraybackslash}m{4cm}}
+		\toprule
+		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
+		\midrule
+		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Creación de rol con permisos válidos} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema debe ser capaz de crear correctamente un rol con conjunto completo de permisos.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Acceder a la sección de gestión de roles como administrador.\\
+			2. Seleccionar la opción referida como creación de rol.\\
+			3. Ingresar los campos válidos.\\
+			4. Guardar.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema muestra al usuario que el rol se ha creado correctamente y aparece en la lista de roles.} \\ \hline
+
+		\multirow{6}{*}{2} & \multicolumn{3}{l}{\textbf{Nombre:}  Creación de rol con nombre duplicado} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema debe validar que el nombre sea único y, en caso contrario, imposibilitar al usuario de la creación del rol.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Acceder a la sección de gestión de roles como administrador.\\
+			2. Seleccionar la opción referida como creación de rol.\\
+			3. Ingresar los campos válidos y el mismo nombre que un rol existente.\\
+			4. Guardar.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema muestra un error explicando al usuario que debe cambiar el nombre porque este ya existe en la lista de roles.} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection{Caso de uso: Editar Rol de Sistema}
+
+\begin{table}[H]
+	\centering
+	\renewcommand{\arraystretch}{1.5}
+	\setlength{\tabcolsep}{6pt}
+
+	\begin{tabular}{>{\centering\arraybackslash}m{1.0cm}
+			>{\centering\arraybackslash}m{4cm}
+			>{\centering\arraybackslash}m{5.5cm}
+			>{\centering\arraybackslash}m{4cm}}
+		\toprule
+		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
+		\midrule
+		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Actualización de permisos de rol} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema debe ser capaz de posibilitar al usuario la modificación de permisos de un rol.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Acceder a la sección de gestión de roles como administrador.\\
+			2. Seleccionar un rol al azar.\\
+			3. Agregar permiso “Gestión de usuarios”.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema muestra al usuario que el rol se ha actualizado, y los usuarios con este rol deben ver el cambio inmediatamente.} \\ \hline
+
+		\multirow{6}{*}{2} & \multicolumn{3}{l}{\textbf{Nombre:}  Cancelación de edición de rol} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema debe permitir al usuario deshacer los cambios en la modificación de un rol.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Acceder a la sección de gestión de roles como administrador.\\
+			2. Editar un rol al azar.\\
+			3. Borrar el campo descripción.\\
+			4. Cancelar.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema no debería impactar el cambio producido, por no ser guardado. Debería verse el rol tal cual estaba antes de la modificación.} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection{Caso de uso: Eliminar Rol de Sistema}
+
+\begin{table}[H]
+	\centering
+	\renewcommand{\arraystretch}{1.5}
+	\setlength{\tabcolsep}{6pt}
+
+	\begin{tabular}{>{\centering\arraybackslash}m{1.0cm}
+			>{\centering\arraybackslash}m{4cm}
+			>{\centering\arraybackslash}m{5.5cm}
+			>{\centering\arraybackslash}m{4cm}}
+		\toprule
+		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
+		\midrule
+		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Eliminación de un rol sin usuarios asignados} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema debe ser capaz de posibilitar al usuario, administrador, borrar roles sin usuarios asociados.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Acceder a la sección de gestión de roles como administrador.\\
+			2. Seleccionar un rol con 0 usuarios asignados.\\
+			3. Hacer click en “Eliminar”.\\
+			4. Confirmar la eliminación.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema informa al usuario que el rol fue eliminado y no aparece el rol en la lista de roles.} \\ \hline
+
+		\multirow{6}{*}{2} & \multicolumn{3}{l}{\textbf{Nombre:}  Eliminación de un rol con usuarios asignados} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema no debe ser capaz de borrar roles con usuarios asociados.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Acceder a la sección de gestión de roles como administrador.\\
+			2. Seleccionar un rol con al menos un usuario asignado.\\
+			3. Hacer click en “Eliminar”.\\
+			4. Confirmar la eliminación.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema informa al usuario que no puede eliminar el rol porque existen usuarios asignados.} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection{Caso de uso: Asignar rol a usuario}
+
+\begin{table}[H]
+	\centering
+	\renewcommand{\arraystretch}{1.5}
+	\setlength{\tabcolsep}{6pt}
+
+	\begin{tabular}{>{\centering\arraybackslash}m{1.0cm}
+			>{\centering\arraybackslash}m{4cm}
+			>{\centering\arraybackslash}m{5.5cm}
+			>{\centering\arraybackslash}m{4cm}}
+		\toprule
+		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
+		\midrule
+		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Asignación de varios roles a usuario} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema debe ser capaz de posibilitar asignar varios roles a un usuario.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Acceder a la sección de gestión de usuarios como administrador.\\
+			2. Seleccionar un usuario.\\
+			3. Asignar dos roles diferentes.\\
+			4. Guardar.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema debe guardar al usuario y debe mostrar que tiene dos roles asignados.} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection{Caso de uso: Modificar Permisos de Usuario}
+
+\begin{table}[H]
+	\centering
+	\renewcommand{\arraystretch}{1.5}
+	\setlength{\tabcolsep}{6pt}
+
+	\begin{tabular}{>{\centering\arraybackslash}m{1.0cm}
+			>{\centering\arraybackslash}m{4cm}
+			>{\centering\arraybackslash}m{5.5cm}
+			>{\centering\arraybackslash}m{4cm}}
+		\toprule
+		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
+		\midrule
+		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Asignar un permiso diferente al que ya tiene un usuario} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema debe ser capaz de posibilitar asignar un rol diferente a un usuario con un rol asignado previamente.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Acceder a la sección de gestión de usuarios como administrador.\\
+			2. Seleccionar un usuario con rol asignado.\\
+			3. Asignar un rol diferente.\\
+			4. Guardar.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema debe modificar el rol del usuario que se ve afectado.} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection{Caso de uso: Revocar Acceso de Usuario}
+
+\begin{table}[H]
+	\centering
+	\renewcommand{\arraystretch}{1.5}
+	\setlength{\tabcolsep}{6pt}
+
+	\begin{tabular}{>{\centering\arraybackslash}m{1.0cm}
+			>{\centering\arraybackslash}m{4cm}
+			>{\centering\arraybackslash}m{5.5cm}
+			>{\centering\arraybackslash}m{4cm}}
+		\toprule
+		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
+		\midrule
+		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Revocar acceso a usuario} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema debe permitir al administrador revocar el acceso a un usuario.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Acceder a la sección de gestión de usuarios como administrador.\\
+			2. Seleccionar un usuario con rol asignado.\\
+			3. Seleccionar la opción llamada "revocar acceso".\\
+			4. Guardar.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema modifica el acceso a ese usuario instantáneamente y no le permite acceder al sistema.} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection{Caso de uso: Detectar Acceso No Autorizado}
+
+\begin{table}[H]
+	\centering
+	\renewcommand{\arraystretch}{1.5}
+	\setlength{\tabcolsep}{6pt}
+
+	\begin{tabular}{>{\centering\arraybackslash}m{1.0cm}
+			>{\centering\arraybackslash}m{4cm}
+			>{\centering\arraybackslash}m{5.5cm}
+			>{\centering\arraybackslash}m{4cm}}
+		\toprule
+		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
+		\midrule
+		\multirow{5}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:} Ingresar a una sección del sistema con un usuario que no tiene permisos} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema no debe permitir al usuario acceder a una sección sin permisos necesarios para ello.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Acceder a la sección de gestión de usuarios como usuario colaborador.\\
+			2. Intentar ingresar a la sección de gestión de roles.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema no deja ingresar al usuario a la sección y le informa que no tiene los permisos suficientes.} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection{Caso de uso: Automatizar Eliminación de Roles por Inactividad}
+
+\begin{table}[H]
+	\centering
+	\renewcommand{\arraystretch}{1.5}
+	\setlength{\tabcolsep}{6pt}
+
+	\begin{tabular}{>{\centering\arraybackslash}m{1.0cm}
+			>{\centering\arraybackslash}m{4cm}
+			>{\centering\arraybackslash}m{5.5cm}
+			>{\centering\arraybackslash}m{4cm}}
+		\toprule
+		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
+		\midrule
+		\multirow{4}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:} Tener un rol sin actividad por 30 días} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema debe eliminar el rol al no tener actividad por 30 días.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Acceder a la sección de gestión de roles como usuario administrador.\\
+			2. Crear un rol.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema elimina el rol después de pasados los 30 días sin tener actividad.} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection{Caso de uso: Auditar Cambios de Permisos}
+
+\begin{table}[H]
+	\centering
+	\renewcommand{\arraystretch}{1.5}
+	\setlength{\tabcolsep}{6pt}
+
+	\begin{tabular}{>{\centering\arraybackslash}m{1.0cm}
+			>{\centering\arraybackslash}m{4cm}
+			>{\centering\arraybackslash}m{5.5cm}
+			>{\centering\arraybackslash}m{4cm}}
+		\toprule
+		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
+		\midrule
+		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:} Acceder a la lista de cambios} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema debe mostrar todos los cambios que se han realizado sobre el módulo de permisos.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Acceder a la sección de auditoría como usuario administrador.\\
+			2. Acceder a la lista de logs.\\
+			3. Filtrar por "Cambios de permisos".
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema muestra al usuario la lista de todas las modificaciones que se han realizado sobre los permisos del sistema.} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection{Caso de uso: Consultar Permisos Asignados}
+
+\begin{table}[H]
+	\centering
+	\renewcommand{\arraystretch}{1.5}
+	\setlength{\tabcolsep}{6pt}
+
+	\begin{tabular}{>{\centering\arraybackslash}m{1.0cm}
+			>{\centering\arraybackslash}m{4cm}
+			>{\centering\arraybackslash}m{5.5cm}
+			>{\centering\arraybackslash}m{4cm}}
+		\toprule
+		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
+		\midrule
+		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:} Exportación de matriz de permisos} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema debe ser capaz de generar reportes de acceso.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Acceder a la sección de gestión de usuarios como administrador.\\
+			2. Seleccionar un usuario.\\
+			3. Seleccionar "exportar roles".\\
+			4. Elegir el formato PDF.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema descarga en la máquina local un archivo PDF con los accesos del rol.} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection{Caso de uso: Auditar Accesos}
+
+\begin{table}[H]
+	\centering
+	\renewcommand{\arraystretch}{1.5}
+	\setlength{\tabcolsep}{6pt}
+
+	\begin{tabular}{>{\centering\arraybackslash}m{1.0cm}
+			>{\centering\arraybackslash}m{4cm}
+			>{\centering\arraybackslash}m{5.5cm}
+			>{\centering\arraybackslash}m{4cm}}
+		\toprule
+		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
+		\midrule
+		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:} Búsqueda en logs de acceso} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema debe ser capaz de mostrar los logs de accesos.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Acceder a la sección de gestión de logs como administrador.\\
+			2. Seleccionar los filtros: “Accesos fallidos”.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema muestra la lista de logs de accesos fallidos.} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection{Caso de uso: Clonar permisos entre usuarios}
+
+\begin{table}[H]
+	\centering
+	\renewcommand{\arraystretch}{1.5}
+	\setlength{\tabcolsep}{6pt}
+
+	\begin{tabular}{>{\centering\arraybackslash}m{1.0cm}
+			>{\centering\arraybackslash}m{4cm}
+			>{\centering\arraybackslash}m{5.5cm}
+			>{\centering\arraybackslash}m{4cm}}
+		\toprule
+		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
+		\midrule
+		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:} Clonación de permisos de usuario} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema debe ser capaz de copiar los permisos de un usuario y asignarlos a otro.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Acceder a la sección de gestión de usuarios como administrador.\\
+			2. Seleccionar un usuario con permisos.\\
+			3. Seleccionar "copiar permiso".\\
+			4. Seleccionar usuario de destino.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema notifica al usuario que los permisos fueron copiados exitosamente y el usuario destino posee el mismo subconjunto de permisos que el usuario origen.} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+
+\end{document}
