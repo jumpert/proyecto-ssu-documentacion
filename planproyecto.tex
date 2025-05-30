@@ -1,0 +1,170 @@
+\documentclass[12pt,a4paper]{article}
+
+% --------------------------------------------------
+%            PACKAGES YOU'LL ACTUALLY USE
+% --------------------------------------------------
+\usepackage[utf8]{inputenc}   % allow ñ, á, ü…
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}          % better Latin Modern fonts
+\usepackage{geometry}         % sane margins
+\geometry{margin=2.5cm}
+\usepackage{graphicx}         % \includegraphics
+\usepackage{caption}          % nicer figure/table captions
+\usepackage{booktabs}         % professional-looking tables
+\usepackage{hyperref}         % clickable TOC / refs
+\usepackage[table,xcdraw]{xcolor}
+\usepackage{multirow}
+\usepackage{colortbl} % colored tables
+\usepackage{setspace}    % Para interlineado
+\usepackage{titling}     % Para personalizar título
+\hypersetup{colorlinks=true, allcolors=blue}
+\setcounter{secnumdepth}{3}   % number sections down to subsubsection
+\setcounter{tocdepth}{3}      % show same depth in TOC
+
+% --------------------------------------------------
+%                 TITLE-PAGE DATA
+% --------------------------------------------------
+\begin{document}
+\begin{titlepage}
+  \begin{center}
+    \vfill
+
+    % Logo (ajusta el ancho según sea necesario)
+    \includegraphics[width=0.6\textwidth]{images/logo-ucu.png}\\[3cm]
+
+    \textsc{\LARGE Universidad Católica del Uruguay}\\[0.2cm]
+   % \textsc{\Large Facultad de Ciencias y Tecnología}\\[2cm]
+    \vspace{0,7cm}
+    {\Huge \bfseries Sistema de Segmentación de Usuarios}\\[0.5cm]
+    {\Large Plan de Proyecto}\\[6cm]
+    
+    \textbf{Autores:} 
+    Juan Lupi\\ 
+    Juan Perez \\ 
+    Rodrigo Jauregui\\
+    Sofía Pareja \\ 
+    Tomás Silva\\ 
+    
+    \vspace{0,3cm}
+    \textbf{Tutor:} Sebastián Feirres\\
+    \vspace{0,3cm}
+    \textbf{Carrera:} Ingeniería en Informática\\[2cm]
+
+    \vfill
+
+    Montevideo, \today
+  \end{center}
+\end{titlepage}
+%---------------------------------
+%              AUTOMATIC TABLE OF CONTENTS
+% --------------------------------------------------
+\tableofcontents
+\newpage      % start first real page on a fresh sheet
+
+% --------------------------------------------------
+%                    SECTIONS
+% --------------------------------------------------
+\section{Historial de revisiones}
+    \begin{table}[htbp]
+       \centering
+       \renewcommand{\arraystretch}{1.6}
+       \setlength{\tabcolsep}{10pt}
+       \rowcolors{2}{gray!10}{white} % Filas alternadas
+       \begin{tabular}{>{\centering\arraybackslash}c
+                    >{\centering\arraybackslash}m{5,5cm}
+                    >{\centering\arraybackslash}c
+                    >{\centering\arraybackslash}m{4cm}}
+        \toprule
+        %\rowcolor{gray!30}
+        \textbf {Versión} & \textbf {Descripción} & \textbf {Fecha} & \textbf{Autor} \\
+        \midrule
+        1.0 & Desarrollo inicial del documento & 03/05/2025 & Rodrigo Jauregui, Sofía Pareja \\
+        1.1 & Completar Gestión de Proyecto e Hitos y objetivos del proyecto & 17/05/2025 & Juan Pérez \\
+        1.1 & Cambios en tipografía y carátula & 17/05/2025 & Juan Lupi \\
+        1.2 & Cambios de conceptos & 24/05/2025 & Tomás Silva \\
+        \bottomrule
+      \end{tabular}
+      \caption{ Historial de revisiones }
+      \label{tab:historial}
+    \end{table}
+
+
+\section{Introducción}
+\label{sec:intro}
+En este documento se establecerá el plan que regirá durante el transcurso del proyecto. Se describen las distintas
+decisiones en cuanto a la metodología a utilizar en el mismo, y el cronograma de tareas de alto nivel que el equipo seguirá.
+Por último, se detallan los distintos criterios de aceptación acordados con el cliente para verificar y validar el resultado del proyecto. 
+
+Están consideradas variaciones hasta cierta medida en el plan de proyecto, demandando su registro continuo en este documento junto a los ajustes necesarios.
+Pero incluso dada esta consideración, es responsabilidad personal del equipo el respetar el plan presentado en este documento.
+
+A continuación, comenzamos detallando la gestión en sí del proyecto.
+
+\section{Gestión del Proyecto}
+\label{sec:gestion}
+Su objetivo principal es procurar que los entregables se completen en forma ordenada, dentro de los plazos previstos y con la calidad esperada. 
+Una buena gestión permite también responder a cambios, repartir responsabilidades de forma equitativa y mantener una comunicación clara dentro del equipo y con las personas involucradas externas.
+
+Dado que el proyecto tendrá una duración aproximada de un año, se optará por una gestión basada en metodologías ágiles, permitiendo organizar el trabajo en forma iterativa y flexible. 
+El equipo implementará un enfoque propio basado en la metodología SCRUM, sin llegar a serlo en su totalidad, organizando el desarrollo en sprints de dos semanas, lo que facilitará la planificación, revisión y adaptación continua de las tareas. 
+
+A continuación, se definirán los 5 puntos de gestión que el equipo consideró más importantes, como la gestión de las reuniones, de las tareas, la organización y los roles, gestión de los cambios y finalmente la revisión de los objetivos.
+
+\subsection{Gestión de Reuniones}
+\label{subsec:reuniones}
+En cuanto a reuniones, el equipo ha determinado fijar dos reuniones semanales de seguimiento que tendrán como objetivo evaluar el avance del 
+proyecto,detectar bloqueos y tomar decisiones en equipo.
+Estas reuniones son las siguientes:
+\begin{itemize}
+    \item Sábados a las 16:00 hs. reunión interna del equipo para evaluar avances, revisar tareas, y resolver bloqueos.
+    \item Miércoles a las 21:30 hs. reunión con el tutor académico para presentar el progreso, validar decisiones y recibir devoluciones.
+\end{itemize}
+
+Ambas reuniones se llevarán a cabo por Discord, permitiendo flexibilidad para participar a distancia. Eventualmente, podrán realizarse encuentros presenciales si se considera necesario por parte del equipo o el tutor.
+
+A su vez, se establecerá una agenda previa de cada reunión y se asignará un responsable de tomar notas para registrar los puntos tratados, decisiones tomadas y tareas a realizar.
+
+Además de estas reuniones semanales, también se realizarán reuniones esporádicas con el cliente, a medida que sea necesario aclarar dudas, presentar y validar avances.
+
+\subsection{Gestión de Tareas}
+\label{subsec:tareas}
+La gestión de tareas del proyecto se realizará utilizando la herramienta Jira, la cual nos permite un control del trabajo colaborativo, la planificación iterativa y el seguimiento de los avances.
+Se crearán Épicas, que representan fases del proyecto o bloques funcionales, y que se dividen en tareas y subtareas específicas que permiten un control más granular. Cada tarea o subtarea será asignada a un miembro del equipo, con un estado definido y un nivel de prioridad.
+
+Las tareas de Jira tendrán prioridad asignada para asegurar que las actividades más importantes sean abordadas primero, permitiendo así una mejor planificación y cumplimiento de los objetivos del sprint.
+
+Se utilizará Jira para registrar, priorizar y organizar las tareas del proyecto. Cada sprint tendrá una planificación inicial donde se definirán los objetivos concretos, y al cierre de cada iteración se realizará una revisión del trabajo completado. 
+La estimación de tareas se realizará mediante la técnica de puntos de historia, utilizando Planning Poker como dinámica para lograr consenso.
+
+Por otro lado, para poder documentar todas aquellas decisiones importantes, próximos pasos y temas tratados en reuniones utilizaremos Confluence, asegurando la precisa documentación de los avances y puntos claves con claridad, para lograr una continuidad del trabajo entre semanas.\\
+
+\subsection{Gestión compartida y rotación de roles}
+\label{subsec:roles}
+La gestión del proyecto será asumida en conjunto por todos los integrantes, fomentando la rotación de roles como facilitador, responsable del seguimiento de tareas o encargado de documentación.
+ Esta dinámica permitirá que todos ganen experiencia en distintas áreas del ciclo de vida del software y evitará la sobrecarga de responsabilidades en una sola persona.
+
+\subsection{Gestión de Cambios}
+\label{subsec:cambios}
+Los cambios en los requisitos serán evaluados en función de su impacto y de la capacidad real del equipo para abordarlos. Los cambios se discutirán en reunión, se documentarán en Confluence y, 
+si son aceptados, se incorporarán al backlog. 
+
+Para el desarrollo de código, se utilizará Bitbucket con ramas diferenciadas por funcionalidad, correcciones u otros criterios. Las tareas complejas podrán subirse como pull requests tipo DRAFT,
+permitiendo compartir el avance con el resto del equipo y recibir comentarios antes de finalizar.
+
+Todas los pull requests serán revisadas por otro integrante del equipo y deberán contar con comentarios aclaratorios, asegurando una cultura de revisión continua y colaboración técnica.
+
+\subsection{Revisión de Objetivos}
+\label{subsec:revision}
+El cumplimiento de los objetivos por sprint será supervisado por parejas rotativas, asignadas en cada reunión de equipo. Este sistema busca fomentar la responsabilidad compartida, mantener un control efectivo del avance y promover el compromiso colectivo.
+
+Habiendo desarrollado los puntos más importantes de la gestión de proyecto, continuaremos viendo cuales son los hitos y objetivos principales en la siguiente sección.
+% --------------------------------------------------
+%                    Hitos y Objetivos
+% --------------------------------------------------
+\section{Hitos y Objetivos}
+\label{sec:objetivos}
+Esta sección presenta una planificación general del proyecto dividida en fases e iteraciones. En ella se definen los principales objetivos y entregables esperados para cada etapa, permitiendo visualizar el progreso esperado y orientar el desarrollo hacia metas concretas. También se incluyen hitos relevantes como avances técnicos, validaciones parciales y mitigación de riesgos.
+
+A continuación presentaremos una tabla (Tabla 1) donde se pueden observar los objetivos e hitos principales que tendrá el sistema, organizados según la fase e iteración en la que se encuentra el sistema.
+
+\end{document}
