@@ -126,7 +126,7 @@ La solución propuesta consiste en un sistema que segmenta grupos de personas, c
 \end{figure}
 
 
-El S.C.C. crea segmentos de personas y coordina comunicaciones a realizar a los mismos, a su vez que el S.O.C. opera los distintos canales de comunicación disponibles para enviar las comunicaciones coordinadas. La separación en dos subsistemas se realiza para poder desacoplar la coordinación del envío de comunicaciones, y su comunicación se realiza por medio de colas de mensajes.
+El Subsistema Coordinador de Comunicaciones (a partir de ahora S.C.C.) crea segmentos de personas y coordina comunicaciones a realizar a los mismos, a su vez que el Subsistema Operador de Canales (a partir de ahora S.O.C.) opera los distintos canales de comunicación disponibles para enviar las comunicaciones coordinadas. La separación en dos subsistemas se realiza para poder desacoplar la coordinación del envío de comunicaciones, y su comunicación se realiza por medio de colas de mensajes.
 \par
 Visualizados en el diagrama anterior también encontramos los 4 servicios externos al sistema con los que este interopera. A continuación profundizamos sobre estos subsistemas.
 
@@ -220,7 +220,7 @@ Una vez enviado, se encola un mensaje con la información del trabajo a la cola 
 
 \subsection{Autenticación y Autorización}
 
-La autenticación se realiza mediante el servicio externo Keycloak. Keycloak se encarga de ofrecer el inicio de sesión al usuario y de generar tokens de autenticación con los roles del mismo. El flujo requiere que el middleware de autenticación compruebe la existencia de un token válido y en caso de no encontrarlo este redirecciona al usuario al formulario de inicio de sesión.\par
+La autenticación se realiza mediante el servicio externo Keycloak, este se encarga de ofrecer el inicio de sesión al usuario y de generar tokens de autenticación con los roles del mismo. El flujo requiere que el middleware de autenticación compruebe la existencia de un token válido y en caso de no encontrarlo este redirecciona al usuario al formulario de inicio de sesión.\par
 
 Una vez iniciada la sesión y provisto un token válido, el middleware permitirá que el usuario pueda acceder a los endpoints de la API. En estos se realiza la verificación de que el usuario posea el rol necesario para acceder a la operación expuesta por el endpoint.
 
