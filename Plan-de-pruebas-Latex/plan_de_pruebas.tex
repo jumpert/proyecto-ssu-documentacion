@@ -33,6 +33,12 @@
 % \geometry{a4paper, margin=2.5cm}
 % importar package para usar ejemplos
 \usepackage{amsthm}
+\usepackage{fancyhdr} 
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{Plan de pruebas}
+\lhead{Sistema de Segmentación de Usuarios}
+\rfoot{\thepage}
 
 % --------------------------------------------------
 %                 TITLE-PAGE DATA
@@ -970,6 +976,651 @@ Veamos ahora los casos de prueba diseñados para este módulo.
 	\end{tabular}
 \end{table}
 
+\newpage
+
+\section{Módulo de Análisis y Reportes}
+Ofrece herramientas visuales para analizar campañas, aplicar filtros y generar reportes exportables. Es clave para la toma de decisiones basada en datos.
+
+Seguidamente, se presentan los casos de prueba asociados.
+
+\subsection{Caso de uso: Generar Reporte de Segmentación}
+
+\begin{table}[H]
+	\centering
+	\renewcommand{\arraystretch}{1.5}
+	\setlength{\tabcolsep}{6pt}
+
+	\begin{tabular}{>{\centering\arraybackslash}m{1.0cm}
+			>{\centering\arraybackslash}m{4cm}
+			>{\centering\arraybackslash}m{5.5cm}
+			>{\centering\arraybackslash}m{4cm}}
+		\toprule
+		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
+		\midrule
+		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Generar reporte básico de segmentación} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom Generar un reporte simple de segmentación usando criterios básicos.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Acceder a 'Reporte de segmentación'.\\
+			2. Seleccionar un criterio único (por ejemplo: edad).\\
+			3. Confirmar.\\
+			4. Explorar la visualización generada.\\
+			5. Exportar el reporte a PDF.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema genera correctamente el reporte y permite su exportación.} \\
+		\hline
+		\multirow{6}{*}{2} & \multicolumn{3}{l}{\textbf{Nombre:}  Aplicar filtros cruzados en reporte de segmentación} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom Generar reporte aplicando múltiples filtros combinados para segmentación compleja.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Acceder a 'Reporte de segmentación'.\\
+			2. Seleccionar múltiples criterios (edad + ubicación + comportamiento).\\
+			3. Confirmar y revisar los resultados.\\
+			4. Exportar reporte en Excel.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema aplica correctamente los filtros y genera un reporte combinado exportable.} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection{Caso de uso: Evaluar Efectividad de Campañas}
+
+\begin{table}[H]
+	\centering
+	\renewcommand{\arraystretch}{1.5}
+	\setlength{\tabcolsep}{6pt}
+
+	\begin{tabular}{>{\centering\arraybackslash}m{1.0cm}
+			>{\centering\arraybackslash}m{4cm}
+			>{\centering\arraybackslash}m{5.5cm}
+			>{\centering\arraybackslash}m{4cm}}
+		\toprule
+		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
+		\midrule
+		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Evaluar efectividad de una campaña individual} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom Consultar métricas de una campaña específica para evaluar su rendimiento.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Acceder a 'Reporte de campaña'.\\
+			2. Seleccionar una campaña de la lista.\\
+			3. Visualizar métricas de apertura, clics y conversiones.\\
+			4. Exportar los resultados.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom Se muestran correctamente las métricas asociadas y se puede exportar el reporte.} \\
+		\hline
+		\multirow{6}{*}{2} & \multicolumn{3}{l}{\textbf{Nombre:}  Comparar efectividad de dos campañas} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom Comparar métricas entre dos campañas distintas desde la misma vista.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Acceder a 'Reporte de campaña'.\\
+			2. Seleccionar dos campañas.\\
+			3. Activar modo de visualización comparativa.\\
+			4. Revisar gráficas y exportar comparativo.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema muestra correctamente la comparación entre campañas y permite exportarla.} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection{Caso de uso: Configurar Reportes Recurrentes}
+
+\begin{table}[H]
+	\centering
+	\renewcommand{\arraystretch}{1.5}
+	\setlength{\tabcolsep}{6pt}
+
+	\begin{tabular}{>{\centering\arraybackslash}m{1.0cm}
+			>{\centering\arraybackslash}m{4cm}
+			>{\centering\arraybackslash}m{5.5cm}
+			>{\centering\arraybackslash}m{4cm}}
+		\toprule
+		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
+		\midrule
+		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Programar reporte recurrente semanal} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom Automatizar la generación semanal de un reporte existente.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Seleccionar un reporte generado previamente.\\
+			2. Indicar frecuencia semanal.\\
+			3. Definir envío por correo.\\
+			4. Confirmar programación.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema programa correctamente el envío automático semanal del reporte.} \\
+		\hline
+		\multirow{6}{*}{2} & \multicolumn{3}{l}{\textbf{Nombre:}  Modificar frecuencia de reporte recurrente} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom Actualizar la frecuencia de envío de un reporte recurrente ya configurado.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Acceder al reporte programado.\\
+			2. Editar configuración de frecuencia.\\
+			3. Cambiar de semanal a mensual.\\
+			4. Confirmar cambios.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema actualiza la configuración de la recurrencia y notifica la modificación.} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection{Caso de uso: Exportar Reporte Personalizado}
+
+\begin{table}[H]
+	\centering
+	\renewcommand{\arraystretch}{1.5}
+	\setlength{\tabcolsep}{6pt}
+
+	\begin{tabular}{>{\centering\arraybackslash}m{1.0cm}
+			>{\centering\arraybackslash}m{4cm}
+			>{\centering\arraybackslash}m{5.5cm}
+			>{\centering\arraybackslash}m{4cm}}
+		\toprule
+		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
+		\midrule
+		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Exportar solo gráficos de un reporte} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom Exportar únicamente los gráficos incluidos en un reporte visualizado.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Acceder a 'Exportar personalizado'.\\
+			2. Seleccionar solo los gráficos del reporte.\\
+			3. Definir formato de exportación (PDF).\\
+			4. Descargar el archivo generado.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El archivo generado contiene únicamente los gráficos seleccionados del reporte.} \\
+		\hline
+		\multirow{6}{*}{2} & \multicolumn{3}{l}{\textbf{Nombre:}  Exportar métricas específicas de un reporte} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom Seleccionar y exportar únicamente las métricas numéricas del reporte.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Acceder a 'Exportar personalizado'.\\
+			2. Seleccionar solo la sección de métricas (números de apertura y clics).\\
+			3. Descargar en formato CSV.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El archivo exportado incluye únicamente los valores métricos seleccionados.} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection{Caso de uso: Visualizar Historial de Reportes Generados}
+
+\begin{table}[H]
+	\centering
+	\renewcommand{\arraystretch}{1.5}
+	\setlength{\tabcolsep}{6pt}
+
+	\begin{tabular}{>{\centering\arraybackslash}m{1.0cm}
+			>{\centering\arraybackslash}m{4cm}
+			>{\centering\arraybackslash}m{5.5cm}
+			>{\centering\arraybackslash}m{4cm}}
+		\toprule
+		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
+		\midrule
+		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Consultar historial y exportar reporte anterior} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom Acceder al historial de reportes y exportar uno previamente generado.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Acceder a 'Historial de reportes'.\\
+			2. Seleccionar un reporte de la lista.\\
+			3. Exportar en formato Excel.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema permite acceder y exportar correctamente el reporte seleccionado del historial.} \\
+		\hline
+		\multirow{6}{*}{2} & \multicolumn{3}{l}{\textbf{Nombre:}  Duplicar reporte desde historial} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom Guardar un reporte del historial como nuevo para futuras modificaciones.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Ingresar al historial de reportes.\\
+			2. Seleccionar un reporte.\\
+			3. Usar la opción 'Guardar como nuevo'.\\
+			4. Asignar un nuevo nombre.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema crea una copia del reporte y lo deja disponible para edición.} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection{Caso de uso: Aplicar filtro y comparar campañas}
+
+\begin{table}[H]
+	\centering
+	\renewcommand{\arraystretch}{1.5}
+	\setlength{\tabcolsep}{6pt}
+
+	\begin{tabular}{>{\centering\arraybackslash}m{1.0cm}
+			>{\centering\arraybackslash}m{4cm}
+			>{\centering\arraybackslash}m{5.5cm}
+			>{\centering\arraybackslash}m{4cm}}
+		\toprule
+		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
+		\midrule
+		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Consultar historial y exportar reporte anterior} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom Comparar métricas de dos campañas aplicando filtros por segmento.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Acceder a un reporte generado.\\
+			2. Aplicar filtro por segmento.\\
+			3. Seleccionar dos campañas.\\
+			4. Visualizar la comparación.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom Se muestran correctamente las métricas comparadas en una visualización conjunta.} \\
+		\hline
+		\multirow{6}{*}{2} & \multicolumn{3}{l}{\textbf{Nombre:}  Restablecer filtros en un reporte comparativo} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom Eliminar todos los filtros aplicados y restablecer vista original del reporte.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Acceder a un reporte generado con filtros activos.\\
+			2. Presionar 'Restablecer filtros'.\\
+			3. Confirmar la acción.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema elimina todos los filtros y restablece el reporte a su estado original.} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection{Caso de uso: Gestionar Reportes con Inconsistencias}
+
+\begin{table}[H]
+	\centering
+	\renewcommand{\arraystretch}{1.5}
+	\setlength{\tabcolsep}{6pt}
+
+	\begin{tabular}{>{\centering\arraybackslash}m{1.0cm}
+			>{\centering\arraybackslash}m{4cm}
+			>{\centering\arraybackslash}m{5.5cm}
+			>{\centering\arraybackslash}m{4cm}}
+		\toprule
+		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
+		\midrule
+		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Detectar y corregir reporte con inconsistencias} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom Gestionar un reporte que presenta inconsistencias de datos y solicitar su regeneración.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Acceder al módulo de reportes.\\
+			2. Identificar un reporte marcado como inconsistente.\\
+			3. Seleccionar la opción de 'Regenerar'.\\
+			4. Confirmar operación.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema regenera el reporte y notifica si se resolvió la inconsistencia.} \\
+		\hline
+		\multirow{6}{*}{2} & \multicolumn{3}{l}{\textbf{Nombre:}  Corregir datos fuente antes de regenerar reporte} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom Editar manualmente los datos fuente antes de regenerar un reporte con errores.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Acceder a reporte inconsistente.\\
+			2. Seleccionar opción de editar datos fuente.\\
+			3. Corregir errores detectados (duplicados, vacíos).\\
+			4. Confirmar regeneración del reporte.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema procesa los datos corregidos y genera un reporte sin inconsistencias.} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\newpage
+
+\section{Módulo de Seguridad y Roles}
+Este módulo controla el acceso al sistema mediante roles y permisos. Incluye autenticación, auditoría y trazabilidad de acciones.
+
+A continuación, se describen los casos de prueba identificados para garantizar su correcto funcionamiento.
+
+\subsection{Caso de uso: Crear Rol de Sistema}
+
+\begin{table}[H]
+	\centering
+	\renewcommand{\arraystretch}{1.5}
+	\setlength{\tabcolsep}{6pt}
+
+	\begin{tabular}{>{\centering\arraybackslash}m{1.0cm}
+			>{\centering\arraybackslash}m{4cm}
+			>{\centering\arraybackslash}m{5.5cm}
+			>{\centering\arraybackslash}m{4cm}}
+		\toprule
+		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
+		\midrule
+		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Creación de rol con permisos válidos} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema debe ser capaz de crear correctamente un rol con conjunto completo de permisos.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Acceder a la sección de gestión de roles como administrador.\\
+			2. Seleccionar la opción referida como creación de rol.\\
+			3. Ingresar los campos válidos.\\
+			4. Guardar.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema muestra al usuario que el rol se ha creado correctamente y aparece en la lista de roles.} \\ \hline
+
+		\multirow{6}{*}{2} & \multicolumn{3}{l}{\textbf{Nombre:}  Creación de rol con nombre duplicado} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema debe validar que el nombre sea único y, en caso contrario, imposibilitar al usuario de la creación del rol.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Acceder a la sección de gestión de roles como administrador.\\
+			2. Seleccionar la opción referida como creación de rol.\\
+			3. Ingresar los campos válidos y el mismo nombre que un rol existente.\\
+			4. Guardar.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema muestra un error explicando al usuario que debe cambiar el nombre porque este ya existe en la lista de roles.} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection{Caso de uso: Editar Rol de Sistema}
+
+\begin{table}[H]
+	\centering
+	\renewcommand{\arraystretch}{1.5}
+	\setlength{\tabcolsep}{6pt}
+
+	\begin{tabular}{>{\centering\arraybackslash}m{1.0cm}
+			>{\centering\arraybackslash}m{4cm}
+			>{\centering\arraybackslash}m{5.5cm}
+			>{\centering\arraybackslash}m{4cm}}
+		\toprule
+		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
+		\midrule
+		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Actualización de permisos de rol} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema debe ser capaz de posibilitar al usuario la modificación de permisos de un rol.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Acceder a la sección de gestión de roles como administrador.\\
+			2. Seleccionar un rol al azar.\\
+			3. Agregar permiso “Gestión de usuarios”.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema muestra al usuario que el rol se ha actualizado, y los usuarios con este rol deben ver el cambio inmediatamente.} \\ \hline
+
+		\multirow{6}{*}{2} & \multicolumn{3}{l}{\textbf{Nombre:}  Cancelación de edición de rol} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema debe permitir al usuario deshacer los cambios en la modificación de un rol.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Acceder a la sección de gestión de roles como administrador.\\
+			2. Editar un rol al azar.\\
+			3. Borrar el campo descripción.\\
+			4. Cancelar.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema no debería impactar el cambio producido, por no ser guardado. Debería verse el rol tal cual estaba antes de la modificación.} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection{Caso de uso: Eliminar Rol de Sistema}
+
+\begin{table}[H]
+	\centering
+	\renewcommand{\arraystretch}{1.5}
+	\setlength{\tabcolsep}{6pt}
+
+	\begin{tabular}{>{\centering\arraybackslash}m{1.0cm}
+			>{\centering\arraybackslash}m{4cm}
+			>{\centering\arraybackslash}m{5.5cm}
+			>{\centering\arraybackslash}m{4cm}}
+		\toprule
+		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
+		\midrule
+		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Eliminación de un rol sin usuarios asignados} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema debe ser capaz de posibilitar al usuario, administrador, borrar roles sin usuarios asociados.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Acceder a la sección de gestión de roles como administrador.\\
+			2. Seleccionar un rol con 0 usuarios asignados.\\
+			3. Hacer click en “Eliminar”.\\
+			4. Confirmar la eliminación.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema informa al usuario que el rol fue eliminado y no aparece el rol en la lista de roles.} \\ \hline
+
+		\multirow{6}{*}{2} & \multicolumn{3}{l}{\textbf{Nombre:}  Eliminación de un rol con usuarios asignados} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema no debe ser capaz de borrar roles con usuarios asociados.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Acceder a la sección de gestión de roles como administrador.\\
+			2. Seleccionar un rol con al menos un usuario asignado.\\
+			3. Hacer click en “Eliminar”.\\
+			4. Confirmar la eliminación.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema informa al usuario que no puede eliminar el rol porque existen usuarios asignados.} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection{Caso de uso: Asignar rol a usuario}
+
+\begin{table}[H]
+	\centering
+	\renewcommand{\arraystretch}{1.5}
+	\setlength{\tabcolsep}{6pt}
+
+	\begin{tabular}{>{\centering\arraybackslash}m{1.0cm}
+			>{\centering\arraybackslash}m{4cm}
+			>{\centering\arraybackslash}m{5.5cm}
+			>{\centering\arraybackslash}m{4cm}}
+		\toprule
+		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
+		\midrule
+		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Asignación de varios roles a usuario} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema debe ser capaz de posibilitar asignar varios roles a un usuario.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Acceder a la sección de gestión de usuarios como administrador.\\
+			2. Seleccionar un usuario.\\
+			3. Asignar dos roles diferentes.\\
+			4. Guardar.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema debe guardar al usuario y debe mostrar que tiene dos roles asignados.} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection{Caso de uso: Modificar Permisos de Usuario}
+
+\begin{table}[H]
+	\centering
+	\renewcommand{\arraystretch}{1.5}
+	\setlength{\tabcolsep}{6pt}
+
+	\begin{tabular}{>{\centering\arraybackslash}m{1.0cm}
+			>{\centering\arraybackslash}m{4cm}
+			>{\centering\arraybackslash}m{5.5cm}
+			>{\centering\arraybackslash}m{4cm}}
+		\toprule
+		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
+		\midrule
+		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Asignar un permiso diferente al que ya tiene un usuario} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema debe ser capaz de posibilitar asignar un rol diferente a un usuario con un rol asignado previamente.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Acceder a la sección de gestión de usuarios como administrador.\\
+			2. Seleccionar un usuario con rol asignado.\\
+			3. Asignar un rol diferente.\\
+			4. Guardar.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema debe modificar el rol del usuario que se ve afectado.} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection{Caso de uso: Revocar Acceso de Usuario}
+
+\begin{table}[H]
+	\centering
+	\renewcommand{\arraystretch}{1.5}
+	\setlength{\tabcolsep}{6pt}
+
+	\begin{tabular}{>{\centering\arraybackslash}m{1.0cm}
+			>{\centering\arraybackslash}m{4cm}
+			>{\centering\arraybackslash}m{5.5cm}
+			>{\centering\arraybackslash}m{4cm}}
+		\toprule
+		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
+		\midrule
+		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:}  Revocar acceso a usuario} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema debe permitir al administrador revocar el acceso a un usuario.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Acceder a la sección de gestión de usuarios como administrador.\\
+			2. Seleccionar un usuario con rol asignado.\\
+			3. Seleccionar la opción llamada "revocar acceso".\\
+			4. Guardar.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema modifica el acceso a ese usuario instantáneamente y no le permite acceder al sistema.} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection{Caso de uso: Detectar Acceso No Autorizado}
+
+\begin{table}[H]
+	\centering
+	\renewcommand{\arraystretch}{1.5}
+	\setlength{\tabcolsep}{6pt}
+
+	\begin{tabular}{>{\centering\arraybackslash}m{1.0cm}
+			>{\centering\arraybackslash}m{4cm}
+			>{\centering\arraybackslash}m{5.5cm}
+			>{\centering\arraybackslash}m{4cm}}
+		\toprule
+		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
+		\midrule
+		\multirow{5}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:} Ingresar a una sección del sistema con un usuario que no tiene permisos} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema no debe permitir al usuario acceder a una sección sin permisos necesarios para ello.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Acceder a la sección de gestión de usuarios como usuario colaborador.\\
+			2. Intentar ingresar a la sección de gestión de roles.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema no deja ingresar al usuario a la sección y le informa que no tiene los permisos suficientes.} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection{Caso de uso: Automatizar Eliminación de Roles por Inactividad}
+
+\begin{table}[H]
+	\centering
+	\renewcommand{\arraystretch}{1.5}
+	\setlength{\tabcolsep}{6pt}
+
+	\begin{tabular}{>{\centering\arraybackslash}m{1.0cm}
+			>{\centering\arraybackslash}m{4cm}
+			>{\centering\arraybackslash}m{5.5cm}
+			>{\centering\arraybackslash}m{4cm}}
+		\toprule
+		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
+		\midrule
+		\multirow{4}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:} Tener un rol sin actividad por 30 días} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema debe eliminar el rol al no tener actividad por 30 días.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Acceder a la sección de gestión de roles como usuario administrador.\\
+			2. Crear un rol.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema elimina el rol después de pasados los 30 días sin tener actividad.} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection{Caso de uso: Auditar Cambios de Permisos}
+
+\begin{table}[H]
+	\centering
+	\renewcommand{\arraystretch}{1.5}
+	\setlength{\tabcolsep}{6pt}
+
+	\begin{tabular}{>{\centering\arraybackslash}m{1.0cm}
+			>{\centering\arraybackslash}m{4cm}
+			>{\centering\arraybackslash}m{5.5cm}
+			>{\centering\arraybackslash}m{4cm}}
+		\toprule
+		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
+		\midrule
+		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:} Acceder a la lista de cambios} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema debe mostrar todos los cambios que se han realizado sobre el módulo de permisos.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Acceder a la sección de auditoría como usuario administrador.\\
+			2. Acceder a la lista de logs.\\
+			3. Filtrar por "Cambios de permisos".
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema muestra al usuario la lista de todas las modificaciones que se han realizado sobre los permisos del sistema.} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection{Caso de uso: Consultar Permisos Asignados}
+
+\begin{table}[H]
+	\centering
+	\renewcommand{\arraystretch}{1.5}
+	\setlength{\tabcolsep}{6pt}
+
+	\begin{tabular}{>{\centering\arraybackslash}m{1.0cm}
+			>{\centering\arraybackslash}m{4cm}
+			>{\centering\arraybackslash}m{5.5cm}
+			>{\centering\arraybackslash}m{4cm}}
+		\toprule
+		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
+		\midrule
+		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:} Exportación de matriz de permisos} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema debe ser capaz de generar reportes de acceso.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Acceder a la sección de gestión de usuarios como administrador.\\
+			2. Seleccionar un usuario.\\
+			3. Seleccionar "exportar roles".\\
+			4. Elegir el formato PDF.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema descarga en la máquina local un archivo PDF con los accesos del rol.} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection{Caso de uso: Auditar Accesos}
+
+\begin{table}[H]
+	\centering
+	\renewcommand{\arraystretch}{1.5}
+	\setlength{\tabcolsep}{6pt}
+
+	\begin{tabular}{>{\centering\arraybackslash}m{1.0cm}
+			>{\centering\arraybackslash}m{4cm}
+			>{\centering\arraybackslash}m{5.5cm}
+			>{\centering\arraybackslash}m{4cm}}
+		\toprule
+		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
+		\midrule
+		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:} Búsqueda en logs de acceso} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema debe ser capaz de mostrar los logs de accesos.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Acceder a la sección de gestión de logs como administrador.\\
+			2. Seleccionar los filtros: “Accesos fallidos”.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema muestra la lista de logs de accesos fallidos.} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection{Caso de uso: Clonar permisos entre usuarios}
+
+\begin{table}[H]
+	\centering
+	\renewcommand{\arraystretch}{1.5}
+	\setlength{\tabcolsep}{6pt}
+
+	\begin{tabular}{>{\centering\arraybackslash}m{1.0cm}
+			>{\centering\arraybackslash}m{4cm}
+			>{\centering\arraybackslash}m{5.5cm}
+			>{\centering\arraybackslash}m{4cm}}
+		\toprule
+		\textbf{Nro.} & \textbf{Descripción} & \textbf{Procedimiento} & \textbf{Resultados esperados} \\
+		\midrule
+		\multirow{6}{*}{1} & \multicolumn{3}{l}{\textbf{Nombre:} Clonación de permisos de usuario} \\
+		\cline{2-4}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema debe ser capaz de copiar los permisos de un usuario y asignarlos a otro.}
+		& \begin{tabular}[l]{>{\raggedbottom\arraybackslash}p{5cm}}
+			1. Acceder a la sección de gestión de usuarios como administrador.\\
+			2. Seleccionar un usuario con permisos.\\
+			3. Seleccionar "copiar permiso".\\
+			4. Seleccionar usuario de destino.
+		\end{tabular}
+		& \parbox[l][\height][c]{4cm}{\raggedbottom El sistema notifica al usuario que los permisos fueron copiados exitosamente y el usuario destino posee el mismo subconjunto de permisos que el usuario origen.} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
 
 
 \end{document}
