@@ -18,6 +18,8 @@
 \usepackage{setspace}    % Para interlineado
 \usepackage{titling}     % Para personalizar título
 \usepackage{fancyhdr}
+\usepackage{enumitem}    % Para personalizar listas
+\usepackage{longtable}
 \hypersetup{colorlinks=true, allcolors=black}
 \setcounter{secnumdepth}{3}   % number sections down to subsubsection
 \setcounter{tocdepth}{3}      % show same depth in TOC
@@ -179,5 +181,115 @@ Habiendo desarrollado los puntos más importantes de la gestión de proyecto, co
 Esta sección presenta una planificación general del proyecto dividida en fases e iteraciones. En ella se definen los principales objetivos y entregables esperados para cada etapa, permitiendo visualizar el progreso esperado y orientar el desarrollo hacia metas concretas. También se incluyen hitos relevantes como avances técnicos, validaciones parciales y mitigación de riesgos.
 
 A continuación presentaremos una tabla (Tabla 1) donde se pueden observar los objetivos e hitos principales que tendrá el sistema, organizados según la fase e iteración en la que se encuentra el sistema.
+\renewcommand{\arraystretch}{1.6}
+\setlength{\tabcolsep}{10pt}
+\rowcolors{2}{gray!10}{white} % Filas alternadas
 
+\begin{longtable}{>{\raggedright\arraybackslash}m{2.5cm}
+                  >{\centering\arraybackslash}m{2cm}
+                  >{\centering\arraybackslash}m{9.5cm}}
+\caption{Impacto} \label{tab:impacto} \\
+\toprule
+\rowcolor{gray!30}
+\textbf{Fase} & \textbf{Iteración} & \textbf{Objetivo e Hitos Principales} \\
+\midrule
+\endfirsthead
+
+\toprule
+\rowcolor{gray!30}
+\textbf{Fase} & \textbf{Iteración} & \textbf{Objetivo e Hitos Principales} \\
+\midrule
+\endhead
+
+\bottomrule
+\endfoot
+
+% Contenido
+\textbf{Incepción} & I1 & 
+\begin{itemize}
+  \item Mitigar el Riesgo 1 (según Lista de Riesgos.docx)
+  \item Definición y validación de la arquitectura base
+  \item Diseño inicial del sistema y división en módulos
+\end{itemize} \\
+
+\multirow{3}{*}{\textbf{Elaboración}} & E1 & 
+\begin{itemize}
+  \item Mitigar el 25\% de los riesgos más importantes
+  \item Desarrollo de los casos de uso del grupo funcional Administración
+  \item Desarrollo del 50\% del grupo funcional Usuarios
+\end{itemize} \\
+& E2 & 
+\begin{itemize}
+  \item Desarrollo restante del grupo funcional Usuarios 
+  \item Comienzo del desarrollo del grupo funcional Segmentación 
+  \item Pruebas unitarias básicas 
+\end{itemize} \\
+& E3 & 
+\begin{itemize}
+  \item Finalización del grupo funcional Segmentación 
+  \item Integración inicial con sistemas externos 
+\end{itemize} \\ 
+
+\multirow{1}{*}{\textbf{Construcción}} & C1 & 
+\begin{itemize}
+  \item Desarrollo del grupo funcional Notificaciones
+  \item Implementación de flujos de automatización simples
+  \item Mejora de interfaz de usuario
+\end{itemize} \\
+& C2 & 
+\begin{itemize}
+  \item Integración entre módulos desarrollados
+  \item Desarrollo del módulo Automatización
+  \item Inicio de pruebas de integración
+\end{itemize} \\
+& C3 & 
+\begin{itemize}
+  \item Pruebas de sistema
+  \item Implementación de validaciones y control de errores
+  \item Evaluación de métricas de rendimiento
+\end{itemize} \\
+& C4 & 
+\begin{itemize}
+  \item Refactorización de código según feedback
+  \item Ajustes de arquitectura según necesidad
+  \item Validación de seguridad y control de accesos
+\end{itemize} \\
+& C5 & 
+\begin{itemize}
+  \item Revisión general del sistema
+  \item Preparación para despliegue
+  \item Elaboración de guía de usuario y manual técnico
+\end{itemize} \\
+
+\textbf{Transición} & T1 & 
+\begin{itemize}
+  \item Despliegue en entorno real o de pruebas finales
+  \item Pruebas de aceptación
+  \item Capacitación al cliente
+  \item Evaluación de cumplimiento de objetivos
+\end{itemize} \\
+
+\end{longtable}
+Nota: Esta tabla muestra cómo se gestionan los diferentes objetivos e hitos del proyecto organizados por fase e iteración respectivamente.
+
+
+\section{Criterios de Aceptación del Proyecto}
+\label{sec:aceptacion}
+En esta sección se detalla el conjunto de condiciones acordadas con el cliente que deben cumplirse para que el producto sea considerado exitosamente entregado. Estos criterios reflejan los aspectos críticos de 
+funcionalidad, integración, seguridad y usabilidad que el producto final debe alcanzar para su aceptación formal.
+
+El entregable Sistema de Segmentación de Usuarios (SSU) será considerado aceptado por parte del cliente una vez que se cumplan las siguientes condiciones acordadas:
+
+\begin{itemize}[leftmargin=1.5cm]
+    \item El sistema permite segmentar usuarios en base a criterios definidos por el cliente (como ubicación, comportamiento, datos demográficos u otros), generando listados dinámicos y estáticos correctamente validados.
+    \item Se logra la integración con al menos una de las plataformas internas especificadas (ej. sistemas existentes de gestión o mensajería) sin generar conflictos con la infraestructura actual.
+    \item El sistema permite el envío automatizado de notificaciones por al menos dos canales definidos (por ejemplo: correo electrónico y notificaciones web).
+    \item Se garantiza que el sistema funcione correctamente con datos reales sin comprometer la privacidad ni la seguridad de la información.
+    \item El sistema incluye controles de roles y permisos que restringen adecuadamente el acceso a las funciones del sistema según lo especificado.
+    \item Se documenta de manera clara el uso del sistema, tanto desde el punto de vista del usuario como desde el punto de vista técnico (manual de usuario y guía técnica).
+    \item El cliente tiene la posibilidad de realizar encuestas personalizadas y obtener resultados organizados y exportables, dentro del sistema.
+    \item El sistema es entregado con todos los casos de uso funcionales comprometidos implementados y validados mediante pruebas de aceptación.
+\end{itemize}
+
+Cualquier ampliación o extensión de las funcionalidades más allá del alcance definido se considerará por fuera del criterio de aceptación y podrá ser evaluada en una etapa posterior.
 \end{document}
